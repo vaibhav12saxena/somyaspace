@@ -180,10 +180,15 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .sp-card:hover .sp-media { box-shadow:0 18px 48px rgba(0,0,0,0.18); }
 .sp-media::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,0.55) 50%,transparent 65%); transform:translateX(-120%); pointer-events:none; }
 .sp-card:hover .sp-media::after { transform:translateX(120%); transition:transform 1s ease; }
-.sp-hero .sp-media { flex:0 0 auto; width:60%; margin-right:-3%; align-self:center; border-radius:0; box-shadow:none; background:transparent; overflow:visible; }
+/* hero media: laptop screen plus phone, fully inside the card */
+.sp-hero .sp-media { flex:1 1 auto; min-width:0; margin-right:56px; align-self:center; border-radius:0; box-shadow:none; background:transparent; overflow:visible; aspect-ratio:1260 / 760; }
 .sp-hero:hover .sp-media { box-shadow:none; }
-.sp-hero .sp-media img { height:auto; object-fit:contain; filter:drop-shadow(0 18px 40px rgba(0,0,0,0.12)); }
 .sp-hero .sp-media::after { display:none; }
+.sp-duo img { position:absolute; height:auto; object-fit:contain; transition:transform .9s cubic-bezier(.16,1,.3,1); }
+.sp-duo .desk { left:0; top:0; width:82.5%; border-radius:10px; box-shadow:0 16px 40px rgba(0,0,0,0.14); }
+.sp-duo .phone { right:0; bottom:0; width:19.2%; filter:drop-shadow(0 16px 30px rgba(0,0,0,0.18)); }
+.sp-hero:hover .sp-duo .desk { transform:scale(1.02); }
+.sp-hero:hover .sp-duo .phone { transform:translateY(-8px) scale(1.03); }
 
 /* cursor spotlight */
 .sp-glow { position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0; transition:opacity .4s ease; background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.65), transparent 60%); }
@@ -202,7 +207,7 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 @media(max-width:960px){
   .work-grid.spotlight { grid-template-columns:1fr; }
   .sp-hero { flex-direction:column; align-items:stretch; padding:28px 0 28px 28px; min-height:0; gap:28px; }
-  .sp-hero .sp-media { width:108%; margin-right:0; }
+  .sp-hero .sp-media { width:auto; margin-right:28px; }
   .sp-hero .sp-text { flex-basis:auto; padding:0 28px 0 0; }
   .sp-hero .sp-title { font-size:32px; }
   .sp-card { padding:28px; }
@@ -328,8 +333,9 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
         </div>
         <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
       </div>
-      <div class="sp-media">
-        <img src="enphase-assets/img/card-preview.png" alt="Enphase AI Assistant in Enlighten Manager and the homeowner app" loading="lazy">
+      <div class="sp-media sp-duo">
+        <img class="desk" src="enphase-assets/img/7e3cf924.png" alt="Enphase AI Assistant inside Enlighten Manager" loading="lazy">
+        <img class="phone" src="enphase-assets/img/hero-phone.png" alt="Enphase AI Assistant in the homeowner app" loading="lazy">
       </div>
     </a>
 
