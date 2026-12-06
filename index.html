@@ -276,31 +276,10 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   .nav-char-click { left:1px; top:127px; width:147px; height:193px; }
 }
 /* ===== Chai moments: splash while loading + closing chai invite ===== */
-.chai-splash { position:fixed; inset:0; z-index:10001; background:#fff8ec; display:flex; align-items:center; justify-content:center; transition:transform .9s cubic-bezier(.76,0,.24,1), opacity .5s ease .4s; }
-.chai-splash.bye { transform:translateY(-100%); opacity:0; pointer-events:none; }
-.chai-splash::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, #ffe7b8 0, transparent 55%); opacity:.9; }
-.cs-scene { position:relative; display:flex; flex-direction:column; align-items:center; gap:28px; padding:24px; text-align:center; }
-.cs-stage { position:relative; width:360px; height:300px; }
-.cs-sun { position:absolute; left:22px; top:14px; width:200px; height:250px; border-radius:50%; background:#f7d77c; }
-.cs-girl { position:absolute; left:20px; bottom:0; width:190px; transform-origin:50% 100%; animation:cs-bob 2.6s ease-in-out infinite; }
-.cs-pot { position:absolute; right:0; bottom:0; width:190px; }
-.cs-line { font-family:'Caveat',cursive; font-weight:700; font-size:40px; line-height:1.05; color:#2b2b2b; min-height:84px; max-width:560px; }
-.cs-line .caret { display:inline-block; width:2px; height:.9em; background:#2b2b2b; margin-left:3px; vertical-align:-4px; animation:cs-blink 1s steps(1) infinite; }
-.cs-status { display:flex; align-items:center; gap:12px; font-family:'Ubuntu',sans-serif; font-size:15px; color:#7a5a3c; }
-.cs-meter { width:160px; height:8px; border-radius:6px; background:#f0dfc6; overflow:hidden; }
-.cs-meter i { display:block; height:100%; width:0; background:linear-gradient(90deg,#c98a55,#a35d2c); border-radius:6px; transition:width .5s ease; }
-.cs-skip { position:absolute; right:24px; bottom:22px; font-family:'Ubuntu',sans-serif; font-size:13px; color:#9b7b5c; background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
-
 .steam path { stroke-dasharray:60; stroke-dashoffset:60; opacity:0; animation:steam 2.4s ease-in-out infinite; }
 .steam .s2 { animation-delay:.6s; } .steam .s3 { animation-delay:1.2s; }
-.bubbles circle { animation:bubble 1.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-.bubbles .b2 { animation-delay:.4s; } .bubbles .b3 { animation-delay:.8s; }
-.flame { animation:flicker .18s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
 @keyframes steam { 0% { stroke-dashoffset:60; opacity:0; transform:translateY(8px); } 40% { opacity:.9; } 100% { stroke-dashoffset:-60; opacity:0; transform:translateY(-10px); } }
-@keyframes bubble { 0%,100% { transform:scale(.4); opacity:.3; } 50% { transform:scale(1.2); opacity:1; } }
-@keyframes flicker { from { transform:scaleY(.9); } to { transform:scaleY(1.08); } }
 @keyframes cs-bob { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-6px) rotate(1deg); } }
-@keyframes cs-blink { 50% { opacity:0; } }
 
 .chai-outro { margin:120px auto 0; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
 .co-art { position:relative; width:150px; height:222px; }
@@ -315,62 +294,19 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .co-line a:hover { color:#c0612b; }
 
 @media(max-width:960px){
-  .cs-stage { transform:scale(.82); }
   .chai-outro { margin-top:72px; }
   .co-art { width:120px; height:178px; }
   .co-cup { left:-2px; top:42px; width:30px; }
   .co-line { font-size:24px; }
-  .cs-line { font-size:32px; }
 }
 @media (prefers-reduced-motion: reduce){
-  .steam path, .bubbles circle, .flame, .cs-girl, .chai-outro.vis .co-girl, .chai-outro.vis .co-cup { animation:none; }
+  .steam path, .chai-outro.vis .co-girl, .chai-outro.vis .co-cup { animation:none; }
   .co-line { opacity:1; transform:none; }
   .steam path { opacity:.7; stroke-dashoffset:0; }
-  .chai-splash { transition:opacity .3s ease; }
-  .chai-splash.bye { transform:none; }
 }
 </style>
 </head>
 <body>
-<!-- Chai splash: shown once per visit while the page loads -->
-<div class="chai-splash" id="chaiSplash" role="status" aria-live="polite">
-  <div class="cs-scene">
-    <div class="cs-stage" aria-hidden="true">
-      <img class="cs-girl" src="Images/nav/char-neutral.png" alt="">
-      <img class="cs-pot" src="chai-moments/chai-pot.svg" alt="">
-    </div>
-    <p class="cs-line"><span id="csLine"></span><span class="caret"></span></p>
-    <div class="cs-status"><span class="cs-meter"><i id="csMeter"></i></span><span id="csStatus">boiling the water</span></div>
-  </div>
-  <button class="cs-skip" type="button" id="csSkip">skip, I'll have coffee</button>
-</div>
-<script>
-(function(){
-  const el = document.getElementById('chaiSplash');
-  let seen = false; try { seen = sessionStorage.getItem('chaiSplash') === '1'; } catch(e) {}
-  if (seen) { el.remove(); return; }
-  try { sessionStorage.setItem('chaiSplash','1'); } catch(e) {}
-  document.documentElement.style.overflow = 'hidden';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const line = "wait... let me brew some chai before we begin";
-  const steps = ['boiling the water','a little adrak','two elaichi, crushed','chai patti, strong','milk, and one more boil','okay, chai is ready!'];
-  const lineEl = document.getElementById('csLine'), st = document.getElementById('csStatus'), meter = document.getElementById('csMeter');
-  let i = 0; const type = () => { if (i <= line.length) { lineEl.textContent = line.slice(0, i++); setTimeout(type, reduce ? 0 : 38); } };
-  type();
-  let k = 0; const total = reduce ? 1200 : 3600, stepMs = total / steps.length;
-  const tick = setInterval(() => { k = Math.min(k + 1, steps.length - 1); st.textContent = steps[k]; meter.style.width = ((k + 1) / steps.length * 100) + '%'; }, stepMs);
-  meter.style.width = (100 / steps.length) + '%';
-  let loaded = document.readyState === 'complete', timeUp = false, done = false;
-  function finish(){ if (done) return; done = true; clearInterval(tick); st.textContent = steps[steps.length - 1]; meter.style.width = '100%';
-    setTimeout(() => { el.classList.add('bye'); document.documentElement.style.overflow = ''; setTimeout(() => el.remove(), 1000); }, reduce ? 100 : 450); }
-  setTimeout(() => { timeUp = true; if (loaded) finish(); }, total);
-  addEventListener('load', () => { loaded = true; if (timeUp) finish(); });
-  setTimeout(finish, 9000); // never hold the page hostage
-  document.getElementById('csSkip').addEventListener('click', finish);
-  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
-})();
-</script>
-
 <!-- PAGE 1: HERO -->
 <section id="page-hero" class="page-section">
 <div class="page-card">
