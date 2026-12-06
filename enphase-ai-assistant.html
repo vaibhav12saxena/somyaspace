@@ -3,778 +3,951 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unifying a Fragmented Installer Ecosystem · Case Study</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-:root {
-  --bg: #f5f2f0;
-  --text: #3c3c3c;
-  --text2: #777575;
-  --accent: #f3731f;
-  --tag-bg: #f0f0eb;
-  
-  --card-bg: #ffffff;
-  --card-shadow: 0px 2px 12px 0px rgba(0,0,0,0.06);
-  --card-shadow-sm: 0px 1px 8px 0px rgba(0,0,0,0.04);
-  --card-shadow-md: 0px 2px 10px 0px rgba(0,0,0,0.05);
-  --divider: #d9d9d9;
-}
-body { font-family:'Bricolage Grotesque',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; line-height:1.7; }
-
-/* TOP BAR */
-.top-bar { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:56px; background:rgba(245,242,240,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(0,0,0,0.06); }
-.top-bar a { color:var(--text2); text-decoration:none; font-size:14px; font-family:'Ubuntu',sans-serif; transition:color 0.3s ease; }
-.top-bar a:hover { color:var(--accent); }
-.top-bar .back-link { font-weight:700; display:flex; align-items:center; gap:6px; color:var(--text); font-family:'Bricolage Grotesque',sans-serif; }
-
-/* SCROLL PROGRESS */
-.scroll-progress { position:fixed; top:56px; left:0; height:2px; background:var(--accent); z-index:101; width:0; transition:width 0.1s linear; }
-
-/* SECTIONS */
-.cs-section { max-width:1408px; margin:0 auto; padding:120px 160px; }
-.cs-section.narrow { max-width:1212px; padding:120px 0; margin:0 auto; }
-.cs-full { width:100%; }
-
-/* HERO */
-.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding-top:56px; }
-.hero-inner { max-width:1212px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:48px; padding:240px 0 240px; }
-.hero-title { font-size:48px; font-weight:800; line-height:normal; font-variation-settings:'opsz' 96,'wdth' 100; }
-.hero-subtitle { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:400; font-style:normal; color:var(--text); }
-.hero-tags { display:flex; gap:24px; align-items:center; }
-.hero-tag { background:var(--card-bg); padding:8px 16px; border-radius:12px; font-family:'Ubuntu',sans-serif; font-size:16px; font-weight:500; color:var(--text2); }
-.hero-meta { display:flex; gap:24px; align-items:center; justify-content:center; font-family:'Ubuntu',sans-serif; font-size:20px; color:var(--text); }
-.hero-meta img { width:24px; height:24px; }
-
-/* SECTION HEADINGS */
-.section-title { font-size:48px; font-weight:800; line-height:normal; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:48px; }
-.section-title.center { text-align:center; }
-.section-body { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:400; color:var(--text); line-height:40px; }
-.section-body + .section-body { margin-top:48px; }
-.section-subtitle { font-size:24px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; margin-bottom:16px; }
-.section-note { font-family:'Ubuntu',sans-serif; font-size:16px; font-style:italic; color:var(--text2); }
-
-/* ECOSYSTEM DIAGRAM */
-.ecosystem-wrap { margin:48px auto 0; max-width:1280px; }
-.ecosystem-wrap img { width:100%; display:block; }
-.ecosystem-caption { font-family:'Ubuntu',sans-serif; font-size:20px; font-style:italic; font-weight:300; color:var(--text); text-align:center; margin-top:48px; }
-
-/* PERSONA */
-.persona-section { position:relative; padding-bottom:0; }
-.persona-content { max-width:1212px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:48px; text-align:center; }
-.persona-checklist { display:flex; flex-direction:column; gap:20px; text-align:left; width:529px; }
-.persona-item { display:flex; gap:16px; align-items:center; font-family:'Ubuntu',sans-serif; font-size:20px; }
-.persona-item .check { font-size:24px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; }
-.persona-img { max-width:657px; width:100%; margin-top:48px; }
-.persona-img img { width:100%; display:block; }
-
-/* STAT CARDS */
-.stat-hero { margin-bottom:48px; }
-.stat-hero-num { font-size:48px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; }
-.stat-hero-label { font-family:'Ubuntu',sans-serif; font-size:20px; }
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.stat-card { background:var(--card-bg); border-radius:12px; padding:18px; box-shadow:var(--card-shadow-sm); overflow:hidden; }
-.stat-num { font-size:32px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:6px; }
-.stat-label { font-family:'Ubuntu',sans-serif; font-size:16px; color:var(--text2); max-width:290px; }
-
-/* DIVIDER */
-.section-divider { width:100%; height:1px; background:var(--divider); margin:48px 0; }
-
-/* PAIN POINTS */
-.pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:32px; }
-.pain-card { background:var(--card-bg); border-radius:12px; padding:20px 32px; height:175px; overflow:hidden; }
-.pain-card-title { font-size:20px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; margin-bottom:12px; }
-.pain-card-desc { font-family:'Ubuntu',sans-serif; font-size:16px; color:var(--text2); line-height:1.5; }
-
-/* HMW */
-.hmw-section { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:50vh; text-align:center; padding:96px 160px; }
-.hmw-title { font-size:48px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:96px; }
-.hmw-statement { position:relative; font-size:24px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; max-width:1025px; line-height:normal; }
-.hmw-highlight { position:relative; }
-.hmw-highlight::before { content:''; position:absolute; bottom:0; left:0; right:0; height:60%; background:#ffe6ac; z-index:-1; }
-
-/* CHALLENGES FLOW */
-.challenges-body { font-family:'Ubuntu',sans-serif; font-size:20px; color:var(--text); line-height:40px; max-width:1408px; }
-.challenges-body + .challenges-body { margin-top:48px; }
-.journey-flow { display:flex; align-items:stretch; gap:0; margin:48px 0; flex-wrap:wrap; }
-.journey-step { background:var(--card-bg); border-radius:12px; padding:16px 24px; flex:1; min-width:120px; display:flex; flex-direction:column; gap:4px; }
-.journey-step-title { font-size:16px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; }
-.journey-step-desc { font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); }
-.journey-arrow { display:flex; align-items:center; font-size:20px; color:var(--text2); padding:0 4px; }
-.journey-bang { display:flex; align-items:center; font-size:20px; color:var(--accent); font-weight:700; padding:0 4px; }
-.challenges-note { font-family:'Ubuntu',sans-serif; font-size:16px; color:var(--text2); font-style:italic; margin-top:32px; }
-.fragmented-img { width:100%; max-width:900px; margin:48px auto 0; display:block; border-radius:20px; }
-
-/* JOURNEY DIVIDER */
-.journey-divider-section { display:flex; align-items:center; justify-content:center; padding:96px 48px; }
-.journey-divider-title { font-size:48px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; text-align:center; max-width:1294px; }
-
-/* RESEARCH */
-.research-divider { width:100%; height:2px; background:var(--divider); margin-bottom:48px; }
-.research-block { margin-top:64px; }
-.research-block-title { font-size:32px; font-weight:700; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:24px; }
-.research-stat-stack { display:flex; flex-direction:column; gap:16px; }
-.research-stat { background:var(--card-bg); border-radius:0; padding:12px 12px; border-bottom:1px solid var(--divider); }
-.research-stat-num { font-size:32px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; }
-.research-stat-label { font-family:'Ubuntu',sans-serif; font-size:18px; margin-top:4px; }
-.research-stat-detail { font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); margin-top:8px; line-height:1.6; }
-.opportunity-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:24px; }
-.opportunity-row { display:contents; }
-.opportunity-cell { padding:12px 12px; border-bottom:1px solid var(--divider); }
-.opportunity-cell:nth-child(odd) { background:transparent; }
-.opportunity-cell:nth-child(even) { background:rgba(220,243,230,0.35); }
-.opportunity-cell .research-stat-num { font-size:28px; }
-.constraints-wrapper { display:flex; flex-direction:column; align-items:center; margin-top:64px; gap:48px; }
-.constraint-block { text-align:center; max-width:1000px; }
-.constraint-title { font-size:28px; font-weight:700; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:16px; }
-.constraint-body { font-family:'Ubuntu',sans-serif; font-size:18px; color:var(--text); line-height:1.8; }
-.constraint-highlight { position:relative; }
-.constraint-highlight::before { content:''; position:absolute; bottom:0; left:0; right:0; height:50%; background:#ffe6ac; z-index:-1; }
-.user-testing-block { margin-top:64px; }
-.ut-table { width:100%; margin-top:24px; border-collapse:collapse; }
-.ut-table-header { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:12px 0; border-bottom:2px solid var(--divider); margin-bottom:0; }
-.ut-table-header span { font-size:14px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px; }
-.ut-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--divider); align-items:start; }
-.ut-row-divider { border-bottom:2px solid var(--divider); }
-.ut-finding { font-size:16px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; }
-.ut-action { font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); line-height:1.6; }
-
-/* PRODUCT SECTIONS (ENLM, Store, ITK) */
-.product-section { max-width:1408px; margin:0 auto; padding:120px 160px; }
-.product-title { font-size:48px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; margin-bottom:48px; }
-.product-title.center { text-align:center; }
-.product-body { font-family:'Ubuntu',sans-serif; font-size:20px; color:var(--text); line-height:40px; max-width:1400px; text-align:center; margin-left:auto; margin-right:auto; }
-.product-body + .product-body { margin-top:32px; }
-.product-note { font-family:'Ubuntu',sans-serif; font-size:18px; color:var(--text2); line-height:1.7; margin-top:32px; max-width:560px; text-align:center; margin-left:auto; margin-right:auto; }
-.product-subtitle { font-size:32px; font-weight:700; font-variation-settings:'opsz' 96,'wdth' 100; margin-top:64px; margin-bottom:24px; }
-.product-divider { width:100%; height:1px; background:var(--divider); margin:48px 0; }
-.product-img { width:100%; border-radius:20px; box-shadow:0 4px 24px rgba(0,0,0,0.08); display:block; margin-top:32px; }
-.product-img.no-shadow { box-shadow:none; }
-.product-img.illustration { max-width:714px; margin-left:auto; margin-right:auto; box-shadow:none; border-radius:0; }
-.product-img.illustration-lg { max-width:862px; margin-left:auto; margin-right:auto; box-shadow:none; border-radius:0; }
-.product-img-full { width:100%; display:block; margin-top:32px; }
-.product-screenshots { display:flex; gap:24px; margin-top:32px; }
-.product-screenshot-card { flex:1; border-radius:20px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
-.product-screenshot-card img { width:100%; display:block; }
-
-/* ENLM FEATURES */
-.enlm-features-layout { display:grid; grid-template-columns:688fr 579fr; gap:24px; margin-top:32px; align-items:start; }
-.enlm-left-col { display:flex; flex-direction:column; gap:24px; }
-.enlm-feature-img { width:100%; border-radius:20px; display:block; overflow:hidden; }
-.enlm-feature-label { font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); margin-top:8px; }
-.enlm-annotation { display:flex; align-items:flex-start; gap:8px; margin-top:8px; }
-.enlm-annotation-title { font-family:'Ubuntu',sans-serif; font-size:14px; font-weight:600; }
-.enlm-annotation-desc { font-family:'Ubuntu',sans-serif; font-size:12px; color:var(--text2); }
-
-/* JOURNEY STEPS */
-.journey-steps-section { margin-top:64px; }
-.journey-steps-title { font-size:32px; font-weight:700; font-variation-settings:'opsz' 96,'wdth' 100; text-align:center; margin-bottom:48px; }
-.journey-steps-grid { display:flex; flex-direction:column; gap:24px; }
-.journey-step-card { position:relative; }
-.journey-step-card img { width:100%; border-radius:20px; display:block; }
-.step-badge { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; row-gap:8px; }
-.step-pair { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
-.step-num { width:24px; height:24px; border-radius:50%; background:var(--text); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.step-label { font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); }
-
-/* MOBILE SCREENS GRID */
-.mobile-screens { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:32px; }
-.mobile-screens.three-col { grid-template-columns:repeat(3,1fr); }
-.mobile-screen { display:flex; flex-direction:column; align-items:center; gap:8px; }
-.mobile-screen img { width:100%; border-radius:16px; display:block; }
-.mobile-screen-label { font-family:'Ubuntu',sans-serif; font-size:12px; color:var(--text2); text-align:center; }
-.mobile-screen-arrow { display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--text2); }
-
-/* OUTCOME CARDS */
-.outcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px; }
-.outcome-card { background:var(--card-bg); border-radius:12px; padding:20px; box-shadow:var(--card-shadow-md); overflow:hidden; display:flex; flex-direction:column; gap:10px; }
-.outcome-num-row { display:flex; align-items:center; gap:10px; }
-.outcome-num { font-size:24px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; padding:4px 10px; }
-.outcome-bar { height:3px; width:40px; border-radius:2px; }
-.outcome-bar.orange { background:rgba(242,140,38,0.3); }
-.outcome-bar.blue { background:rgba(56,115,217,0.3); }
-.outcome-bar.red { background:rgba(217,64,51,0.3); }
-.outcome-card-title { font-size:20px; font-weight:600; font-variation-settings:'opsz' 14,'wdth' 100; }
-.outcome-card-desc { font-family:'Ubuntu',sans-serif; font-size:16px; color:var(--text2); }
-
-/* IMPACT CARDS */
-.impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
-.impact-card { background:var(--card-bg); border-radius:12px; padding:24px; box-shadow:var(--card-shadow-md); overflow:hidden; display:flex; flex-direction:column; gap:10px; }
-.impact-num { font-size:48px; font-weight:800; font-variation-settings:'opsz' 96,'wdth' 100; }
-.impact-label { font-family:'Ubuntu',sans-serif; font-size:20px; max-width:380px; }
-
-/* FOOTER */
-.case-footer { text-align:center; padding:48px; font-family:'Ubuntu',sans-serif; font-size:14px; color:var(--text2); border-top:1px solid rgba(0,0,0,0.06); }
-.case-footer a { color:var(--accent); text-decoration:none; }
-
-/* REVEAL */
-.reveal { opacity:0; transform:translateY(32px); transition:opacity 0.7s ease, transform 0.7s ease; }
-.reveal.visible { opacity:1; transform:translateY(0); }
-
-/* RESPONSIVE */
-@media (max-width:1200px) {
-  .cs-section { padding:96px 48px; }
-  .hmw-section { padding:96px 48px; }
-  .hero-inner { padding:160px 32px 160px; }
-}
-@media (max-width:900px) {
-  .stats-grid { grid-template-columns:repeat(2,1fr); }
-  .pain-grid { grid-template-columns:1fr; }
-  .outcome-grid { grid-template-columns:1fr; }
-  .impact-grid { grid-template-columns:1fr; }
-  .hero-title { font-size:36px; }
-  .section-title { font-size:36px; }
-  .persona-checklist { width:100%; }
-  .journey-flow { flex-direction:column; gap:8px; }
-  .journey-arrow, .journey-bang { transform:rotate(90deg); justify-content:center; }
-  .opportunity-grid { grid-template-columns:1fr; }
-  .ut-row { grid-template-columns:1fr; gap:8px; }
-  .ut-table-header { grid-template-columns:1fr; }
-  .product-section { padding:96px 48px; }
-  .enlm-features-layout { grid-template-columns:1fr; }
-  .mobile-screens { grid-template-columns:repeat(3,1fr); }
-  .mobile-screens.three-col { grid-template-columns:repeat(2,1fr); }
-  .product-title { font-size:36px; }
-  .journey-steps-grid { gap:16px; }
-}
-@media (max-width:600px) {
-  .cs-section { padding:64px 20px; }
-  .hmw-section { padding:64px 20px; }
-  .hero-inner { padding:120px 20px 120px; }
-  .hero-meta { flex-wrap:wrap; justify-content:center; }
-  .stats-grid { grid-template-columns:1fr; }
-  .product-section { padding:64px 20px; }
-  .mobile-screens { grid-template-columns:repeat(2,1fr); }
-  .mobile-screens.three-col { grid-template-columns:1fr; }
-  .journey-steps-grid { grid-template-columns:1fr; }
-  .step-badge { justify-content:flex-start !important; }
-}
-</style>
+<title>Enphase AI Assistant · Case Study</title>
+<meta name="description" content="One assistant, built for three very different people. A UX case study of the Enphase AI Assistant for homeowners, installers and guests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Geist+Mono:wght@400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enphase-assets/enphase-ai-assistant.css">
 </head>
 <body>
 
 <nav class="top-bar">
-  <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+  <a class="back" href="index.html">&larr; <span>Back to Portfolio</span></a>
+  <div class="view-switch" role="group" aria-label="Choose how much to read">
+    <button type="button" data-view="quick" aria-pressed="false">Quick read</button>
+    <button type="button" data-view="full" aria-pressed="true">Full case study</button>
+  </div>
+  <div class="tags" id="sectionTags">
+    <a href="#problem">Problem</a><a href="#research">Research</a><a href="#archetypes">Archetypes</a><a href="#approach">Approach</a><a href="#homeowners">Homeowners</a><a href="#installers">Installers</a><a href="#guests">Guests</a><a href="#results">Results</a><a href="#launch">Launch</a><a href="#explorations">Explorations</a>
+  </div>
 </nav>
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner reveal">
-    <h1 class="hero-title">Unifying a fragmented installer ecosystem</h1>
-    <p class="hero-subtitle">Designing an AI-native experience that assists installers before, during and after system installation.</p>
-    <div class="hero-tags">
-      <span class="hero-tag">Conversational AI</span>
-      <span class="hero-tag">Embedded AI Journeys</span>
-    </div>
-    <div class="hero-meta">
-      <span>12 weeks</span>
-      <img src="Images/ai-assistant/star.svg" alt="">
-      <span>Individual Contributor</span>
-      <img src="Images/ai-assistant/star.svg" alt="">
-      <span>B2B</span>
-      <img src="Images/ai-assistant/star.svg" alt="">
-      <span>UX &nbsp;x&nbsp; AI/ML &nbsp;x&nbsp; 3 Product Teams</span>
-    </div>
-  </div>
-</section>
+<!-- ===================== QUICK READ (HTML only) ===================== -->
+<main id="quickView" class="quick" hidden>
+  <section class="sec bg-gray q-hero">
+    <div class="in">
+      <p class="mono-eyebrow" style="color:var(--orange)">Quick read · about 2 minutes</p>
+      <h1 class="d800">Enphase AI Assistant</h1>
+      <p class="sub">One assistant, built for three very different people.</p>
+      <p class="q-meta"><b>My role:</b> UX Owner <span class="dot">·</span> 12 months <span class="dot">·</span> Homeowner app · Enlighten Manager · Installer Toolkit · Website <span class="dot">·</span> Conversational AI · UXR</p>
 
-<!-- CONTEXT -->
-<section class="cs-section" id="sec-context">
-  <div class="reveal">
-    <h2 class="section-title center">Context</h2>
-    <p class="section-body" style="text-align:center;">Enphase Energy is a global energy technology company that designs and manufactures solar microinverters, battery storage, and EV chargers for residential and commercial markets, and primarily works in B2B2C model.</p>
-    <p class="section-body" style="text-align:center;">Enphase provides multiple products for installers. Although each product solves a different part of the installer's job, they operate independently. Installers constantly switch between applications, repeat context, search documentation, and manually connect information across systems.</p>
-  </div>
-  <div class="ecosystem-wrap reveal">
-    <img src="Images/ai-assistant/ecosystem.png" alt="The Enphase Installer Ecosystem showing Enlighten Manager, Enphase Store, and Installer Toolkit connected through the Installer">
-    <p class="ecosystem-caption">The Enphase Installer Ecosystem</p>
-  </div>
-</section>
-
-<!-- MEET ALEX -->
-<section class="cs-section" id="sec-persona">
-  <div class="persona-content reveal">
-    <h2 class="section-title">Meet Alex!</h2>
-    <p class="section-body">Alex owns a small solar installation business. Today he has to:</p>
-    <div class="persona-checklist">
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Review existing customer sites</span></div>
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Investigate an alert</span></div>
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Prepare for tomorrow's installation</span></div>
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Purchase missing devices</span></div>
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Commission a new system</span></div>
-      <div class="persona-item"><span class="check">&#x2705;</span><span>Submit installation report</span></div>
-    </div>
-    <div class="persona-img">
-      <img src="Images/ai-assistant/alex.png" alt="Alex, a solar installer persona">
-    </div>
-  </div>
-</section>
-
-<!-- PROBLEM AT SCALE -->
-<section class="cs-section" id="sec-scale">
-  <div class="reveal">
-    <h2 class="section-title">Alex is not alone.</h2>
-    <p class="section-body" style="max-width:1162px;">The fragmented journey Alex experiences every day isn't a personal frustration. It's a systemic pattern. Installers across the network are losing hours to repetitive manual steps, context-switching between tools, and calling support for answers that should be at their fingertips.</p>
-  </div>
-  <div class="stat-hero reveal" style="margin-top:48px;">
-    <p class="stat-hero-num">43,665</p>
-    <p class="stat-hero-label">support calls per year, each one an installer losing time on-site</p>
-  </div>
-  <div class="stats-grid reveal">
-    <div class="stat-card">
-      <p class="stat-num">45 min</p>
-      <p class="stat-label">avg. time an installer spends per support call, time taken away from the job site</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">20 min</p>
-      <p class="stat-label">spent on manual barcode scanning per job, a step that could be done in seconds with bulk scan</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">70%</p>
-      <p class="stat-label">of calls fall into just 15 issue types: repetitive, predictable, automatable (Device not reporting, network issues, issues with device replacement)</p>
-    </div>
-    <div class="stat-card">
-      <p class="stat-num">3+ apps</p>
-      <p class="stat-label">switched between for a single installation: ENLM, Store, ITK, docs, browser</p>
-    </div>
-  </div>
-  <div class="section-divider reveal"></div>
-  <div class="reveal">
-    <p class="section-subtitle">But it's not just the numbers; the experience itself is broken.</p>
-  </div>
-  <div class="pain-grid reveal">
-    <div class="pain-card">
-      <p class="pain-card-title">Legacy architecture</p>
-      <p class="pain-card-desc">Enlighten Manager was built over a decade ago. Page loads take 8-12 seconds. Every click feels like a wait.</p>
-    </div>
-    <div class="pain-card">
-      <p class="pain-card-title">Fragmented information</p>
-      <p class="pain-card-desc">Device specs live in PDFs. Training lives in a separate portal. Support history lives in email threads.</p>
-    </div>
-    <div class="pain-card">
-      <p class="pain-card-title">Redundant tasks &amp; manual data entry</p>
-      <p class="pain-card-desc">Installers re-enter the same site details across multiple systems. Serial numbers are typed manually. Reports require copy-pasting from dashboards, scanning 100+ barcodes for a single commissioning.</p>
-    </div>
-  </div>
-  <p class="section-note reveal" style="margin-top:48px;">These aren't just usability issues; they're the reason installers call support instead of solving problems themselves.</p>
-</section>
-
-<!-- HMW -->
-<section class="hmw-section" id="sec-hmw">
-  <div class="reveal">
-    <h2 class="hmw-title">The problem space</h2>
-    <p class="hmw-statement">How might we design an <span class="hmw-highlight">AI-native installer experience</span> that understands what installers are trying to accomplish and <span class="hmw-highlight">assists them seamlessly across products?</span></p>
-  </div>
-</section>
-
-<!-- CHALLENGES WITH CURRENT SETUP (Section 4 from Figma) -->
-<section class="cs-section" id="sec-challenges">
-  <div class="reveal">
-    <h2 class="section-title">Challenges with current setup</h2>
-    <p class="challenges-body">Every morning, Alex opens Enlighten Manager and is greeted by a wall of widgets, tables, alerts, reports, and nested menus. There is no prioritization. Every alert looks equally urgent. He spends the first 30 minutes just figuring out what actually needs his attention.</p>
-    <p class="challenges-body">When Alex spots a faulty device or needs an RMA replacement, the real pain begins.</p>
-  </div>
-  <div class="reveal">
-    <p class="section-subtitle" style="margin-top:48px;">The Fragmented Journey</p>
-    <div class="journey-flow">
-      <div class="journey-step"><p class="journey-step-title">Enlighten Manager</p><p class="journey-step-desc">Spots faulty device</p></div>
-      <span class="journey-arrow">&gt;</span>
-      <div class="journey-step"><p class="journey-step-title">Enphase Store</p><p class="journey-step-desc">Searches replacement</p></div>
-      <span class="journey-arrow">&gt;</span>
-      <div class="journey-step"><p class="journey-step-title">Documentation</p><p class="journey-step-desc">Checks compatibility</p></div>
-      <span class="journey-arrow">&gt;</span>
-      <div class="journey-step"><p class="journey-step-title">Purchase &amp; Delivery</p><p class="journey-step-desc">Orders, waits</p></div>
-      <span class="journey-arrow">&gt;</span>
-      <div class="journey-step"><p class="journey-step-title">Installer Toolkit</p><p class="journey-step-desc">Retire + commission</p></div>
-      <span class="journey-bang">!</span>
-      <div class="journey-step"><p class="journey-step-title">Support Call</p><p class="journey-step-desc">If issues arise</p></div>
-    </div>
-    <p class="challenges-note">Every arrow is a context switch. Every transition loses state.</p>
-  </div>
-  <img class="fragmented-img reveal" src="Images/ai-assistant/fragmented-journey-annotated.png" alt="The fragmented journey across Enlighten Manager, Enphase Store, and Installer Toolkit">
-</section>
-
-<!-- JOURNEY DIVIDER (Section 7 from Figma) -->
-<section class="journey-divider-section" id="sec-journey">
-  <h2 class="journey-divider-title reveal">Journey that led us here</h2>
-</section>
-
-<!-- RESEARCH & INSIGHTS (Section 8 from Figma) -->
-<section class="cs-section" id="sec-research">
-  <div class="reveal">
-    <h2 class="section-title">Research &amp; Insights</h2>
-    <div class="research-divider"></div>
-  </div>
-
-  <div class="research-block reveal">
-    <h3 class="research-block-title">Where Installers Lose Time</h3>
-    <div class="research-stat-stack">
-      <div class="research-stat">
-        <p class="research-stat-num">70%</p>
-        <p class="research-stat-label">of installer support issues fall into just 15 recurring categories</p>
-        <p class="research-stat-detail">PLC/connectivity failures (18%) &middot; Inverter not reporting (14%) &middot; Meter configuration errors (11%) &middot; Gateway offline (9%) &middot; Battery commissioning faults (8%)</p>
-      </div>
-      <div class="research-stat">
-        <p class="research-stat-num">45 min</p>
-        <p class="research-stat-label">average time an installer loses per support call</p>
-        <p class="research-stat-detail">15 min average hold time waiting for CS agent &middot; 12 min describing setup because CS has no site context &middot; 10 min on tunneling &amp; remote diagnostics &middot; 8 min re-explaining issue after agent transfer</p>
-      </div>
-      <div class="research-stat">
-        <p class="research-stat-num">3-5x</p>
-        <p class="research-stat-label">context switches between apps during a single installation</p>
-        <p class="research-stat-detail">ITK to ENLM to check site status &middot; ENLM to Store to order replacement parts &middot; ITK to YouTube/docs for wiring guides &middot; ITK to email/phone to contact support &middot; ENLM to spreadsheets to log fleet issues</p>
-      </div>
-      <div class="research-stat">
-        <p class="research-stat-num">38%</p>
-        <p class="research-stat-label">of commissioning sub-steps involve repeated manual entry that AI can automate</p>
-        <p class="research-stat-detail">Serial number entry (typed from barcode labels) / individual device scanning &middot; Site address &amp; customer info (re-entered from proposal) &middot; Panel layout configuration (copied from SLD) &middot; Inverter-to-panel mapping (manual assignment) &middot; Permit &amp; inspection data (duplicated across systems)</p>
-      </div>
-      <div class="research-stat">
-        <p class="research-stat-num">20 min</p>
-        <p class="research-stat-label">spent manually scanning barcodes per job, time away from actual installation work</p>
-        <p class="research-stat-detail">Average 24 microinverters scanned per job &middot; Barcodes often damaged or hard to read on-site &middot; Mis-scans require full re-entry, no batch correction &middot; No offline scan queue, lost data if connectivity drops</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="research-block reveal">
-    <h3 class="research-block-title">From Pain Points To Opportunities</h3>
-    <div class="opportunity-grid">
-      <div class="opportunity-row">
-        <div class="opportunity-cell">
-          <p class="research-stat-num">15-20 min</p>
-          <p class="research-stat-label">spent scanning barcodes one at a time per job</p>
-          <p class="research-stat-detail">16-44 microinverters scanned individually &middot; QR sheets already exist but app only supports single scan &middot; Damaged barcodes require full re-entry</p>
+      <div class="q-row">
+        <div class="q-block">
+          <p class="eyebrow">Problem</p>
+          <p class="d800 q-num">~20,000</p>
+          <p class="d600 q-what">support calls every week</p>
+          <p class="q-p">Half homeowners, half installers. 7.1 min wait, 22 min per call. Version 1 gave everyone the same menus and the same answer: too technical for owners, too slow for installers, invisible to new customers.</p>
         </div>
-        <div class="opportunity-cell">
-          <p class="research-stat-num">Bulk QR Scan</p>
-          <p class="research-stat-label">camera captures entire QR sheet, AI registers all barcodes at once</p>
-          <p class="research-stat-detail">Handles partial reads with targeted retry &middot; Offline queue syncs when connectivity returns &middot; Saves 15-20 min per job</p>
-        </div>
-      </div>
-      <div class="opportunity-row">
-        <div class="opportunity-cell">
-          <p class="research-stat-num">3.2%</p>
-          <p class="research-stat-label">of all support calls are installers stuck at wiring verification</p>
-          <p class="research-stat-detail">Installers wait for senior tech or call support to verify connections &middot; Verification is visual, a pattern AI can learn &middot; Callbacks delay job completion by hours</p>
-        </div>
-        <div class="opportunity-cell">
-          <p class="research-stat-num">AI Wiring Check</p>
-          <p class="research-stat-label">computer vision analyzes wiring photos in real time</p>
-          <p class="research-stat-detail">Pass/fail with specific error callouts and fix guidance &middot; Installer resolves on-site before leaving &middot; Eliminates 3.2% of support calls</p>
-        </div>
-      </div>
-      <div class="opportunity-row">
-        <div class="opportunity-cell">
-          <p class="research-stat-num">Dense documentation</p>
-          <p class="research-stat-label">email, browser, PDFs</p>
-          <p class="research-stat-detail">Installers pause commissioning to search for SLDs, system design docs, device specs &middot; Context lost switching to email/browser/PDF readers &middot; No in-app document access</p>
-        </div>
-        <div class="opportunity-cell">
-          <p class="research-stat-num">Doc Auto-Detect</p>
-          <p class="research-stat-label">upload project docs, AI extracts device info and site details</p>
-          <p class="research-stat-detail">Recognizes SLDs, proposals, system design docs &middot; Pre-fills inventory with confidence scores &middot; In-app access eliminates context switching</p>
-        </div>
-      </div>
-      <div class="opportunity-row">
-        <div class="opportunity-cell">
-          <p class="research-stat-num">Re-entered</p>
-          <p class="research-stat-label">device counts typed manually despite existing design docs</p>
-          <p class="research-stat-detail">Site design docs have exact device counts but system can't extract them &middot; Every number re-entered by hand &middot; Error-prone and duplicated across systems</p>
-        </div>
-        <div class="opportunity-cell">
-          <p class="research-stat-num">Auto-Fill</p>
-          <p class="research-stat-label">AI extracts device types, counts, and config from uploaded files</p>
-          <p class="research-stat-detail">Pre-populates site setup from existing documents &middot; Installer only verifies, not re-enters &middot; Eliminates redundant data entry entirely</p>
+        <div class="q-block">
+          <p class="eyebrow">Approach</p>
+          <p class="d800 q-h">Same assistant, three ways of answering</p>
+          <p class="q-p">It knows who it's talking to, and changes its words, depth and reach.</p>
+          <div class="legend q-legend">
+            <span style="--c:var(--home)"><i></i>Homeowners · ENHO app</span>
+            <span style="--c:var(--install)"><i></i>Installers · Enlighten Manager &amp; Toolkit</span>
+            <span style="--c:var(--guest)"><i></i>Guests · Enphase website</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="constraints-wrapper reveal">
-    <div class="constraint-block">
-      <h3 class="constraint-title">Business Constraints</h3>
-      <p class="constraint-body"><span class="constraint-highlight">Enlighten Manager</span> is a legacy platform used by 100K+ solar professionals globally. Dense information hierarchy, entrenched workflows, and limited frontend flexibility mean <span class="constraint-highlight">we cannot disrupt existing usage patterns.</span> AI assistance must be a separate layer and not embedded within core flows.</p>
+  <section class="sec bg-white">
+    <div class="in">
+      <p class="eyebrow">Key decisions</p>
+      <div class="q-decisions">
+        <article class="q-card">
+          <div class="q-img"><img src="enphase-assets/img/4518db65.png" alt="Storm Guard turned on after the homeowner says yes" loading="lazy"></div>
+          <p class="mono-eyebrow c-home">Homeowners</p>
+          <h3 class="d800">Act after a yes</h3>
+          <p>If the API allows it, the assistant can do it. It shows what will change and waits for a yes.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img wide"><img src="enphase-assets/img/36146689.png" alt="The assistant extracts site details from the single line diagram for the installer to review" loading="lazy"></div>
+          <p class="mono-eyebrow c-install">Installers · Enlighten Manager</p>
+          <h3 class="d800">From documents to a live site</h3>
+          <p>The installer uploads the proposal and SLD once. The assistant extracts the site, the installer reviews it, and the site is ready to commission.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img"><img src="enphase-assets/img/fa8f6da5.png" alt="AI wiring check naming the exact failing part" loading="lazy"></div>
+          <p class="mono-eyebrow c-install">Installers · Installer Toolkit</p>
+          <h3 class="d800">On the roof, AI lives inside the flow</h3>
+          <p>Commissioning happens offline, so a chatbot won’t work. Guidance is pre-cached, checks run in the flow, and results sync later.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img"><img src="enphase-assets/img/a6d07331.png" alt="Potential savings estimate with an option to talk to a solar specialist" loading="lazy"></div>
+          <p class="mono-eyebrow c-guest">Guests</p>
+          <h3 class="d800">A cost estimate, one step at a time</h3>
+          <p>Address, roof shading, usage and goals, each on its own screen with a reason why it’s asked.</p>
+        </article>
+      </div>
     </div>
-    <div class="constraint-block">
-      <h3 class="constraint-title">Technical Constraints</h3>
-      <p class="constraint-body"><span class="constraint-highlight">Installer Toolkit</span> is used by 50K+ field technicians. Commissioning is a 6-step guided process that happens largely offline. Online preparation, then <span class="constraint-highlight">offline commissioning</span>, then online sync. <span class="constraint-highlight">A persistent AI layer is not viable here.</span> AI assistance must be embedded, offline capable, and non-blocking.</p>
+  </section>
+
+  <section class="sec bg-gray">
+    <div class="in">
+      <p class="eyebrow">Results · in production</p>
+      <div class="q-results">
+        <div class="hd" style="--c:var(--home)"><i></i><b>Enphase AI Assistant</b><span>pilot · first 2 months</span></div>
+        <div class="val-stats">
+          <div><p class="d800 n">50,000</p><p class="d">homeowners in the pilot</p></div>
+          <div><p class="d800 n">16,000+</p><p class="d">conversations</p></div>
+          <div><p class="d800 n">85%</p><p class="d">positive feedback</p></div>
+          <div><p class="d800 n">&lt;1%</p><p class="d">escalated to a person</p></div>
+        </div>
+        <div class="hd" style="--c:var(--install)"><i></i><b>AI wiring check</b><span>Installer Toolkit</span></div>
+        <div class="val-stats">
+          <div><p class="d800 n">8,545</p><p class="d">AI analyses run</p></div>
+          <div><p class="d800 n">797</p><p class="d">installations using it</p></div>
+          <div><p class="d800 n">103</p><p class="d">real wiring errors caught on site</p></div>
+          <div><p class="d800 n">&gt;90%</p><p class="d">overall AI accuracy</p></div>
+        </div>
+      </div>
+
+      <a class="vcard q-video" href="https://www.youtube.com/watch?v=woQBVONtgkM" target="_blank" rel="noopener" aria-label="Watch the Enphase AI Assistant product launch video on YouTube">
+        <span class="scr" style="left:calc(740 / 1408 * 100%);top:calc(50 / 640 * 100%)"><img src="enphase-assets/img/8b4473a8.png" alt="" loading="lazy"></span>
+        <span class="scr" style="left:calc(950 / 1408 * 100%);top:calc(100 / 640 * 100%)"><img src="enphase-assets/img/4518db65.png" alt="" loading="lazy"></span>
+        <span class="scr" style="left:calc(1160 / 1408 * 100%);top:calc(150 / 640 * 100%)"><img src="enphase-assets/img/ac6cdcdf.png" alt="" loading="lazy"></span>
+        <span class="fade"></span>
+        <span class="txt">
+          <span class="play"></span>
+          <span class="d800 vt">Product launch video</span>
+          <span class="w">Watch on YouTube →</span>
+        </span>
+      </a>
+
+      <div class="q-cta">
+        <button type="button" class="btn" data-view="full">Read the full case study →</button>
+      </div>
     </div>
+  </section>
+</main>
+
+<div id="fullView">
+
+<!-- ===================== HERO ===================== -->
+<header class="hero bg-gray">
+  <h1 class="d800">Enphase AI Assistant</h1>
+  <p class="sub">One assistant, built for three very different people.</p>
+  <p class="meta">
+    <span>UX Owner</span><span class="dot">·</span><span>12 months</span><span class="dot">·</span><span>Homeowner app · Enlighten Manager · Installer Toolkit · Website</span><span class="dot">·</span><span>Conversational AI · UXR</span>
+  </p>
+  <div class="hero-screens">
+    <div class="desk"><img src="enphase-assets/img/7e3cf924.png" width="2080" height="1254" alt="Enlighten Manager dashboard with the Enphase Assistant panel open on the right"></div>
+    <img class="phone" src="enphase-assets/img/hero-phone.png" width="484" height="1094" alt="Enphase Assistant on the homeowner phone app">
   </div>
+  <div class="legend">
+    <span style="--c:var(--home)"><i></i>Homeowners · ENHO app</span>
+    <span style="--c:var(--install)"><i></i>Installers · Enlighten Manager &amp; Toolkit</span>
+    <span style="--c:var(--guest)"><i></i>Guests · Enphase website</span>
+  </div>
+</header>
 
-  <div class="section-divider reveal"></div>
+<!-- ===================== MEET THE THREE ===================== -->
+<section class="sec bg-white">
+  <div class="in stack-48">
+    <h2 class="d800 h-sec">7:04 PM. Same assistant, three people.</h2>
+    <div class="people">
+      <div class="person">
+        <div class="ph"><img src="enphase-assets/img/01703c52.jpg" alt="Alicia, a homeowner" loading="lazy"></div>
+        <p class="d600 name c-home">Alicia</p>
+        <p class="role">Homeowner, during a grid outage</p>
+        <p class="q">“Is the house okay? Will the battery last?”</p>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="enphase-assets/img/9a85f96c.png" alt="Marco, an installer" loading="lazy"></div>
+        <p class="d600 name c-install">Marco</p>
+        <p class="role">Installer, site 6 of 8 today</p>
+        <p class="q">“Which site is this chat even about?”</p>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="enphase-assets/img/7877d73a.jpg" alt="Sam, a guest on the website" loading="lazy"></div>
+        <p class="d600 name c-guest">Sam</p>
+        <p class="role">Guest, just got a $240 bill</p>
+        <p class="q">“Is solar worth it for a house like mine?”</p>
+      </div>
+    </div>
+    <p class="footnote">Composite characters based on research participants.</p>
+  </div>
+</section>
 
-  <div class="user-testing-block reveal">
-    <h3 class="research-block-title">User Testing Insights</h3>
-    <div class="ut-table">
-      <div class="ut-table-header">
-        <span>Finding</span>
-        <span>Action</span>
+<!-- ===================== PROBLEM ===================== -->
+<section class="sec bg-gray" id="problem">
+  <div class="in stack-48">
+    <div class="problem-top">
+      <div class="big-stat">
+        <p class="eyebrow">Problem</p>
+        <p class="d800 num">~20,000</p>
+        <p class="d600 what">support calls every week</p>
+        <p class="det">Half homeowners, half installers. <br>7.1 min wait, 22 min per call.</p>
       </div>
-      <div class="ut-row">
-        <p class="ut-finding">Installers wanted to set context and filters for every output</p>
-        <p class="ut-action">Added "restart conversation" and context-switch affordances. Users need to pivot without starting over.</p>
+      <div class="callers">
+        <div class="col" style="--c:var(--home)">
+          <h3 class="d600 c-home">Homeowners call about</h3>
+          <div class="hbar"><span class="l">Site status</span><span class="b"><i style="--v:298"></i><b>11.9%</b></span></div>
+          <div class="hbar"><span class="l">Gateway connectivity</span><span class="b"><i style="--v:248"></i><b>9.9%</b></span></div>
+          <div class="hbar"><span class="l">Battery</span><span class="b"><i style="--v:120"></i><b>4.8%</b></span></div>
+          <div class="hbar"><span class="l">System access</span><span class="b"><i style="--v:83"></i><b>3.3%</b></span></div>
+        </div>
+        <div class="col" style="--c:var(--install)">
+          <h3 class="d600 c-install">Installers call about</h3>
+          <div class="hbar"><span class="l">Microinverters not reporting</span><span class="b"><i style="--v:207"></i><b>8.27%</b></span></div>
+          <div class="hbar"><span class="l">Site status check</span><span class="b"><i style="--v:170"></i><b>6.8%</b></span></div>
+          <div class="hbar"><span class="l">Network / Wi-Fi</span><span class="b"><i style="--v:123"></i><b>4.9%</b></span></div>
+          <div class="hbar"><span class="l">Gateway replacement</span><span class="b"><i style="--v:121"></i><b>4.85%</b></span></div>
+        </div>
       </div>
-      <div class="ut-row">
-        <p class="ut-finding">Initial design was extremely conversational</p>
-        <p class="ut-action">Prioritized chip-based interactions over open text fields. Most installer queries fall into predictable categories.</p>
+    </div>
+
+    <div class="stage" style="--w:1408;--h:600;--nc:var(--orange)">
+      <div class="stage-in">
+        <div class="v1-copy" style="left:0;top:204px">
+          <p class="eyebrow" style="color:var(--gray)">Version 1</p>
+          <p class="d600 h">Same menus and the same answer for everyone.</p>
+          <p class="p">Too technical for owners. Too slow for installers. Invisible to new customers.</p>
+        </div>
+        <img class="mock" src="enphase-assets/img/mock-v1.png" width="641" height="521" style="left:600px;top:40px" alt="Version 1 of the assistant: the same three role buttons for everyone, then sixteen category buttons before you can type" loading="lazy">
+        <img class="arrow" src="enphase-assets/svg/arrow-64534.svg" style="left:659px;top:451px" alt="">
+        <p class="note" style="left:620px;top:540px;transform:rotate(2deg)">everyone got the
+same three buttons</p>
+        <img class="arrow" src="enphase-assets/svg/arrow-64536.svg" style="left:1169px;top:178px" alt="">
+        <p class="note" style="left:1262px;top:190px;transform:rotate(-3deg)">16 buttons
+before you
+can type</p>
       </div>
-      <div class="ut-row">
-        <p class="ut-finding">Morning Brief was opened by 82% of test users on first login</p>
-        <p class="ut-action">Confirmed the AI Morning Brief as the default landing experience. Proactive summaries beat reactive dashboards.</p>
+    </div>
+    <p class="source">Source: Enphase support data, 2024.</p>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section class="sec bg-white" id="research">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Research</p>
+      <h2 class="d800 h-sec">Behavior over demographics</h2>
+      <p class="lede">Three sources, checked against each other.</p>
+    </div>
+    <div class="src-stats">
+      <div><p class="d800 n">43,665</p><p class="d600 t">support calls analysed</p><p class="d">plus homeowner tickets and early assistant query logs</p></div>
+      <div><p class="d800 n">8</p><p class="d600 t">field shadowing sessions</p><p class="d">with installers during live commissioning</p></div>
+      <div><p class="d800 n">30+</p><p class="d600 t">incident case logs studied</p><p class="d">real support cases, traced from first alert to resolution</p></div>
+    </div>
+    <div class="intents">
+      <h3 class="d600">What people were trying to do</h3>
+      <p class="sub">Share of queries and support transcripts, clustered by intent and split by who asked</p>
+      <div class="keys">
+        <span style="--c:var(--home)"><i></i>Homeowners</span>
+        <span style="--c:var(--install)"><i></i>Installers</span>
+        <span style="--c:var(--guest)"><i></i>Guests</span>
       </div>
-      <div class="ut-row">
-        <p class="ut-finding">Installers trusted AI for status checks within the first session</p>
-        <p class="ut-action">Progressive intelligence validated. Start with confirmations, earn trust, then expand to diagnostics.</p>
+      <div class="chart" role="img" aria-label="Diagnose a problem 40% (homeowners 22%, installers 18%), understand my bill 25%, set up hardware 20%, explore solar 15%">
+        <div class="labels"><span>Diagnose a problem</span><span>Understand my bill</span><span>Set up hardware</span><span>Explore solar</span></div>
+        <div class="grid"><i style="left:0"></i><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i><i style="left:100%"></i></div>
+        <div class="bars">
+          <div class="bar" data-l="Diagnose a problem"><i style="--c:var(--home);width:43.75%"></i><i style="--c:var(--install);width:36%"></i><b>40%</b><small>Homeowners 22% · Installers 18%</small></div>
+          <div class="bar" data-l="Understand my bill"><i style="--c:var(--home);width:50%"></i><b>25%</b></div>
+          <div class="bar" data-l="Set up hardware"><i style="--c:var(--install);width:40%"></i><b>20%</b></div>
+          <div class="bar" data-l="Explore solar"><i style="--c:var(--guest);width:30%"></i><b>15%</b></div>
+        </div>
+        <div class="axis"><span style="left:0">0%</span><span style="left:20%">10%</span><span style="left:40%">20%</span><span style="left:60%">30%</span><span style="left:80%">40%</span><span style="left:100%">50%</span></div>
       </div>
-      <div class="ut-row ut-row-divider">
-        <p class="ut-finding">Cross-product handoff was the highest-rated feature</p>
-        <p class="ut-action">Doubled down on the ENLM to Store to ITK context bridge. Made the transition seamless with pre-loaded device recommendations.</p>
-      </div>
-      <div class="ut-row">
-        <p class="ut-finding">Installers wanted chat history and case references</p>
-        <p class="ut-action">Introduced Chat + Case History feature, bringing memory and continuity into the support experience, grounded in previous interactions.</p>
-      </div>
-      <div class="ut-row">
-        <p class="ut-finding">The question still remained: is this product compatible?</p>
-        <p class="ut-action">Made compatibility validation a mandatory step in the Store AI flow. This saves returns, RMAs, and installer frustration.</p>
-      </div>
-      <div class="ut-row">
-        <p class="ut-finding">Threaded conversations went unused. Installers preferred a single flowing chat and only referenced history when reviewing past cases.</p>
-        <p class="ut-action">Removed thread-based navigation entirely. Replaced it with a flat conversation view and a searchable history panel for revisiting older sessions.</p>
+      <div class="note-wrap">
+        <img class="arrow" src="enphase-assets/svg/arrow-64597.svg" style="left:984px;top:192px" alt="">
+        <p class="note" style="left:1010px;top:169px;transform:rotate(2deg)">same question,
+two very different people</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REIMAGINING ENLIGHTEN MANAGER (Section 9 from Figma) -->
-<section class="product-section" id="sec-enlm">
-  <div class="reveal">
-    <h2 class="product-title center">Reimagining Enlighten Manager with AI</h2>
-    <p class="product-body">The moment Alex opens Enlighten Manager, the AI greets him with a prioritized summary. No more scanning dashboards. Our research showed 6.8% of all support calls are just installers asking "is my site OK?". AI eliminates that call entirely.</p>
-    <p class="product-note">In Enlighten Manager, AI is analytical. It summarizes fleets, finds trends, prioritizes work, and generates reports.</p>
-  </div>
-
-  <div class="reveal">
-    <h3 class="product-subtitle">Key Features</h3>
-    <img class="enlm-feature-img" src="Images/ai-assistant/enlm/dashboard-hero.png" alt="AI-powered Enlighten Manager dashboard with priority alerts" style="margin-top:16px;">
-  </div>
-
-  <div class="enlm-features-layout reveal">
-    <div class="enlm-left-col">
-      <div>
-        <img class="enlm-feature-img" src="Images/ai-assistant/enlm/site-status.png" alt="Site status at a glance">
-        <p class="enlm-feature-label">Site status at a glance</p>
+<!-- ===================== PERSONAS ===================== -->
+<section class="sec bg-white" id="archetypes">
+  <div class="in stack-48">
+    <h2 class="d800 h-sec">Three archetypes</h2>
+    <div class="archetypes">
+      <div class="arch" style="--c:var(--home)">
+        <div class="av"><img src="enphase-assets/img/01703c52.jpg" alt="" loading="lazy"></div>
+        <p class="kind c-home">Homeowner</p>
+        <p class="d600 t">The Reassurance Seeker</p>
+        <p class="q">“I get scared when I see an error, especially when I don’t know what it means.”</p>
+        <div class="meters">
+          <div class="meter"><span>Fluency</span><i style="--v:62"></i></div>
+          <div class="meter"><span>Stress</span><i style="--v:176"></i></div>
+          <div class="meter"><span>Urgency</span><i style="--v:189"></i></div>
+          <div class="meter"><span>Ownership</span><i style="--v:110"></i></div>
+        </div>
+        <p class="needs">Needs: One sentence: what happened, am I safe, what next.</p>
       </div>
-      <div>
-        <img class="enlm-feature-img" src="Images/ai-assistant/enlm/chat-detail.png" alt="AI Assistant chat detail">
+      <div class="arch" style="--c:var(--install)">
+        <div class="av"><img src="enphase-assets/img/64dad380.jpg" alt="" loading="lazy"></div>
+        <p class="kind c-install">Installer</p>
+        <p class="d600 t">The Time-Boxed Expert</p>
+        <p class="q">“When I’m on-site, I don’t have time to read long documents.”</p>
+        <div class="meters">
+          <div class="meter"><span>Fluency</span><i style="--v:202"></i></div>
+          <div class="meter"><span>Stress</span><i style="--v:194"></i></div>
+          <div class="meter"><span>Urgency</span><i style="--v:163"></i></div>
+          <div class="meter"><span>Ownership</span><i style="--v:209"></i></div>
+        </div>
+        <p class="needs">Needs: Raw data, the right site, one tap.</p>
       </div>
-    </div>
-    <div>
-      <img class="enlm-feature-img" src="Images/ai-assistant/enlm/chat-full.png" alt="AI Assistant chat with context-aware conversation">
-      <div class="enlm-annotation">
-        <p class="enlm-annotation-title">AI Assistant chat</p>
-      </div>
-      <p class="enlm-annotation-desc">Context-aware conversation with installer history</p>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-top:32px;">
-    <img class="enlm-feature-img" src="Images/ai-assistant/enlm/reports.png" alt="AI-generated downloadable reports with natural language">
-    <div class="enlm-annotation" style="justify-content:flex-end;">
-      <div>
-        <p class="enlm-annotation-title">Quick and easy report download</p>
-        <p class="enlm-annotation-desc">AI-generated downloadable reports, all with natural language</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="journey-steps-section reveal">
-    <h3 class="journey-steps-title">And this is where the context comes alive</h3>
-    <div class="journey-steps-grid">
-      <div class="journey-step-card">
-        <img src="Images/ai-assistant/enlm/journey-step1.png" alt="Step 1: Installer opens AI assistant">
-        <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">1</span><span class="step-label">Installer opens AI assistant</span></span><span class="step-pair"><span class="step-num">2</span><span class="step-label">AI asks for project documents</span></span><span class="step-pair"><span class="step-num">3</span><span class="step-label">Documents uploaded &amp; processed</span></span></div>
-      </div>
-      <div class="journey-step-card">
-        <img src="Images/ai-assistant/enlm/journey-step2.png" alt="Step 2: AI extracts site details from SLD">
-        <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">4</span><span class="step-label">AI extracts site details from SLD</span></span><span class="step-pair"><span class="step-num">5</span><span class="step-label">Installer reviews extracted data</span></span></div>
-      </div>
-      <div class="journey-step-card">
-        <img src="Images/ai-assistant/enlm/journey-step3.png" alt="Step 3: Site created, ready to commission">
-        <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">6</span><span class="step-label">Site created, ready to commission</span></span></div>
-      </div>
-      <div class="journey-step-card">
-        <img src="Images/ai-assistant/enlm/journey-step4.png" alt="Step 4: Installation checklist generated">
-        <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">7</span><span class="step-label">Installation checklist generated</span></span></div>
-      </div>
-      <div class="journey-step-card">
-        <img src="Images/ai-assistant/enlm/journey-step5.png" alt="Step 5: Context carries to next job">
-        <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">8</span><span class="step-label">Context carries to next job</span></span></div>
-      </div>
-    </div>
-    <p class="journey-steps-title reveal" style="margin-top:64px;">From site to store, AI carries context across products.</p>
-  </div>
-</section>
-
-<!-- REIMAGINING ENPHASE STORE (Section 10 from Figma) -->
-<section class="product-section" id="sec-store">
-  <div class="reveal">
-    <h2 class="product-title center">Reimagining Enphase Store with AI</h2>
-    <p class="product-body">Today, the Store knows nothing about the installer's current job. Our research found that installers switch between 3+ apps for a single task, and every purchase starts from a blank search page. With AI, the Store receives full context from ENLM: the site, system size, installed devices, and what's missing. It recommends compatible hardware, flags mismatches, and builds a ready-to-order cart.</p>
-    <p class="product-note">In Store, AI is a shopping assistant. It surfaces compatible products, creates bundles, checks inventory, and turns every site activation into a purchasing moment.</p>
-  </div>
-
-  <div class="reveal">
-    <img class="product-img illustration" src="Images/ai-assistant/store/store-hero.png" alt="AI-powered Enphase Store">
-  </div>
-
-  <div class="reveal" style="margin-top:48px;">
-    <img class="product-img" src="Images/ai-assistant/store/store-screen1.png" alt="Store AI recommending compatible products">
-    <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">9</span><span class="step-label">Store already has context of equipment details</span></span></div>
-  </div>
-
-  <div class="reveal" style="margin-top:48px;">
-    <img class="product-img" src="Images/ai-assistant/store/store-screen2.png" alt="Store AI building a ready-to-order cart">
-    <div class="step-badge" style="justify-content:flex-end;"><span class="step-pair"><span class="step-num">10</span><span class="step-label">AI builds the cart for installer</span></span></div>
-  </div>
-</section>
-
-<!-- REIMAGINING INSTALLER TOOLKIT (Section 11 from Figma) -->
-<section class="product-section" id="sec-itk">
-  <div class="reveal">
-    <h2 class="product-title center">Reimagining Installer Toolkit with AI</h2>
-    <p class="product-body">Commissioning happens offline. A chatbot won't work here. Our research found that 3.2% of all support calls come from installers stuck mid-installation with no guidance. AI is embedded directly into the workflow: a wiring analyzer that catches errors before the installer leaves the roof, and a bulk scanner that replaces 20 minutes of barcode entry with a single photo.</p>
-    <p class="product-note">In Toolkit, AI is practical. It validates wiring, bulk-scans devices, pre-caches guidance for offline use, and prevents the support call before it happens.</p>
-  </div>
-
-  <div class="product-divider reveal"></div>
-
-  <div class="reveal">
-    <img class="product-img illustration-lg" src="Images/ai-assistant/itk/itk-hero.png" alt="Installer Toolkit overview">
-  </div>
-
-  <div class="reveal">
-    <h3 class="product-subtitle">Key Journeys</h3>
-  </div>
-
-  <div class="reveal">
-    <h3 class="product-subtitle" style="margin-top:32px;">AI Wiring Check</h3>
-    <p class="product-body" style="font-size:16px;">Installer photographs wiring connections on-site. Vision AI analyzes the image in real-time, checking for compliance issues, incorrect connections, and safety concerns. Returns pass/fail with specific error callouts and fix guidance. Eliminates 3.2% of support calls from installers stuck at this step.</p>
-    <div class="mobile-screens" style="margin-top:32px;">
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-1.png" alt="Capture wiring photo">
-        <span class="mobile-screen-label">List of wiring configurations</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-2.png" alt="Photo queue & history">
-        <span class="mobile-screen-label">Capture image</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-3.png" alt="AI analysis running">
-        <span class="mobile-screen-label">Image uploading</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-4.png" alt="Pass/fail results">
-        <span class="mobile-screen-label">Guided flow: upload all images or skip</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-5.png" alt="Error detail & location">
-        <span class="mobile-screen-label">Anchor screen to show AI analysis of wiring configurations</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/wiring-6.png" alt="Step-by-step fix guide">
-        <span class="mobile-screen-label">Step-by-step fix guide</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-top:64px;">
-    <h3 class="product-subtitle" style="margin-top:0;">Bulk Device Scan</h3>
-    <p class="product-body" style="font-size:16px;">Camera captures the entire QR sheet in one shot. AI detects and registers all serial numbers simultaneously. Handles partial reads with targeted retry guidance. Works offline with sync-on-reconnect. Saves 15-20 minutes per job compared to scanning 24+ barcodes individually.</p>
-    <div class="mobile-screens three-col" style="margin-top:32px;">
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/bulk-1.png" alt="Single barcode scan">
-        <span class="mobile-screen-label">Single barcode scan</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/bulk-2.png" alt="Bulk QR sheet capture">
-        <span class="mobile-screen-label">Bulk QR sheet capture</span>
-      </div>
-      <div class="mobile-screen">
-        <img src="Images/ai-assistant/itk/bulk-3.png" alt="All devices registered">
-        <span class="mobile-screen-label">All devices registered</span>
+      <div class="arch" style="--c:var(--guest)">
+        <div class="av"><img src="enphase-assets/img/7877d73a.jpg" alt="" loading="lazy"></div>
+        <p class="kind c-guest">Guest</p>
+        <p class="d600 t">The Curious Skeptic</p>
+        <p class="q">“I have a problem. I don’t know which product solves it.”</p>
+        <div class="meters">
+          <div class="meter"><span>Fluency</span><i style="--v:22"></i></div>
+          <div class="meter"><span>Stress</span><i style="--v:31"></i></div>
+          <div class="meter"><span>Urgency</span><i style="--v:26"></i></div>
+          <div class="meter"><span>Ownership</span><i style="--v:9"></i></div>
+        </div>
+        <p class="needs">Needs: A rough answer, then a human when ready.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- OUTCOME -->
-<section class="cs-section" id="sec-outcome">
-  <div class="reveal">
-    <h2 class="section-title">Outcome</h2>
-  </div>
-  <div class="outcome-grid reveal">
-    <div class="outcome-card">
-      <div class="outcome-num-row">
-        <span class="outcome-num">01</span>
-        <div class="outcome-bar orange"></div>
-      </div>
-      <p class="outcome-card-title">Contextual Memory</p>
-      <p class="outcome-card-desc">AI retains company, fleet, site, and device context across sessions. Instead of asking "Which site?", it already knows.</p>
+<!-- ===================== HOW IT ADAPTS ===================== -->
+<section class="sec bg-dark adapt" id="approach">
+  <div class="in">
+    <div class="sec-head adapt-head">
+      <p class="eyebrow">Approach</p>
+      <h2 class="d800 h-sec">Same assistant, three ways of answering</h2>
+      <p class="lede">It knows who it's talking to, and changes its words, depth and reach.</p>
     </div>
-    <div class="outcome-card">
-      <div class="outcome-num-row">
-        <span class="outcome-num">02</span>
-        <div class="outcome-bar blue"></div>
-      </div>
-      <p class="outcome-card-title">Saved Workspaces</p>
-      <p class="outcome-card-desc">Persistent scopes like "California Sites" or "Gateway Issues" become focused AI contexts that carry between sessions.</p>
-    </div>
-    <div class="outcome-card">
-      <div class="outcome-num-row">
-        <span class="outcome-num">03</span>
-        <div class="outcome-bar red"></div>
-      </div>
-      <p class="outcome-card-title">Smart Alerts</p>
-      <p class="outcome-card-desc">AI prioritizes alerts by severity and business impact. It surfaces what matters first and suggests next actions.</p>
-    </div>
-  </div>
+    <div class="stage" style="--w:1408;--h:710;--nc:var(--orange)">
+      <div class="stage-in">
+        <p class="d600 t-role c-home" style="left:0;top:20px">Homeowner</p>
+        <div class="clip" style="left:0;top:70px;height:620px"><img src="enphase-assets/img/4518db65.png" width="550" height="1546" alt="Homeowner asks the assistant to make sure the battery is full before a storm; it asks first, then turns on Storm Guard" loading="lazy"></div>
+        <p class="note" style="left:300px;top:260px;transform:rotate(3deg)">everyday words</p>
+        <p class="note" style="left:305px;top:405px;transform:rotate(-2deg)">asks first,
+then acts</p>
+        <p class="note" style="left:300px;top:570px;transform:rotate(2deg)">acts on their
+own system</p>
 
-  <div class="reveal" style="margin-top:48px;">
-    <h2 class="section-title">Impact</h2>
+        <p class="d600 t-role c-install" style="left:480px;top:-40px">Installer</p>
+        <div class="clip" style="left:480px;top:10px;height:611px"><img src="enphase-assets/img/fa8f6da5.png" width="550" height="1222" alt="Installer Toolkit AI wiring check naming the exact failing part" loading="lazy"></div>
+        <p class="note" style="left:780px;top:160px;transform:rotate(2deg)">checks the work
+on site</p>
+        <p class="note" style="left:780px;top:340px;transform:rotate(-2deg)">names the exact
+part, not "a fault"</p>
+
+        <p class="d600 t-role c-guest-l" style="left:960px;top:80px">Guest</p>
+        <div class="clip" style="left:960px;top:130px;height:438px"><img src="enphase-assets/img/a6d07331.png" width="550" height="876" alt="Guest sees a savings estimate and an option to schedule a call with a solar specialist" loading="lazy"></div>
+        <p class="note" style="left:1260px;top:250px;transform:rotate(3deg)">an estimate,
+not a promise</p>
+        <p class="note" style="left:1260px;top:430px;transform:rotate(-2deg)">hands over
+to a person</p>
+
+        <img class="arrow" src="enphase-assets/svg/arrow-64693.svg" style="left:217px;top:279px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64694.svg" style="left:217px;top:387px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64695.svg" style="left:217px;top:594px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64696.svg" style="left:745px;top:185px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64697.svg" style="left:613px;top:339px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64698.svg" style="left:1199px;top:279px" alt="">
+        <img class="arrow" src="enphase-assets/svg/arrow-64699.svg" style="left:1223px;top:444px" alt="">
+        <img class="arrow" src="enphase-assets/svg/loop-64700.svg" style="left:1085px;top:271px;transform:rotate(3deg)" alt="">
+      </div>
+    </div>
+    <p class="foot">Billing, warranty and grid settings never go through the assistant. It hands over a secure link instead.</p>
   </div>
-  <div class="impact-grid reveal">
-    <div class="impact-card">
-      <p class="impact-num">3 products</p>
-      <p class="impact-label">connected into one journey</p>
+</section>
+
+<!-- ===================== HOMEOWNERS ===================== -->
+<section class="sec bg-white" id="homeowners">
+  <div class="in ho">
+    <div class="sec-head ho-head">
+      <p class="eyebrow plain c-home">Homeowners</p>
+      <h2 class="d800 h-sec lh110">From “is something broken?” to “here’s what to do”</h2>
+      <p class="lede lh140">What homeowners need, and what the assistant is allowed to do about it.</p>
     </div>
-    <div class="impact-card">
-      <p class="impact-num">~35%</p>
-      <p class="impact-label">faster site-to-installation journey, including site creation to commissioning devices</p>
+
+    <div class="context">
+      <p class="mono-eyebrow c-home">Context</p>
+      <h3 class="d800 h36" style="font-size:36px;line-height:1.1">What homeowners came with</h3>
+      <div class="cards4">
+        <div class="card-top"><p class="d600 h">“Is something broken?”</p><p>A dip in a graph reads as failure.</p><span class="tag">Diary study</span></div>
+        <div class="card-top"><p class="d600 h">Storms and outages</p><p>The most urgent questions come when the power is out.</p><span class="tag">Case logs (30+)</span></div>
+        <div class="card-top"><p class="d600 h">Do it, but ask first</p><p>They want the task done, not a tutorial.</p><span class="tag">Interviews</span></div>
+        <div class="card-top"><p class="d600 h">kW, SoC, CT?</p><p>Jargon stalls them. Plain words and one number work.</p><span class="tag">Usability tests</span></div>
+      </div>
+      <p class="five-label">Five ways it helps, set by what it can reach</p>
+      <div class="five">
+        <div><b>01  Answer</b><span class="api">Public API · read</span><span class="what">AI reads, explains</span></div>
+        <div><b>02  Act</b><span class="api">Public API · write</span><span class="what">AI acts after a yes</span></div>
+        <div><b>03  Guide</b><span class="api">Deep links · articles</span><span class="what">Homeowner acts, AI guides</span></div>
+        <div><b>04  Hand off</b><span class="api">Support agent</span><span class="what">A person takes over</span></div>
+        <div><b>05  Flag</b><span class="api">Guardrail</span><span class="what">Says when something’s wrong</span></div>
+      </div>
     </div>
-    <div class="impact-card">
-      <p class="impact-num">8,545</p>
-      <p class="impact-label">AI Wiring checks in ITK, 797 installations using AI wiring check, 103 true wiring errors caught by AI</p>
+
+    <!-- Mode 01 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-home">01 · Public API · read</p><h3 class="d800 h40">Answer from live data</h3></div>
+        <p class="body18">Answers lead with one sentence and one number. The chart comes second.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:794;--nc:var(--home)">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/e742f5b9.png" width="550" height="1298" alt="" loading="lazy"></div><figcaption class="cap">Consumption: number, then breakdown</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/24287164.png" width="550" height="1520" alt="" loading="lazy"></div><figcaption class="cap">Production: chart plus one tip</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/f460091f.png" width="550" height="1194" alt="" loading="lazy"></div><figcaption class="cap">EV charging, at a glance</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-64840.svg" style="left:895px;top:135px" alt="">
+          <p class="note" style="left:966px;top:120px;transform:rotate(2deg)">a short question
+gets a short answer</p>
+          <img class="arrow" src="enphase-assets/svg/arrow-64850.svg" style="left:605px;top:383px" alt="">
+          <p class="note" style="left:670px;top:644px;transform:rotate(2deg)">one sentence first,
+the chart second</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 02 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-home">02 · Public API · write, after confirmation</p><h3 class="d800 h40">Act after a yes</h3></div>
+        <p class="body18">If the API allows it, the assistant can do it. It shows what will change and waits for a yes.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:807;--nc:var(--home)">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/2be1f3e5.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Suggests charging before a cloudy day</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/eb05e52a.png" width="550" height="1194" alt="" loading="lazy"></div><figcaption class="cap">Savings tip, then Manage Schedule</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/4518db65.png" width="550" height="1546" alt="" loading="lazy"></div><figcaption class="cap">Storm Guard, turned on after a yes</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-64843.svg" style="left:859px;top:272px" alt="">
+          <p class="note" style="left:966px;top:250px;transform:rotate(2deg)">says exactly what
+will change</p>
+          <img class="arrow" src="enphase-assets/svg/arrow-64845.svg" style="left:859px;top:508px" alt="">
+          <p class="note" style="left:966px;top:500px;transform:rotate(-2deg)">nothing happens
+until "Turn on"</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 03 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-home">03 · Deep links · help articles</p><h3 class="d800 h40">Guide with links</h3></div>
+        <p class="body18">Where the API stops, the assistant links to the exact screen or article and talks through the steps.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:784;--nc:var(--home)">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/8b4473a8.png" width="550" height="1500" alt="" loading="lazy"></div><figcaption class="cap">Storm prep, with a link to Load Controls</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/b23944aa.png" width="550" height="1196" alt="" loading="lazy"></div><figcaption class="cap">Grid status, then where to change it</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/ca170d5c.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Wi-Fi reconnect, step by step</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/8574ef0a.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Deep link to the exact setting</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-64847.svg" style="left:1168px;top:91px" alt="">
+          <p class="note" style="left:1253px;top:40px;font-size:19px;transform:rotate(-3deg)">lands on the
+exact setting</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 04 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-home">04 · Support agent · same thread</p><h3 class="d800 h40">Transfer to an agent</h3></div>
+        <p class="body18">When the assistant can’t fix it, a support expert joins the same thread. Homeowners keep their place in the queue while they use the app.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:650">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/2bdd03d9.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Asks for an agent, connecting</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/adee87ac.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Queue position and wait time</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/10ddad35.png" width="550" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Keeps their place in the queue</figcaption></figure>
+            <figure class="shot" style="--sw:263px"><div class="frame"><img src="enphase-assets/img/b934a85e.png" width="526" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Back in the app, alerted when the agent replies</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 05 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-home">05 · Guardrail</p><h3 class="d800 h40">Say when something goes wrong</h3></div>
+        <p class="body18">Dropped connections and rate limits show as a banner above the chat, so the answer below stays readable.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:630;--nc:#d9a400">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot" style="--sw:263px"><div class="frame"><img src="enphase-assets/img/952091f9.png" width="526" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Default</figcaption></figure>
+            <figure class="shot" style="--sw:263px"><div class="frame"><img src="enphase-assets/img/be21dcfe.png" width="526" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Connection interrupted</figcaption></figure>
+            <figure class="shot" style="--sw:263px"><div class="frame"><img src="enphase-assets/img/135623ee.png" width="526" height="1192" alt="" loading="lazy"></div><figcaption class="cap">Too many requests</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-64849.svg" style="left:876px;top:47px" alt="">
+          <p class="note" style="left:932px;top:30px;transform:rotate(2deg)">a banner on top,
+the answer stays
+readable</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ===================== INSTALLERS ===================== -->
+<section class="sec bg-gray" id="installers">
+  <div class="in inst">
+    <div class="sec-head">
+      <p class="eyebrow plain c-install">Installers</p>
+      <h2 class="d800 h-sec lh110">Carry the job, not the clipboard</h2>
+      <p class="lede lh140" style="max-width:790px">5 to 10 sites a day, across three products. Every switch used to lose the context.</p>
+    </div>
+
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-install">Research</p><h3 class="d800 h40">Where installers lose time</h3></div>
+      </div>
+      <div class="stats4">
+        <div><p class="d800 n">29 min</p><p class="d">per support call: a 7.1 min wait, then 22 min on the call</p></div>
+        <div><p class="d800 n">3–5×</p><p class="d">app switches per installation</p></div>
+        <div><p class="d800 n">70%</p><p class="d">of issues in 15 recurring categories</p></div>
+        <div><p class="d800 n">38%</p><p class="d">of commissioning steps are manual re-entry</p></div>
+      </div>
+      <div class="timeline">
+        <p class="h">Where the 29 minutes of a support call went</p>
+        <div class="tl">
+          <div style="--f:71;--c:#b4bac1"><i class="seg"></i><b>7.1 min</b><span>On hold for an agent</span></div>
+          <div style="--f:40;--c:var(--install)"><i class="seg"></i><b>4 min</b><span>Re-describing the setup</span></div>
+          <div style="--f:100;--c:#d3d8de"><i class="seg"></i><b>10 min</b><span>Tunneling and remote diagnostics</span></div>
+          <div style="--f:80;--c:var(--install)"><i class="seg"></i><b>8 min</b><span>Repeating it all to a second agent</span></div>
+        </div>
+        <p class="key"><i></i>12 of 29 minutes came from missing context. That is the part the assistant can remove.</p>
+      </div>
+    </div>
+
+    <div class="five-apps">
+      <h3 class="d800">One installation. Up to 5 apps.</h3>
+      <div class="flow">
+        <span class="pill">Installer Toolkit</span><span class="to">→</span>
+        <span class="pill">Enlighten Manager</span><span class="to">→</span>
+        <span class="pill">Store</span><span class="to">→</span>
+        <span class="pill">Docs &amp; video</span><span class="to">→</span>
+        <span class="pill">Support call</span>
+      </div>
+      <p class="x"><em>✕</em>  Every switch started from zero: site ID, setup, history.</p>
+    </div>
+
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t" style="max-width:739px"><p class="mono-eyebrow c-install">Capabilities</p><h3 class="d800 h40">Same foundation, different expression</h3></div>
+        <p class="body18">Enlighten Manager is analytical. Store is a shopping assistant. Installer Toolkit is practical and works offline.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table caps">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup>
+          <thead><tr><th></th><th>Enlighten Manager</th><th>Store</th><th>Installer Toolkit</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Contextual memory</td><td>Knows which sites to show, remembers alert history</td><td>Pre-fills orders from fleet composition</td><td>Loads site config and devices on arrival</td></tr>
+            <tr><td class="k">Proactive summaries</td><td>Morning Brief with priority alerts</td><td>Restock based on upcoming jobs</td><td>Pre-commission checklist from design docs</td></tr>
+            <tr><td class="k">Cross-product handoff</td><td>Alert → order → install in one thread</td><td>Purchase history feeds the device registry</td><td>Commission results update site status</td></tr>
+            <tr><td class="k">Document intelligence</td><td>Reads fleet reports and SLDs</td><td>Parses invoices and compatibility specs</td><td>Auto-fills devices from design docs</td></tr>
+            <tr><td class="k">Visual analysis</td><td>—</td><td>Product image recognition for RMA</td><td>Wiring check, pass or fail with callouts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Case 01 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-install">Case 01 · Enlighten Manager</p><h3 class="d800 h40">A morning brief instead of a dashboard hunt</h3></div>
+        <p class="body18">6.8% of installer calls were “is my site OK?”. Now the assistant opens with a prioritized summary.</p>
+      </div>
+      <div class="shots-2">
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/3c3b8f1e.png" width="1352" height="816" alt="" loading="lazy"></div><figcaption class="cap slate">Morning Brief: priority alerts beside the dashboard</figcaption></figure>
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/0ae3bf0c.png" width="1352" height="816" alt="" loading="lazy"></div><figcaption class="cap slate">Reports from one sentence, ready to download</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- Case 02 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-install">Case 02 · Enlighten Manager</p><h3 class="d800 h40">Context transfer: from documents to a live site</h3></div>
+        <p class="body18">The installer uploads the proposal and SLD once. The assistant extracts the site, the installer reviews it, and the site is ready to commission.</p>
+      </div>
+      <div class="shots-2">
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/7e3cf924.png" width="2080" height="1254" alt="" loading="lazy"></div><figcaption class="cap slate">1  Opens the assistant, uploads project documents</figcaption></figure>
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/36146689.png" width="1374" height="828" alt="" loading="lazy"></div><figcaption class="cap slate">2  AI extracts site details from the SLD, installer reviews</figcaption></figure>
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/eec63d0a.png" width="1374" height="828" alt="" loading="lazy"></div><figcaption class="cap slate">3  Site created, ready to commission</figcaption></figure>
+        <figure class="shot wide"><div class="frame"><img src="enphase-assets/img/37c27938.png" width="1366" height="822" alt="" loading="lazy"></div><figcaption class="cap slate">4  Installation checklist generated</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- Case 03 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-install">Case 03 · Store</p><h3 class="d800 h40">The next job arrives with its context</h3></div>
+        <p class="body18">Every purchase used to start from a blank search. Now the Store already knows the site: compatible parts, bundles and stock.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:882;--nc:var(--install)">
+        <div class="stage-in">
+          <figure class="shot wide wide-shot" style="left:0;top:0;width:683px"><div class="frame"><img src="enphase-assets/img/b0ab764f.png" width="1366" height="822" alt="" loading="lazy"></div><figcaption class="cap slate">5  Context carries to the next job</figcaption></figure>
+          <figure class="shot wide wide-shot" style="left:715px;top:0;width:643px"><div class="frame"><img src="enphase-assets/img/82d16f89.png" width="1286" height="718" alt="" loading="lazy"></div><figcaption class="cap slate">6  Store opens with compatible products for the site</figcaption></figure>
+          <figure class="shot wide wide-shot" style="left:0;top:491px;width:643px"><div class="frame"><img src="enphase-assets/img/4d5ad461.png" width="1286" height="718" alt="" loading="lazy"></div><figcaption class="cap slate">7  Bundle and checkout, nothing re-typed</figcaption></figure>
+          <img class="arrow" src="enphase-assets/svg/arrow-65100.svg" style="left:639px;top:537px" alt="">
+          <p class="note" style="left:700px;top:521px;transform:rotate(2deg)">it already knows the site:
+45 devices, 59 accessories,
+all in one cart</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 04 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-install">Case 04 · Installer Toolkit</p><h3 class="d800 h40">On the roof, AI lives inside the flow</h3></div>
+        <p class="body18">Commissioning happens offline, so a chatbot won’t work. Guidance is pre-cached, checks run in the flow, and results sync later.</p>
+      </div>
+      <div class="wiring">
+        <p class="lbl">AI wiring check</p>
+        <div class="shots s6">
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/8837e71f.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Capture wiring photo</figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/f098be28.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Photo queue and history</figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/3234b4ea.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">AI analysis running</figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/130fe9fb.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Pass or fail</figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/fa8f6da5.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Error and its location</figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="enphase-assets/img/86abbe2e.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Step-by-step fix</figcaption></figure>
+        </div>
+        <div class="bulk">
+          <div class="shots s6">
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/3ce85024.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Before: one barcode at a time</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/852e42c9.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">Bulk QR sheet in one shot</figcaption></figure>
+            <figure class="shot"><div class="frame"><img src="enphase-assets/img/3d03ef6f.png" width="400" height="888" alt="" loading="lazy"></div><figcaption class="cap slate">All devices registered</figcaption></figure>
+          </div>
+          <div class="txt">
+            <h4>Bulk device scan</h4>
+            <p>About 24 microinverters per job used to take ~20 minutes of scanning. Partial reads get targeted retries, and it works offline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 05 -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-install">Case 05 · Support</p><h3 class="d800 h40">Transfer to an agent without starting over</h3></div>
+        <p class="body18">Repeating it all to a second agent cost 8 minutes a call. The agent joins the same thread, with the site and the conversation already there.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:522;--nc:var(--install)">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0">
+            <figure class="shot g12" style="--sw:308px;--r:12px"><div class="frame"><img src="enphase-assets/img/50b8a90d.png" width="616" height="980" alt="" loading="lazy"></div><figcaption class="cap slate">1  Asks for an agent, connecting with context</figcaption></figure>
+            <figure class="shot g12" style="--sw:308px;--r:12px"><div class="frame"><img src="enphase-assets/img/ac6cdcdf.png" width="616" height="980" alt="" loading="lazy"></div><figcaption class="cap slate">2  Agent joins the same thread</figcaption></figure>
+            <figure class="shot g12" style="--sw:308px;--r:12px"><div class="frame"><img src="enphase-assets/img/6c3149b1.png" width="616" height="980" alt="" loading="lazy"></div><figcaption class="cap slate">3  Messages auto-translated both ways</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-65102.svg" style="left:887px;top:231px" alt="">
+          <p class="note" style="left:1057px;top:215px;transform:rotate(-2deg)">translated both ways,
+the original one tap away</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback loop -->
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t"><p class="mono-eyebrow c-install">Feedback loop</p><h3 class="d800 h40">What testing changed</h3></div>
+      </div>
+      <table class="table heard">
+        <colgroup><col class="c1"><col style="width:40px"><col></colgroup>
+        <thead><tr><th>We heard</th><th colspan="2">So we changed</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Installers wanted to set context and filters for every output</td><td class="to">→</td><td>Added restart and context-switch controls, so they can pivot without starting over</td></tr>
+          <tr><td class="k">The first design was too conversational</td><td class="to">→</td><td>Chips over open text. Most installer questions fall into predictable categories</td></tr>
+          <tr><td class="k">Morning Brief was opened by 82% of test users on first login</td><td class="to">→</td><td>Made it the default landing experience</td></tr>
+          <tr><td class="k">Installers trusted AI for status checks in the first session</td><td class="to">→</td><td>Start with confirmations, earn trust, then expand to diagnostics</td></tr>
+          <tr><td class="k">Cross-product handoff was the highest-rated feature</td><td class="to">→</td><td>Doubled down on the Enlighten Manager → Store → Toolkit bridge</td></tr>
+          <tr><td class="k">“Is this product compatible?” kept coming up</td><td class="to">→</td><td>Compatibility check became a required step in the Store flow</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GUESTS ===================== -->
+<section class="sec bg-white" id="guests">
+  <div class="in" style="display:flex;flex-direction:column;gap:96px">
+    <div class="sec-head">
+      <p class="eyebrow c-guest">Guests</p>
+      <h2 class="d800 h-sec">From curious to a cost estimate</h2>
+      <p class="lede">Website visitors who don’t own Enphase yet. The assistant works out who they are, then walks them to an estimate.</p>
+    </div>
+
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-guest">01 · Entry</p><h3 class="d800 h40">Who am I talking to?</h3></div>
+        <p class="body18">One question splits owners, installers and newcomers, so nobody gets an answer about a system they don’t have.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:450;--nc:var(--guest)">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0;gap:22px">
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/5814bc5f.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Owner or not, asked first</figcaption></figure>
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/a2a67226.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Newcomers get newcomer topics</figcaption></figure>
+          </div>
+          <img class="arrow" src="enphase-assets/svg/arrow-65144.svg" style="left:543px;top:350px" alt="">
+          <p class="note" style="left:585px;top:335px">two ways in:
+explore solar, or ask a person</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode">
+      <div class="mode-head">
+        <div class="t w720"><p class="mono-eyebrow c-guest">02 · Explore solar</p><h3 class="d800 h40">A cost estimate, one step at a time</h3></div>
+        <p class="body18">Address, roof shading, usage and goals, each on its own screen with a reason why it’s asked.</p>
+      </div>
+      <div class="stage" style="--w:1408;--h:450">
+        <div class="stage-in">
+          <div class="shots" style="left:0;top:0;gap:22px">
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/d824ec47.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Address, with why it helps</figcaption></figure>
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/c0f5ed76.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Roof shading, from the address</figcaption></figure>
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/9fbad47c.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Usage, from last month’s bill</figcaption></figure>
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/2c585eb5.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">What they want to add</figcaption></figure>
+            <figure class="shot g10" style="--sw:264px;--r:12px"><div class="frame"><img src="enphase-assets/img/a6d07331.png" width="528" height="840" alt="" loading="lazy"></div><figcaption class="cap slate">Potential savings</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VALIDATION ===================== -->
+<section class="sec bg-gray" id="results">
+  <div class="in val">
+    <div class="sec-head">
+      <p class="eyebrow">Results</p>
+      <h2 class="d800 h-sec">In production</h2>
+      <p class="lede">Live in the Homeowner App, Enlighten Manager and the Installer Toolkit.</p>
+    </div>
+    <div class="val-block">
+      <div class="hd" style="--c:var(--home)"><i></i><b>Enphase AI Assistant</b><span>pilot · first 2 months</span></div>
+      <div class="val-stats">
+        <div><p class="d800 n">50,000</p><p class="d">homeowners in the pilot</p></div>
+        <div><p class="d800 n">16,000+</p><p class="d">conversations</p></div>
+        <div><p class="d800 n">85%</p><p class="d">positive feedback</p></div>
+        <div><p class="d800 n">&lt;1%</p><p class="d">escalated to a person</p></div>
+      </div>
+      <p class="p">Claude, Gemini and 70+ specialized agents, grounded in real-time Enlighten data. From energy control questions to install diagnostics and fleet analytics.</p>
+    </div>
+    <div class="val-block">
+      <div class="hd" style="--c:var(--install)"><i></i><b>AI wiring check</b><span>Installer Toolkit</span></div>
+      <div class="val-stats">
+        <div><p class="d800 n">8,545</p><p class="d">AI analyses run</p></div>
+        <div><p class="d800 n">797</p><p class="d">installations using it</p></div>
+        <div><p class="d800 n">103</p><p class="d">real wiring errors caught on site</p></div>
+        <div><p class="d800 n">&gt;90%</p><p class="d">overall AI accuracy</p></div>
+      </div>
+      <p class="p">Photos of the Combiner, Battery and Meter Collar are checked against 15+ wiring and device conditions. Pass, fail or uncertain, with a message the installer can act on. Every prompt change is regression-tested against human-reviewed cases.</p>
+    </div>
+    <div class="val-block gap24">
+      <div class="hd"><b>Simple questions, off the phone</b><span>the low-hanging calls the assistant now answers</span></div>
+      <div class="val-stats two">
+        <div><p class="d800 n">11.9%</p><p class="d">of homeowner calls were “how’s my system doing?”</p><p class="m">Before · support-call analysis</p></div>
+        <div><p class="d800 n">~8%</p><p class="d">fewer tier-1 calls: status, production, upgrades</p><p class="m">Pilot target</p></div>
+      </div>
+      <p class="p">Status, production and consumption, and “what should I upgrade” now get answered in the app, instantly.</p>
+    </div>
+    <p class="source mono">Source: Enphase internal update from the CEO and AI team.</p>
+  </div>
+</section>
+
+<!-- ===================== CLOSING ===================== -->
+<section class="sec bg-dark closing">
+  <div class="in">
+    <h2 class="d800 h-sec">Back to 7:04 PM</h2>
+    <div class="after">
+      <div><div class="ph"><img src="enphase-assets/img/01703c52.jpg" alt="Alicia" loading="lazy"></div><p class="d600 name c-home">Alicia</p><p>Reads one sentence. Goes back to dinner.</p></div>
+      <div><div class="ph"><img src="enphase-assets/img/0b2409c5.png" alt="Marco" loading="lazy"></div><p class="d600 name c-install">Marco</p><p>Opens the right site. Fixes the fault. Drives on.</p></div>
+      <div><div class="ph"><img src="enphase-assets/img/7877d73a.jpg" alt="Sam" loading="lazy"></div><p class="d600 name c-guest-l">Sam</p><p>Five quick steps. A savings estimate. Asks for a callback.</p></div>
+    </div>
+    <div class="takeaways">
+      <p class="eyebrow">What I’m taking with me</p>
+      <p class="d600">Design for states, not just personas.</p>
+      <p class="d600">Deciding what an AI may touch is a design decision.</p>
+      <p class="d600">Evidence ends opinion debates faster than mockups.</p>
+    </div>
+    <p class="thanks">Thanks for reading</p>
+  </div>
+</section>
+
+<!-- ===================== LAUNCH VIDEO ===================== -->
+<section class="video bg-gray" id="launch">
+  <div class="in">
+    <p class="lbl">Launch</p>
+    <a class="vcard" href="https://www.youtube.com/watch?v=woQBVONtgkM" target="_blank" rel="noopener" aria-label="Watch the Enphase AI Assistant product launch video on YouTube">
+      <span class="scr" style="left:calc(740 / 1408 * 100%);top:calc(50 / 640 * 100%)"><img src="enphase-assets/img/8b4473a8.png" alt="" loading="lazy"></span>
+      <span class="scr" style="left:calc(950 / 1408 * 100%);top:calc(100 / 640 * 100%)"><img src="enphase-assets/img/4518db65.png" alt="" loading="lazy"></span>
+      <span class="scr" style="left:calc(1160 / 1408 * 100%);top:calc(150 / 640 * 100%)"><img src="enphase-assets/img/ac6cdcdf.png" alt="" loading="lazy"></span>
+      <span class="fade"></span>
+      <span class="txt">
+        <span class="play"></span>
+        <span class="d800 vt">Enphase AI Assistant</span>
+        <span class="s">Product launch video</span>
+        <span class="w">Watch on YouTube →</span>
+      </span>
+    </a>
+    <a class="url" href="https://www.youtube.com/watch?v=woQBVONtgkM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=woQBVONtgkM</a>
+  </div>
+</section>
+
+<!-- ===================== APPENDIX ===================== -->
+<section class="sec bg-white" id="explorations">
+  <div class="in apx">
+    <div class="sec-head apx-head">
+      <p class="eyebrow plain" style="color:var(--slate)">Appendix</p>
+      <h2 class="d800 h-sec lh110">Ideas we explored, for homeowners and installers</h2>
+      <p class="lede lh140">Five directions, judged on feasibility, effort, scale and support impact. Two shipped, two were folded in, one was rejected.</p>
+    </div>
+
+    <div class="idea">
+      <div class="sk" style="--iw:437px"><img src="enphase-assets/img/sketch-1.jpg" width="873" height="1211" alt="Hand sketch of the conversational AI assistant concept" loading="lazy"></div>
+      <div class="body">
+        <span class="stamp" style="color:var(--orange)">Selected</span>
+        <h3 class="d800">Conversational AI assistant</h3>
+        <p>One assistant across support surfaces. Understands intent, answers in plain language, escalates with context.</p>
+        <div class="pm"><span class="p">+  Cuts call volume where the problem starts. Works for homeowners and installers.</span><span class="m">−  Highest cost: integrations, guardrails and conversation design at once.</span></div>
+      </div>
+    </div>
+    <div class="idea">
+      <div class="sk" style="--iw:427px"><img src="enphase-assets/img/sketch-2.jpg" width="853" height="698" alt="Hand sketch of the AI diagnostic center concept" loading="lazy"></div>
+      <div class="body">
+        <span class="stamp" style="color:var(--slate)">Reframed</span>
+        <h3 class="d800">AI diagnostic center</h3>
+        <p>Started as an AI-written help center. Became the app’s support page turned into the surface the assistant lives on.</p>
+        <div class="pm"><span class="p">+  Content stays fresh without manual writing.</span><span class="m">−  Static articles alone wouldn’t have paid off.</span></div>
+      </div>
+    </div>
+    <div class="idea">
+      <div class="sk" style="--iw:424px"><img src="enphase-assets/img/sketch-3.jpg" width="848" height="584" alt="Hand sketch of the smart diagnostics concept" loading="lazy"></div>
+      <div class="body">
+        <span class="stamp" style="color:var(--slate)">Partially incorporated</span>
+        <h3 class="d800">Smart diagnostics</h3>
+        <p>Describe the problem, AI runs backend diagnostics and returns likely causes.</p>
+        <div class="pm"><span class="p">+  Fast fixes for repeatable technical issues.</span><span class="m">−  Needs deep backend integration. Moved into the Toolkit’s install flow.</span></div>
+      </div>
+    </div>
+    <div class="idea">
+      <div class="sk" style="--iw:428px"><img src="enphase-assets/img/sketch-4.jpg" width="856" height="665" alt="Hand sketch of the proactive nudges concept" loading="lazy"></div>
+      <div class="body">
+        <span class="stamp" style="color:var(--slate)">Partly shipped</span>
+        <h3 class="d800">Proactive nudges</h3>
+        <p>AI spots issues from system patterns or weather and alerts people before they call.</p>
+        <div class="pm"><span class="p">+  Prevents calls entirely. Builds trust.</span><span class="m">−  Inline fixes shipped. Full alerting waits on anomaly detection.</span></div>
+      </div>
+    </div>
+    <div class="idea">
+      <div class="sk" style="--iw:429px"><img src="enphase-assets/img/sketch-5.jpg" width="858" height="840" alt="Hand sketch of the agent co-pilot concept" loading="lazy"></div>
+      <div class="body">
+        <span class="stamp" style="color:#9aa1a9">Rejected</span>
+        <h3 class="d800">Agent co-pilot</h3>
+        <p>Internal tool suggesting replies and diagnostics to support agents in real time.</p>
+        <div class="pm"><span class="p">+  Faster, more consistent agents.</span><span class="m">−  Speeds up the call instead of preventing it. No user-facing impact.</span></div>
+      </div>
+    </div>
+
+    <div class="alpha">
+      <h3 class="d800 h">Smaller calls, changed after alpha tests</h3>
+      <p class="sub">Concept validations with internal teams. Each one changed the shipped UI.</p>
+
+      <div class="alpha-row">
+        <div class="txt"><h4>Flat topic tags, not nested</h4><span class="tag">Alpha feedback</span><p>Nested felt more organized, but people come to fix issues, not browse past chats. Not worth the build.</p></div>
+        <div class="imgs"><figure style="--fw:440px"><div class="fr"><img src="enphase-assets/img/f9693641.png" alt="" loading="lazy"></div><figcaption class="m">Nested dropped, flat kept</figcaption></figure></div>
+      </div>
+      <div class="alpha-row">
+        <div class="txt"><h4>Snapshot steps, not the full image</h4><span class="tag">Alpha feedback</span><p>The full image was clear but overwhelming on a phone. Snapshots were easier to skim and act on.</p></div>
+        <div class="imgs">
+          <figure style="--fw:226px"><div class="fr crop"><img src="enphase-assets/img/4ecbcba5.png" alt="" loading="lazy"></div><figcaption class="m">Dropped: full image view</figcaption></figure>
+          <figure style="--fw:226px"><div class="fr crop"><img src="enphase-assets/img/04f397cf.png" alt="" loading="lazy"></div><figcaption class="p">Kept: snapshot view</figcaption></figure>
+        </div>
+      </div>
+      <div class="alpha-row">
+        <div class="txt"><h4>A clear “new chat” after a task</h4><span class="tag">Alpha feedback</span><p>Reusing one thread without a divider led to “where was I?”. A fresh chat gave a clean break.</p></div>
+        <div class="imgs"><figure style="--fw:419px"><div class="fr"><img src="enphase-assets/img/72204549.png" alt="" loading="lazy"></div><figcaption class="p">Kept: new chat screen</figcaption></figure></div>
+      </div>
+      <div class="alpha-row">
+        <div class="txt"><h4>No half-and-half screen</h4><span class="tag">Alpha feedback</span><p>Keeping the chat open over the app meant two scroll areas and too little room to navigate.</p></div>
+        <div class="imgs"><figure style="--fw:633px"><div class="fr"><img src="enphase-assets/img/80d26cba.png" alt="" loading="lazy"></div><figcaption class="m">Dropped: half view of the chat</figcaption></figure></div>
+      </div>
+      <div class="alpha-row">
+        <div class="txt"><h4>Message actions in a menu</h4><span class="tag">Alpha feedback</span><p>Upfront icons crowded small phones and their tap targets were too small.</p></div>
+        <div class="imgs"><figure style="--fw:480px"><div class="fr"><img src="enphase-assets/img/c8b7b522.png" alt="" loading="lazy"></div><figcaption class="m">Dropped upfront, kept as menu</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /fullView -->
 
 <script>
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  // Scale each fixed-size Figma composite ("stage") to fit its column; phones get a stacked layout from CSS.
+  (function () {
+    var stages = document.querySelectorAll('.stage');
+    function fit() {
+      stages.forEach(function (st) {
+        var w = parseFloat(getComputedStyle(st).getPropertyValue('--w')) || st.clientWidth;
+        st.style.setProperty('--s', Math.min(1, st.clientWidth / w).toFixed(4));
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
 
-const bar = document.getElementById('scrollProgress');
-window.addEventListener('scroll', () => {
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.width = (window.scrollY / h * 100) + '%';
-});
+    var bar = document.getElementById('scrollProgress');
+    function progress() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    }
+    addEventListener('scroll', progress, { passive: true });
+    progress();
+
+    // highlight the tag for the section in view and keep it visible in the tag strip
+    var tags = document.getElementById('sectionTags');
+    var links = {};
+    tags.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      tags.querySelectorAll('a.on').forEach(function (a) { a.classList.remove('on'); });
+      var a = links[id]; if (!a) return;
+      a.classList.add('on');
+      var l = a.offsetLeft - tags.clientWidth / 2 + a.offsetWidth / 2;
+      tags.scrollTo({ left: l, behavior: 'smooth' });
+    }
+    function spy() {
+      var cur = null, y = 120;
+      Object.keys(links).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= y) cur = id;
+      });
+      if (cur !== spy.last) { spy.last = cur; setActive(cur); }
+    }
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    // Quick read / Full case study switch (#quick in the URL opens the quick read)
+    var quickV = document.getElementById('quickView'), fullV = document.getElementById('fullView');
+    function setView(v, keepScroll) {
+      var q = v === 'quick';
+      quickV.hidden = !q; fullV.hidden = q;
+      document.body.classList.toggle('is-quick', q);
+      document.querySelectorAll('.view-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.view === v));
+      });
+      history.replaceState(null, '', q ? '#quick' : location.pathname + location.search);
+      if (!keepScroll) scrollTo({ top: 0, behavior: 'auto' });
+      fit(); progress(); spy();
+    }
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.dataset.view); });
+    });
+    if (location.hash === '#quick') setView('quick', true);
+  })();
 </script>
-
 </body>
 </html>
