@@ -23,19 +23,27 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .page-inner { max-width:1200px; margin:0 auto; padding:96px 32px; }
 
 /* HERO */
-.hero-content { padding:50px 200px 96px; max-width:1600px; margin:0 auto; }
-.hero-intro { display:flex; flex-direction:column; gap:24px; max-width:856px; }
-.hero-name-block { display:flex; flex-direction:column; gap:12px; }
-.hero-name { font-size:24px; font-weight:700; }
-.hero-role { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:500; font-style:italic; color:var(--grey); }
+.hero-content { padding:80px 100px 96px; max-width:1600px; margin:0 auto; }
+.hero-intro { display:flex; flex-direction:column; gap:32px; max-width:960px; }
+.hero-name-block { display:flex; flex-direction:column; gap:16px; }
+.hero-name { font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.5px; }
+.hero-role { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:500; font-style:italic; color:var(--ink); margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-height:32px; }
+.hero-role span { color:var(--ink); }
+.hero-role .cursor { display:inline-block; width:2px; height:1.2em; background:var(--grey2); margin-left:2px; animation:blink 0.8s infinite; vertical-align:text-bottom; }
+@keyframes blink { 0%, 50% { opacity:1; } 51%, 100% { opacity:0; } }
 .hero-tagline { font-size:36px; font-weight:700; line-height:1.2; }
-.hero-bio { font-family:'Ubuntu',sans-serif; font-size:20px; font-style:italic; font-weight:400; color:var(--ink2); line-height:1.5; letter-spacing:0.4px; }
+.hero-bio { font-family:'Ubuntu',sans-serif; font-size:20px; font-style:italic; font-weight:400; color:var(--ink2); line-height:1.6; letter-spacing:0.2px; margin-top:0; }
+.hero-bio + .hero-bio { margin-top:20px; }
+.hero-animated { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:500; font-style:italic; color:var(--grey2); display:inline; position:relative; }
+.hero-animated #animated-text { display:inline-block; min-width:260px; height:32px; line-height:32px; overflow:hidden; }
+.hero-highlight { background:linear-gradient(120deg, rgba(255,243,160,0.7) 0%, rgba(255,251,192,0.85) 100%); padding:3px 8px; border-radius:6px; }
 .hero-links-row { display:flex; gap:36px; align-items:flex-start; }
 .hero-link-group { display:flex; flex-direction:column; gap:24px; }
 .hero-link-label { font-size:16px; font-weight:600; }
-.hero-icons { display:flex; gap:24px; align-items:center; }
-.hero-icon-box { width:44px; height:44px; background:#fff; border-radius:4px; display:flex; align-items:center; justify-content:center; padding:4px; }
-.hero-icon-box img { max-width:36px; max-height:37px; display:block; }
+.hero-icons { display:flex; gap:28px; align-items:center; margin-top:32px; }
+.hero-icon-box { width:48px; height:48px; background:#fff; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:5px; box-shadow:0 2px 8px rgba(0,0,0,0.08); transition:transform 0.2s ease, box-shadow 0.2s ease; }
+.hero-icon-box:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+.hero-icon-box img { max-width:38px; max-height:38px; display:block; }
 .hero-icon-box a { display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
 
 /* BENTO */
@@ -228,9 +236,12 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .reveal.vis { opacity:1; transform:translateY(0); }
 
 @media(max-width:960px){
-  .hero-content { padding:96px 20px 64px; }
-  .hero-tagline { font-size:28px; }
-  .hero-bio { font-size:16px; }
+  .hero-content { padding:64px 24px 64px; }
+  .hero-name { font-size:36px; }
+  .hero-role { font-size:18px; min-height:28px; }
+  .hero-bio { font-size:18px; }
+  .hero-animated { font-size:18px; color:var(--grey2); }
+  .hero-animated #animated-text { min-width:200px; height:28px; line-height:28px; overflow:hidden; }
   .hero-links-row { flex-direction:column; gap:24px; }
   .hero-bento { margin-top:32px; }
   .work-grid { grid-template-columns:1fr; }
@@ -258,6 +269,14 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   .nav-char-click { left:2px; top:170px; width:196px; height:258px; }
 }
 @media(max-width:480px){
+  .hero-content { padding:48px 20px 48px; }
+  .hero-name { font-size:32px; }
+  .hero-role { font-size:17px; min-height:26px; }
+  .hero-bio { font-size:17px; }
+  .hero-animated { font-size:17px; color:var(--grey2); }
+  .hero-animated #animated-text { min-width:180px; height:26px; line-height:26px; overflow:hidden; }
+  .hero-icons { gap:20px; }
+  .hero-icon-box { width:44px; height:44px; }
   .nav-frame { width:150px; height:320px; }
   .nav-chars { left:1px; top:127px; width:147px; height:193px; }
   .nav-labels { width:92px; height:136px; right:12px; background:rgba(255,255,255,0.7); border-radius:12px; padding:8px 4px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
@@ -314,14 +333,10 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   <div class="hero-intro reveal">
     <div class="hero-name-block">
       <p class="hero-name">Hi, I'm Somya</p>
-      <p class="hero-role">Sr. UX Designer @Enphase Energy</p>
+      <p class="hero-role">Sr. UX Designer @Enphase Energy <span>|</span> <span id="animated-text" class="hero-animated"></span><span class="cursor"></span></p>
     </div>
-    <p class="hero-tagline">Designing scalable systems for complex products.</p>
-    <div class="hero-bio">
-      <p>I am an engineer turned designer. Once immersed in the field of engineering, I discovered a passion for the art that shapes user experiences.</p>
-      <br>
-      <p>Today, I proudly wear the hat of a product designer, where I blend the analytical mindset of an engineer with the creative flair I've cherished since my childhood days.</p>
-    </div>
+    <p class="hero-bio">Long before I started designing digital experiences, I was the kid with a hundred hobbies. From <span class="hero-highlight">painting on canvas</span> and <span class="hero-highlight">crocheting</span> to <span class="hero-highlight">tending balcony plants</span> and <span class="hero-highlight">making personalized gifts</span>, I've always been obsessed with how <span class="hero-highlight">small, thoughtful details</span> make people feel.</p>
+    <p class="hero-bio">All of this taught me to <span class="hero-highlight">slow down and notice things</span>. When I crochet, one wrong stitch shows. When I paint, the smallest brushstroke changes everything. I bring that same eye to design. I think about the <span class="hero-highlight">small details that make something feel right</span>. The spacing, the hierarchy, the way information flows. Good design feels like a gift you didn't know you needed.</p>
     <div class="hero-icons">
       <div class="hero-icon-box"><a href="https://www.linkedin.com/in/somyaburman/" target="_blank"><img src="Images/hero/icon-linkedin.png" alt="LinkedIn"></a></div>
       <div class="hero-icon-box"><a href="mailto:somya_b@design.iitr.ac.in"><img src="Images/hero/icon-gmail.png" alt="Email"></a></div>
@@ -408,50 +423,54 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
     </a>
   </div>
   <h2 class="work-sub-heading reveal">playground</h2>
-  <div class="work-grid reveal">
-    <a href="solargraf-icon-set.html" target="_blank" class="work-card card-orange featured">
-      <div class="work-card-text">
-        <div class="work-card-header">
-          <div class="work-card-title">Redesigning Iconography for Solargraf</div>
-          <div class="work-card-tags">
-            <span class="work-card-tag">Iconography</span>
-            <span class="work-card-tag">Visual Systems</span>
-          </div>
-        </div>
-        <div class="work-card-divider"></div>
+  <div class="work-grid spotlight reveal">
+    <a href="solargraf-icon-set.html" target="_blank" class="work-card sp-card card-orange" data-tilt>
+      <span class="sp-glow" aria-hidden="true"></span>
+      <div class="sp-text">
+        <span class="sp-index">04 · Iconography</span>
+        <div class="work-card-title sp-title">Redesigning Iconography for Solargraf</div>
         <p class="work-card-desc">Rebuilt Solargraf's icon system from the ground up, creating a consistent visual language across the product.</p>
+        <div class="work-card-tags">
+          <span class="work-card-tag">Iconography</span>
+          <span class="work-card-tag">Visual Systems</span>
+        </div>
       </div>
-      <div class="work-card-preview" style="border:none;box-shadow:none;">
-        <img src="Images/iconography/card-preview.png" alt="Solargraf icon anatomy and design rules" style="border-radius:12px;">
+      <div class="sp-media">
+        <img src="Images/iconography/card-preview.png" alt="Solargraf icon anatomy and design rules" loading="lazy">
       </div>
+      <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
     </a>
-    <a href="india-runs-on-chai-interactive.html" target="_blank" class="work-card card-yellow">
-      <div class="work-card-header">
-        <div class="work-card-title">India Runs on Chai</div>
+    <a href="india-runs-on-chai-interactive.html" target="_blank" class="work-card sp-card card-yellow" data-tilt>
+      <span class="sp-glow" aria-hidden="true"></span>
+      <div class="sp-text">
+        <span class="sp-index">05 · Data Visualization</span>
+        <div class="work-card-title sp-title">India Runs on Chai</div>
+        <p class="work-card-desc">A personal data storytelling project exploring India's relationship with chai through illustration and information design.</p>
         <div class="work-card-tags">
           <span class="work-card-tag">Visual Design</span>
           <span class="work-card-tag">Data as Art</span>
         </div>
       </div>
-      <div class="work-card-divider"></div>
-      <p class="work-card-desc">A personal data storytelling project exploring India's relationship with chai through illustration and information design.</p>
-      <div class="work-card-preview" style="border:none;box-shadow:none;">
-        <img src="Images/chai-preview.png" alt="India Runs on Chai data visualization" style="border-radius:12px;">
+      <div class="sp-media">
+        <img src="Images/chai-preview.png" alt="India Runs on Chai data visualization" loading="lazy">
       </div>
+      <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
     </a>
-    <a href="design-tools.html" target="_blank" class="work-card card-blue">
-      <div class="work-card-header">
-        <div class="work-card-title">Design Tools for Designers</div>
+    <a href="design-tools.html" target="_blank" class="work-card sp-card card-blue" data-tilt>
+      <span class="sp-glow" aria-hidden="true"></span>
+      <div class="sp-text">
+        <span class="sp-index">06 · Figma Plugins</span>
+        <div class="work-card-title sp-title">Design Tools for Designers</div>
+        <p class="work-card-desc">Built Figma plugins that automate repetitive design tasks, from theme conversion to specification generation.</p>
         <div class="work-card-tags">
           <span class="work-card-tag">Prompt Engineering</span>
           <span class="work-card-tag">Figma Plugins</span>
         </div>
       </div>
-      <div class="work-card-divider"></div>
-      <p class="work-card-desc">Built Figma plugins that automate repetitive design tasks, from theme conversion to specification generation.</p>
-      <div class="work-card-preview" style="border:none;box-shadow:none;">
-        <img src="Images/design-tools-preview.png" alt="Design tools and Figma plugin screens" style="border-radius:12px;">
+      <div class="sp-media">
+        <img src="Images/design-tools-preview.png" alt="Design tools and Figma plugin screens" loading="lazy">
       </div>
+      <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
     </a>
   </div>
 </div>
@@ -701,6 +720,68 @@ function skFlipNext(){
 
 skSetZIndex();
 setInterval(skFlipNext, 2500);
+
+/* Animated text cycling - typing effect */
+(function(){
+  const phrases = [
+    { text: 'painter', emoji: '🎨' },
+    { text: 'crocheter', emoji: '🧶' },
+    { text: 'comic strip artist', emoji: '📚' },
+    { text: 'cook', emoji: '🍳' },
+    { text: 'gardener', emoji: '🌱' },
+    { text: 'gift maker', emoji: '🎁' },
+    { text: 'traveller', emoji: '✈️' },
+    { text: 'stationery hoarder', emoji: '✏️' },
+    { text: 'chai lover', emoji: '☕' }
+  ];
+  const el = document.getElementById('animated-text');
+  if (!el) return;
+  let index = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let typingSpeed = 80;
+  let deletingSpeed = 40;
+  let pauseSpeed = 1000;
+
+  function type() {
+    const phrase = phrases[index];
+    const textOnly = phrase.text;
+    const fullText = phrase.text + ' ' + phrase.emoji;
+
+    if (isDeleting) {
+      if (charIndex > textOnly.length) {
+        // Delete emoji as a whole
+        el.textContent = textOnly;
+        charIndex = textOnly.length;
+        setTimeout(type, deletingSpeed);
+      } else {
+        el.textContent = textOnly.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          index = (index + 1) % phrases.length;
+          setTimeout(type, 300);
+        } else {
+          setTimeout(type, deletingSpeed);
+        }
+      }
+    } else {
+      if (charIndex === textOnly.length) {
+        // Add emoji as a whole
+        el.textContent = fullText;
+        charIndex = fullText.length;
+        isDeleting = true;
+        setTimeout(type, pauseSpeed);
+      } else {
+        el.textContent = textOnly.substring(0, charIndex + 1);
+        charIndex++;
+        setTimeout(type, typingSpeed);
+      }
+    }
+  }
+
+  type();
+})();
 </script>
 </body>
 </html>
