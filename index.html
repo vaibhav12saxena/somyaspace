@@ -407,6 +407,17 @@ a, button, [role="button"], .work-card, .sketch-leaf, .pill-link, .pill-avatar {
   .life-layout { grid-template-columns:1fr; gap:40px; }
   .life-layout .sketchbook { max-width:480px; margin:0 auto; }
 }
+/* phones: stop the role line from changing height as the hobby types, and let Journey fit its content */
+@media(max-width:760px){
+  .hero-role { display:block; min-height:0; line-height:1.5; }
+  .hero-role > span:not(.hero-animated):not(.cursor) { display:none; }
+  .hero-role .hero-animated #animated-text, .hero-role #animated-text { display:block; height:26px; line-height:26px; margin-top:2px; }
+  .hero-role .cursor { display:none; }
+  .hero-kit { gap:16px; }
+  .kit-row .kit-label { flex:0 0 100%; width:100%; margin-bottom:2px; }
+  #page-journey .page-card { min-height:auto; }
+  #page-journey .page-inner { padding-bottom:64px; }
+}
 /* keep the last line clear of the floating nav */
 #page-life .page-inner { padding-bottom:176px; }
 @media(max-width:760px){ #page-life .page-inner { padding-bottom:128px; } }
