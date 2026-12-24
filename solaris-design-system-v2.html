@@ -3,806 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solaris 2.0 Design System · Case Study</title>
-<link href="https://fonts.googleapis.com/css2?family=Buenard:wght@400;700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-:root {
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --text2: #666666;
-  --accent: #2563eb;
-  --accent-grad-start: #2563eb;
-  --accent-grad-end: #3b82f6;
-  --card-bg: #f8f9fa;
-  --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  --card-radius: 12px;
-  --max-w: 1200px;
-  --px: 32px;
-}
-body { font-family:'Ubuntu',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; }
-
-/* Top bar */
-.top-bar { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 var(--px); height:56px; background:rgba(255,255,255,0.95); backdrop-filter:blur(16px); border-bottom:1px solid rgba(0,0,0,0.08); }
-.top-bar a { color:var(--text2); text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s; }
-.top-bar a:hover { color:var(--text); }
-.top-bar .back-link { font-weight:700; display:flex; align-items:center; gap:6px; color:var(--text); }
-.scroll-progress { position:fixed; top:56px; left:0; height:2px; background:linear-gradient(90deg, var(--accent-grad-start), var(--accent-grad-end)); z-index:101; width:0; transition:width 0.1s linear; }
-
-/* Section base */
-.sec { width:100%; }
-.sec-inner { max-width:1200px; margin:0 auto; padding:80px var(--px); }
-.sec-label { font-family:'Ubuntu',sans-serif; font-size:14px; font-weight:600; color:var(--text2); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px; }
-.sec-title { font-family:'Buenard',serif; font-size:40px; font-weight:700; color:var(--text); line-height:1.2; margin-bottom:16px; }
-.sec-desc { font-size:18px; font-weight:400; color:var(--text2); line-height:1.7; max-width:800px; }
-
-/* Cards */
-.card { background:var(--card-bg); border-radius:var(--card-radius); box-shadow:var(--card-shadow); border:1px solid #e5e7eb; overflow:hidden; }
-
-/* Accent diamond */
-.diamond { background:linear-gradient(180deg, var(--accent-grad-start), var(--accent-grad-end)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-
-/* Reveal */
-.reveal { opacity:0; transform:translateY(32px); transition:opacity 0.7s ease, transform 0.7s ease; }
-.reveal.visible { opacity:1; transform:translateY(0); }
-
-/* ═══ HERO ═══ */
-.hero { background:var(--bg); min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:120px var(--px) 80px; }
-.hero-content { max-width:1000px; }
-.hero h1 { font-family:'Buenard',serif; font-size:56px; font-weight:700; color:var(--text); line-height:1.1; margin-bottom:24px; }
-.hero-subtitle { font-family:'Ubuntu',sans-serif; font-size:24px; font-weight:400; color:var(--text2); margin-bottom:32px; }
-.hero-tags { display:flex; gap:12px; justify-content:center; margin-bottom:24px; flex-wrap:wrap; }
-.hero-tag { background:#f8f9fa; border:1px solid #e5e7eb; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:500; color:var(--text2); }
-.hero-meta { display:flex; gap:16px; justify-content:center; align-items:center; font-size:16px; color:var(--text2); margin-bottom:32px; flex-wrap:wrap; }
-.hero-meta .diamond { font-size:16px; }
-.hero-pipeline { display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; }
-.hero-pipe-box { background:#f8f9fa; border:1px solid #e5e7eb; border-radius:12px; padding:16px 24px; font-size:16px; color:var(--text); text-align:center; }
-.hero-pipe-box.active { border-color:var(--accent); background:var(--accent); color:#fff; }
-.hero-pipe-arrows { color:var(--accent); font-size:14px; letter-spacing:2px; }
-
-/* ═══ CONTRIBUTION ═══ */
-.contrib-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:32px; max-width:600px; margin-left:auto; margin-right:auto; }
-.contrib-card { padding:16px; display:flex; flex-direction:column; gap:12px; }
-.contrib-title { font-family:'Ubuntu',sans-serif; font-size:16px; font-weight:600; color:var(--text); }
-.contrib-stats { display:flex; flex-direction:column; gap:8px; margin-top:8px; padding-top:16px; border-top:1px solid #e5e7eb; }
-.contrib-stats div { display:flex; flex-direction:column; gap:4px; }
-.contrib-stats .contrib-stat { font-size:30px; font-weight:700; letter-spacing:-0.5px; line-height:1; color:var(--text); font-variant-numeric:tabular-nums; }
-.contrib-stats .contrib-stat-label { font-family:'Ubuntu',sans-serif; font-size:13px; color:var(--text2); line-height:1.35; }
-
-/* ═══ THE NEED ═══ */
-.need-layout { display:flex; flex-direction:column; gap:48px; margin-top:48px; }
-.need-points { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-.need-point { background:var(--card-bg); border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:12px; }
-.need-point-header { display:flex; gap:12px; align-items:center; margin-bottom:8px; }
-.need-point .diamond { font-size:16px; }
-.need-point-title { font-size:16px; font-weight:600; color:var(--text); }
-.need-point p { font-size:14px; color:var(--text2); line-height:1.5; }
-
-/* HMW */
-.hmw { background:#f8f9fa; text-align:center; padding:64px var(--px); }
-.hmw-text { font-family:'Buenard',serif; font-size:32px; font-weight:700; color:var(--text); max-width:900px; margin:0 auto; line-height:1.3; }
-
-/* ═══ AUDIT ═══ */
-.audit-cats { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:48px; }
-.audit-cat { padding:28px; }
-.audit-cat-title { font-size:20px; font-weight:700; color:var(--text); margin-bottom:12px; }
-.audit-cat-desc { font-size:16px; color:var(--text2); line-height:1.8; }
-.audit-insight { font-size:20px; color:var(--text); margin-top:48px; line-height:1.6; max-width:1200px; }
-
-/* ═══ SHIFT ═══ */
-.shift-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:48px; }
-.shift-card { padding:24px; }
-.shift-label { font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text2); margin-bottom:12px; }
-.shift-label.before { color:#6b7280; }
-.shift-label.after { color:var(--accent); }
-.shift-flow { font-size:16px; font-weight:600; color:var(--text); margin-bottom:16px; }
-.shift-items { list-style:none; }
-.shift-items li { font-size:14px; color:var(--text2); padding:8px 0; display:flex; gap:8px; align-items:flex-start; }
-.shift-items .icon { flex-shrink:0; }
-
-/* ═══ SYSTEM ═══ */
-.system-layers { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:32px; }
-.system-layer { padding:24px; background:var(--card-bg); }
-.system-layer-num { font-family:'Ubuntu',sans-serif; font-size:14px; font-weight:600; color:var(--text2); margin-bottom:8px; }
-.system-layer-title { font-family:'Ubuntu',sans-serif; font-size:18px; font-weight:700; color:var(--text); letter-spacing:0.5px; margin-bottom:8px; }
-.system-layer-desc { font-size:14px; color:var(--text2); margin-bottom:8px; }
-.system-layer-items { font-size:14px; font-weight:500; color:var(--text); }
-.system-container { border:1.5px dashed var(--text2); border-radius:24px; padding:48px 32px 32px; margin-top:48px; }
-.system-container .system-layers { margin-top:0; }
-.system-insight { font-size:16px; font-weight:500; font-style:italic; color:var(--text2); margin-top:24px; max-width:800px; line-height:1.6; }
-.system-connector { display:flex; flex-direction:column; align-items:center; margin-top:0; padding:32px 0; }
-.system-connector-line { width:2px; height:64px; background:var(--text2); }
-.system-connector-arrow { width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:10px solid var(--text2); margin-top:0; }
-.system-playbook { max-width:480px; margin:0 auto; padding:28px 32px; display:flex; flex-direction:column; gap:12px; }
-.system-playbook-title { font-family:'Ubuntu',sans-serif; font-size:24px; font-weight:700; color:var(--text); letter-spacing:1.2px; }
-.system-playbook-desc { font-size:16px; color:var(--text2); line-height:1.6; }
-.system-playbook-bold { font-size:16px; font-weight:700; color:var(--text); line-height:1.6; }
-
-/* ═══ AI READY ═══ */
-.ai-compare { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:48px; }
-.ai-card { padding:32px; }
-.ai-card.without-card { border:1.5px dashed var(--text2); box-shadow:none; }
-.ai-card.with-card { border:1.5px solid var(--accent); }
-.ai-card-label { font-size:14px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px; }
-.ai-card-label.without { color:var(--text2); }
-.ai-card-label.with { color:var(--accent); }
-.ai-card-flow { font-size:20px; font-weight:700; color:var(--text); margin-bottom:16px; }
-.ai-card-items { list-style:none; }
-.ai-card-items li { font-size:16px; padding:6px 0; }
-.ai-card.without-card .ai-card-items li { color:var(--text2); }
-.ai-card.with-card .ai-card-items li { color:#3a8c5c; }
-
-/* Playbook sub-section */
-.playbook-sub { margin-top:48px; }
-.playbook-sub h3 { font-family:'Buenard',serif; font-size:28px; font-weight:700; color:var(--text); margin-bottom:16px; }
-.playbook-sub > p { font-size:18px; color:var(--text2); line-height:1.6; max-width:700px; margin-bottom:24px; }
-.playbook-flow { display:flex; gap:12px; align-items:center; justify-content:center; margin-bottom:48px; flex-wrap:wrap; }
-.playbook-flow-box { background:var(--card-bg); border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:12px 20px; font-size:16px; font-weight:500; color:var(--text); }
-.playbook-flow-box.active { border:1.5px solid var(--accent); font-weight:700; }
-.playbook-flow-arrow { color:var(--text2); font-size:16px; }
-.playbook-bottom { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:0; align-items:center; }
-.playbook-bottom-card { padding:28px; min-height:220px; display:flex; flex-direction:column; justify-content:flex-start; }
-.playbook-bottom-card code { font-size:15px; color:var(--text2); font-family:'Ubuntu',sans-serif; display:block; line-height:2; }
-.playbook-bottom-card .code-block { font-family:'Ubuntu Mono',monospace; font-size:14px; color:var(--text); line-height:1.8; }
-.playbook-connector { text-align:center; color:var(--text2); font-size:14px; letter-spacing:2px; padding:0 8px; }
-
-/* ═══ CONTEXT LAYER ═══ */
-.context-grid { display:grid; grid-template-columns:480px 1fr; gap:64px; margin-top:48px; }
-.file-tree { background:#2a2a2a; border-radius:var(--card-radius); padding:24px 28px; color:#e0e0e0; font-family:'Ubuntu Mono',monospace; font-size:15px; line-height:2; white-space:pre; }
-.doc-props-label { font-size:18px; font-weight:700; color:var(--text); margin-bottom:16px; }
-.doc-props { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.doc-prop { background:var(--card-bg); border-radius:10px; padding:12px 16px; display:flex; gap:8px; align-items:center; }
-.doc-prop .diamond { font-size:14px; flex-shrink:0; }
-.doc-prop span { font-size:16px; color:var(--text); }
-.context-insight { font-size:20px; color:var(--text); margin-top:32px; max-width:800px; }
-
-/* ═══ TWO INTERFACES ═══ */
-.arch-tree { margin-top:48px; position:relative; }
-.arch-source { background:var(--card-bg); border:1.5px solid var(--accent); border-radius:12px; padding:16px 28px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:1px; display:inline-block; }
-.arch-trunk { width:2px; height:48px; background:var(--accent); margin-left:48px; }
-.arch-section { display:flex; gap:0; margin-bottom:48px; position:relative; overflow:visible; }
-.arch-line-col { width:100px; flex-shrink:0; position:relative; overflow:visible; }
-.arch-vline { position:absolute; left:48px; top:0; width:2px; background:var(--accent); opacity:0.4; height:calc(100% + 48px); }
-.arch-section:last-child .arch-vline { display:none; }
-.arch-hline { position:absolute; left:48px; top:32px; width:52px; height:2px; background:var(--accent); opacity:0.4; }
-.arch-dot { position:absolute; left:44px; top:28px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
-.arch-content-col { flex:1; min-width:0; }
-.arch-branch-card { padding:28px 32px; display:flex; flex-direction:column; gap:16px; }
-.arch-branch-label { font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent); text-transform:uppercase; }
-.arch-branch-label.md { color:var(--text2); }
-.arch-branch-title { font-family:'Buenard',serif; font-size:24px; font-weight:700; color:var(--text); }
-.arch-branch-desc { font-size:16px; color:var(--text2); line-height:1.6; }
-.arch-branch-bold { font-size:16px; font-weight:700; color:var(--text); }
-.arch-audience { display:inline-block; background:rgba(0,0,0,0.03); border-radius:10px; padding:8px 20px; font-size:16px; font-weight:500; color:var(--text2); margin-top:12px; }
-.arch-branch-card.playbook { border:1.5px solid var(--accent); }
-.arch-screenshots { display:flex; flex-direction:column; gap:24px; margin-top:24px; }
-.arch-screenshots .screenshot-box { border-radius:var(--card-radius); overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); background:#fff; }
-.arch-screenshots .screenshot-box img { width:100%; display:block; }
-.arch-screenshots-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
-.arch-screenshots-row .screenshot-box img { width:100%; display:block; }
-.arch-insight { font-size:20px; font-weight:500; font-style:italic; color:var(--text2); line-height:1.8; max-width:1400px; margin-top:48px; }
-
-/* Screenshots */
-.screenshot-row { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:32px; }
-.screenshot-box { border-radius:var(--card-radius); overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.08); background:#fff; border:1px solid #e5e7eb; position:relative; }
-.screenshot-label { position:absolute; top:16px; left:16px; background:rgba(255,255,255,0.95); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text2); border:1px solid #e5e7eb; z-index:2; }
-.screenshot-box img, .screenshot-box video { width:100%; display:block; }
-
-/* Need section videos */
-.need-screens { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-@media (max-width:768px) {
-  .need-screens { display:flex; flex-direction:column; }
-}
-.need-screen-card { border-radius:var(--card-radius); overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); background:var(--card-bg); }
-.need-screen-card img, .need-screen-card video { width:100%; display:block; }
-
-/* ═══ LEARNED ═══ */
-.learned-cards { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:32px; }
-.learned-card { padding:24px; display:flex; gap:12px; align-items:flex-start; }
-.learned-card .label { font-size:16px; font-weight:600; color:var(--text); white-space:nowrap; }
-.learned-card .value { font-size:16px; font-weight:400; color:var(--text2); }
-.learned-insight { font-size:16px; color:var(--text); margin-top:32px; max-width:800px; line-height:1.6; }
-.learned-closing { font-size:16px; color:var(--text2); margin-top:32px; max-width:800px; line-height:1.7; }
-
-/* Footer */
-.case-footer { text-align:center; padding:32px; font-size:14px; color:var(--text2); border-top:1px solid #e5e7eb; }
-.case-footer a { color:var(--accent); text-decoration:none; }
-
-/* ═══ RESPONSIVE ═══ */
-@media (max-width:1200px) {
-  :root { --px:32px; }
-  .hero h1 { font-size:48px; }
-  .contrib-stats .contrib-stat { font-size:24px; }
-  .system-layers { grid-template-columns:repeat(2,1fr); }
-  .playbook-cards { grid-template-columns:repeat(2,1fr); }
-  .screenshot-row { grid-template-columns:1fr; }
-}
-@media (max-width:900px) {
-  :root { --px:24px; }
-  .hero h1 { font-size:48px; }
-  .hero-subtitle { font-size:20px; }
-  .sec-title { font-size:32px; }
-  .contrib-stats .contrib-stat { font-size:24px; }
-  .shift-grid, .ai-compare, .learned-cards, .screenshot-row, .audit-findings { grid-template-columns:1fr; }
-  .playbook-bottom { grid-template-columns:1fr; gap:16px; }
-  .playbook-connector { transform:rotate(90deg); }
-  .need-layout { grid-template-columns:1fr; }
-  .need-points { grid-template-columns:1fr; }
-  .arch-line-col { width:48px; }
-  .arch-vline { left:24px; }
-  .arch-hline { left:24px; width:24px; }
-  .arch-dot { left:20px; }
-  .audit-cats { grid-template-columns:1fr; }
-  .system-layers { grid-template-columns:1fr; }
-  .screenshot-row { grid-template-columns:1fr; }
-  .playbook-cards { grid-template-columns:1fr; }
-  .context-grid { grid-template-columns:1fr; }
-  .hero-pipeline { flex-direction:column; }
-  .hero-pipe-arrows { transform:rotate(90deg); }
-}
-@media (max-width:768px) {
-  .need-points { grid-template-columns:repeat(2,1fr); }
-  .need-screens { display:flex; flex-direction:column; }
-}
-@media (max-width:600px) {
-  :root { --px:20px; }
-  .hero h1 { font-size:40px; }
-  .hero-subtitle { font-size:18px; }
-  .sec-title { font-size:28px; }
-  .doc-props { grid-template-columns:1fr; }
-  .contrib-grid { grid-template-columns:1fr; }
-  .contrib-stats .contrib-stat { font-size:24px; }
-  .need-points { grid-template-columns:1fr; }
-  .need-screens { display:flex; flex-direction:column; }
-}
-</style>
+<title>SolarIS Design System · Case Study</title>
+<meta name="description" content="SolarIS 2.0, the design system for Solargraf: tokens, components and icons that designers, engineers and AI tools all build from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enphase-assets/enphase-ai-assistant.css?v=6">
+<link rel="stylesheet" href="estimator-assets/estimator.css?v=4">
+<link rel="stylesheet" href="case-assets/case-extra.css?v=2">
 </head>
-<body>
+<body class="is-quick">
 
 <nav class="top-bar">
-  <a href="index.html" class="back-link">&larr; Back</a>
+  <a class="back" href="index.html#page-work">&larr; <span>Back to Portfolio</span></a>
+  <div class="view-switch" role="group" aria-label="Choose how much to read">
+    <button type="button" data-view="quick" aria-pressed="true">Quick read</button>
+    <button type="button" data-view="full" aria-pressed="false">Full case study</button>
+  </div>
+  <div class="tags" id="sectionTags">
+    <a href="#problem">Problem</a><a href="#audit">Audit</a><a href="#system">The system</a><a href="#tokens">Tokens</a><a href="#icons">Icons</a><a href="#code">Design to code</a><a href="#ai">AI</a><a href="#learned">Learnings</a>
+  </div>
 </nav>
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- ═══ 01 HERO ═══ -->
-<section class="hero sec">
-  <div class="hero-content reveal">
-    <h1>Solargraf Solaris 2.0</h1>
-    <p class="hero-subtitle">Building a design system for consistency and scale.</p>
-    <div class="hero-tags">
-      <span class="hero-tag">Design System</span>
-      <span class="hero-tag">Tokens</span>
-      <span class="hero-tag">Iconography</span>
-      <span class="hero-tag">Components</span>
+<!-- ===================== QUICK READ ===================== -->
+<main id="quickView" class="quick">
+  <section class="sec bg-gray q-hero">
+    <div class="in">
+      <p class="mono-eyebrow">Quick read · about 2 minutes</p>
+      <h1 class="d800">Making consistency the default</h1>
+      <p class="sub">SolarIS 2.0: the design system for Solargraf, built for designers, engineers and AI tools.</p>
+      <p class="q-meta"><b>My role:</b> Design system and iconography <span class="dot">·</span> 3 months <span class="dot">·</span> 2 designers <span class="dot">·</span> Enphase Energy</p>
+      <div class="glance short q-glance">
+        <div><p class="eyebrow">Problem</p><p class="d800">Every new feature added more UI debt.</p></div>
+        <div><p class="eyebrow">Approach</p><p class="d800">Tokens with meaning, components that don’t need detaching.</p></div>
+        <div><p class="eyebrow">Outcome</p><p class="d800">10+ components and 45+ icons, readable by people and AI.</p></div>
+      </div>
     </div>
-    <div class="hero-meta">
-      <span>3 months</span>
-      <span class="diamond">&#10022;</span>
-      <span>2 designers</span>
-      <span class="diamond">&#10022;</span>
-      <span>Enphase Energy</span>
+  </section>
+  <section class="sec bg-white">
+    <div class="in stack-48">
+      <p class="eyebrow">Three layers, one language</p>
+      <div class="layers">
+        <div class="layer"><h3 class="d800">Brand</h3><p>What we have: colors, type, radius, spacing.</p></div>
+        <div class="layer"><h3 class="d800">Semantic</h3><p>What it means: primary action, surface, text, border.</p></div>
+        <div class="layer"><h3 class="d800">Component</h3><p>How the UI uses it: button, input, card, table.</p></div>
+      </div>
+      <figure class="fig"><div class="fr"><img src="Images/iconography/icon-set.png" width="1518" height="1505" alt="The SolarIS icon set" loading="lazy"></div><figcaption class="cap">45+ icons on one 24px grid</figcaption></figure>
+      <div class="q-cta"><button type="button" class="btn" data-view="full">Read the full case study →</button></div>
     </div>
-   
-    <div class="hero-pipeline">
-      <div class="hero-pipe-box">Figma Components</div>
-      <span class="hero-pipe-arrows">&rarr;&rarr;&rarr;&rarr;&rarr;</span>
-      <div class="hero-pipe-box active">Code Components</div>
-      <span class="hero-pipe-arrows">&rarr;&rarr;&rarr;&rarr;&rarr;</span>
-      <div class="hero-pipe-box">Solargraf Product</div>
+  </section>
+</main>
+
+<div id="fullView" hidden>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero bg-gray est-hero">
+  <p class="eyebrow">Solargraf · Enphase Energy</p>
+  <h1 class="d800">Making consistency the default</h1>
+  <p class="sub">SolarIS 2.0: the design system for Solargraf, built for designers, engineers and AI tools.</p>
+  <p class="meta"><span>Design system and iconography</span><span class="dot">·</span><span>3 months</span><span class="dot">·</span><span>2 designers</span></p>
+  <div class="flowline" style="margin-top:56px">
+    <span>Figma components</span><b>→</b><span>Code components</span><b>→</b><span class="on">Solargraf</span>
+  </div>
+</header>
+
+<section class="sec bg-white">
+  <div class="in">
+    <div class="glance short">
+      <div><p class="eyebrow">My part</p><p class="d800">From the audit to an AI-ready system.</p></div>
+      <div><p class="eyebrow">Components</p><p class="d800">10+ built</p></div>
+      <div><p class="eyebrow">Icons</p><p class="d800">45+ drawn</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 02 MY CONTRIBUTION ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">my contribution</p>
-    <h2 class="sec-title reveal">I worked across the system, from audit to AI-ready implementation.</h2>
-    <div class="contrib-grid reveal">
-      <div class="card contrib-card">
-        <span class="contrib-title">Components</span>
-        <div class="contrib-stats">
-          <div><b class="contrib-stat">10+</b><span class="contrib-stat-label">components built</span></div>
-        </div>
-      </div>
-      <div class="card contrib-card">
-        <span class="contrib-title">Iconography</span>
-        <div class="contrib-stats">
-          <div><b class="contrib-stat">45+</b><span class="contrib-stat-label">icons illustrated</span></div>
-        </div>
-      </div>
+<!-- ===================== PROBLEM ===================== -->
+<section class="sec bg-gray" id="problem">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The problem</p>
+      <h2 class="d800 h-sec">Every new feature added more UI debt</h2>
+    </div>
+    <div class="grid3">
+      <div class="pillar"><h3 class="d800">Hard to scale</h3><ul><li>Designers had to detach components to use them.</li></ul></div>
+      <div class="pillar"><h3 class="d800">No source of truth</h3><ul><li>5 different whites and 12 different greys.</li></ul></div>
+      <div class="pillar"><h3 class="d800">No shared language</h3><ul><li>AI prototypes from PM and UX looked nothing like the product.</li><li>Icons came from mixed sources.</li></ul></div>
+    </div>
+    <div class="quote-card dark">
+      <p class="eyebrow">The question</p>
+      <p>How might we make consistency the default, instead of something teams maintain by hand?</p>
     </div>
   </div>
 </section>
 
-<!-- ═══ 03 THE NEED ═══ -->
-<section class="sec" style="position:relative;">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the need</p>
-    <h2 class="sec-title reveal" style="max-width:900px;">Every new feature was creating more UI debt.</h2>
-    <div class="need-layout reveal">
-      <div class="need-points">
-        <div class="card need-point">
-          <div class="need-point-header">
-            <span class="diamond">&#10022;</span>
-            <span class="need-point-title">Not Scalable</span>
-          </div>
-          <p>Current design system was not scalable. Designers had to detach components to use them.</p>
-        </div>
-        <div class="card need-point">
-          <div class="need-point-header">
-            <span class="diamond">&#10022;</span>
-            <span class="need-point-title">Inconsistent Tokens</span>
-          </div>
-          <p>5 different whites, 12 different greys. No clear source of truth for color decisions.</p>
-        </div>
-        <div class="card need-point">
-          <div class="need-point-header">
-            <span class="diamond">&#10022;</span>
-            <span class="need-point-title">No Shared Language</span>
-          </div>
-          <p>AI tools were being adopted across PM and UX teams. But without a shared design language in code, every AI generated prototype looked different from the actual product. Icons were inconsistent and not systematized.</p>
-        </div>
-      </div>
-      <div class="need-screens">
-        <div class="need-screen-card">
-          <video autoplay loop muted playsinline>
-            <source src="Images/solaris/need-video-1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="need-screen-card">
-          <video autoplay loop muted playsinline>
-            <source src="Images/solaris/need-video-2.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
+<!-- ===================== AUDIT ===================== -->
+<section class="sec bg-white" id="audit">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The audit</p>
+      <h2 class="d800 h-sec">First, I mapped what already existed</h2>
+      <p class="lede">The goal was fewer decisions that teams make again and again.</p>
+    </div>
+    <div class="audit" style="--white:var(--bg)">
+      <div><h3 class="d800">Visual</h3><p class="pair"><span>12+ greys</span><b>One palette</b></p><p class="pair"><span>Many spacing values</span><b>One spacing scale</b></p></div>
+      <div><h3 class="d800">Components</h3><p class="pair"><span>Different buttons</span><b>Standard variants</b></p><p class="pair"><span>Missing states</span><b>A full set of states</b></p></div>
+      <div><h3 class="d800">System</h3><p class="pair"><span>Detached instances</span><b>Reusable components</b></p><p class="pair"><span>Disconnected tokens</span><b>Semantic tokens</b></p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 04 HMW ═══ -->
-<section class="hmw sec reveal">
-  <p class="hmw-text">How might we create a system that makes consistency the default, instead of something teams have to maintain manually?</p>
-</section>
-
-<!-- ═══ 05 THE AUDIT ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the audit</p>
-    <h2 class="sec-title reveal">Before building the system, I mapped what already existed.</h2>
-    <div class="audit-cats reveal">
-      <div class="card audit-cat">
-        <h3 class="audit-cat-title">Visual inconsistencies</h3>
-        <p class="audit-cat-desc">12+ greys &rarr; consolidated palette<br>Multiple spacing values &rarr; defined spacing scale</p>
-      </div>
-      <div class="card audit-cat">
-        <h3 class="audit-cat-title">Component gaps</h3>
-        <p class="audit-cat-desc">Different buttons &rarr; standardized variants<br>Missing states &rarr; complete state system</p>
-      </div>
-      <div class="card audit-cat">
-        <h3 class="audit-cat-title">System gaps</h3>
-        <p class="audit-cat-desc">Detached instances &rarr; reusable components<br>Disconnected tokens &rarr; semantic token system</p>
-      </div>
+<!-- ===================== THE SYSTEM ===================== -->
+<section class="sec bg-gray" id="system">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The system</p>
+      <h2 class="d800 h-sec">Three layers, one language for Solargraf</h2>
     </div>
-    <p class="audit-insight reveal">The goal was to reduce the number of design decisions teams had to make repeatedly.</p>
-  </div>
-</section>
-
-
-
-<!-- ═══ 07 THE SYSTEM ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the system</p>
-    <h2 class="sec-title reveal">Solaris became a shared language for Solargraf.</h2>
-    <div class="system-container reveal">
-      <div class="system-layers">
-        <div class="card system-layer">
-          <div class="system-layer-num">01</div>
-          <div class="system-layer-title">BRAND</div>
-          <div class="system-layer-desc">The visual building blocks.</div>
-          <div class="system-layer-items">Colors · Typography · Radius · Spacing</div>
-        </div>
-        <div class="card system-layer">
-          <div class="system-layer-num">02</div>
-          <div class="system-layer-title">SEMANTIC</div>
-          <div class="system-layer-desc">Meaning and intent.</div>
-          <div class="system-layer-items">Primary action · Surface · Text · Border · Feedback</div>
-        </div>
-        <div class="card system-layer">
-          <div class="system-layer-num">03</div>
-          <div class="system-layer-title">COMPONENT</div>
-          <div class="system-layer-desc">How those decisions are consumed by UI.</div>
-          <div class="system-layer-items">Button · Input · Card · Form · Table</div>
-        </div>
-      </div>
-      <p class="system-insight">Brand defines what we have. Semantic tokens define what it means. Components define how the system behaves.</p>
+    <div class="layers">
+      <div class="layer"><h3 class="d800">Brand</h3><div><p>What we have.</p><div class="chips"><span class="chip plain">Colors</span><span class="chip plain">Type</span><span class="chip plain">Radius</span><span class="chip plain">Spacing</span></div></div></div>
+      <div class="layer"><h3 class="d800">Semantic</h3><div><p>What it means.</p><div class="chips"><span class="chip plain">Primary action</span><span class="chip plain">Surface</span><span class="chip plain">Text</span><span class="chip plain">Border</span><span class="chip plain">Feedback</span></div></div></div>
+      <div class="layer"><h3 class="d800">Component</h3><div><p>How the UI uses it.</p><div class="chips"><span class="chip plain">Button</span><span class="chip plain">Input</span><span class="chip plain">Card</span><span class="chip plain">Form</span><span class="chip plain">Table</span></div></div></div>
     </div>
-    <div class="system-connector reveal">
-      <div class="system-connector-line"></div>
-      <span class="system-connector-arrow"></span>
-    </div>
-    <div class="card system-playbook reveal">
-      <div class="system-playbook-title">AI PLAYBOOK</div>
-      <p class="system-playbook-desc">Structured rules for AI-assisted development using Solaris.</p>
-      <p class="system-playbook-bold">Defines what AI should reuse, what it should avoid creating, and how it should handle gaps in the system.</p>
+    <div class="lead-route">
+      <p class="mono-eyebrow">Plus an AI playbook</p>
+      <p>Rules for AI-assisted building: what to reuse, what never to create, and what to do when the system has a gap.</p>
     </div>
   </div>
 </section>
 
-<!-- ═══ 08 TOKENS ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">tokens</p>
-    <h2 class="sec-title reveal">From raw values to meaningful decisions.</h2>
-    <div class="system-layers reveal" style="margin-top:48px; align-items:stretch;">
-      <div style="display:flex; flex-direction:column; gap:16px; height:100%;">
-        <div class="card system-layer" style="flex:1;">
-          <div class="system-layer-title" style="font-size:20px;">Brand tokens</div>
-          <div style="background:var(--bg); border-radius:8px; padding:16px; margin:12px 0; font-size:15px; color:var(--text2); line-height:2;">
-            blue-400<br>gray-100<br>spacing-4<br>radius-md
-          </div>
-          <div class="system-layer-desc" style="font-style:italic;">Raw, named values. The building blocks.</div>
-        </div>
-        <img src="Images/solaris/tokens-brand-ss.png" alt="Brand token variables in Figma" style="width:100%; border-radius:12px; display:block;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:16px; height:100%; position:relative;">
-        <div style="position:absolute; left:-24px; top:35%; color:var(--accent); font-size:20px;">→</div>
-        <div class="card system-layer" style="flex:1;">
-          <div class="system-layer-title" style="font-size:20px;">Semantic tokens</div>
-          <div style="background:var(--bg); border-radius:8px; padding:16px; margin:12px 0; font-size:15px; color:var(--text2); line-height:2;">
-            action-primary<br>surface-default<br>text-secondary<br>border-default
-          </div>
-          <div class="system-layer-desc" style="font-style:italic;">Intent-based assignments. What it means.</div>
-        </div>
-        <img src="Images/solaris/tokens-semantic-ss.png" alt="Semantic token mappings in Figma" style="width:100%; border-radius:12px; display:block;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:16px; height:100%;">
-        <div class="card system-layer" style="flex:1;">
-          <div class="system-layer-title" style="font-size:20px;">Component usage</div>
-          <div style="background:var(--bg); border-radius:8px; padding:16px; margin:12px 0; font-size:15px; color:var(--text2); line-height:2;">
-            button-primary<br>input-border<br>card-padding
-          </div>
-          <div class="system-layer-desc" style="font-style:italic;">How tokens are consumed by components.</div>
-        </div>
-        <img src="Images/solaris/tokens-component-ss.png" alt="Component token usage in Figma" style="width:100%; border-radius:12px; display:block;">
-      </div>
+<!-- ===================== TOKENS ===================== -->
+<section class="sec bg-white" id="tokens">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Tokens</p>
+      <h2 class="d800 h-sec">From raw values to decisions</h2>
+    </div>
+    <div class="token-cols">
+      <div class="token-col"><h3 class="d800">Brand</h3><p>Raw, named values.</p><div class="chips"><span class="chip plain">blue-400</span><span class="chip plain">gray-100</span><span class="chip plain">spacing-4</span><span class="chip plain">radius-md</span></div></div>
+      <div class="token-col"><h3 class="d800">Semantic</h3><p>What a value is for.</p><div class="chips"><span class="chip plain">action-primary</span><span class="chip plain">surface-default</span><span class="chip plain">text-secondary</span><span class="chip plain">border-default</span></div></div>
+      <div class="token-col"><h3 class="d800">Component</h3><p>How components use them.</p><div class="chips"><span class="chip plain">button-primary</span><span class="chip plain">input-border</span><span class="chip plain">card-padding</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 09 COMPONENTS ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">components</p>
-    <h2 class="sec-title reveal">From reusable styles to reusable decisions.</h2>
-    <div class="reveal" style="margin-top:48px;">
-      <img src="Images/solaris/components-slots.png" alt="Component library showing form layout with slot indicators for composable structure" style="width:100%; border-radius:12px; display:block;">
+<section class="sec bg-gray">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Components</p>
+      <h2 class="d800 h-sec">From reusable styles to reusable decisions</h2>
+      <p class="lede">Slots instead of detaching: the frame stays locked, the content changes.</p>
+    </div>
+    <figure class="fig"><div class="fr"><img src="Images/solaris/components-slots.png" width="1408" height="477" alt="A component with slots for its content" loading="lazy"></div></figure>
+  </div>
+</section>
+
+<!-- ===================== ICONS ===================== -->
+<section class="sec bg-white" id="icons">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Iconography</p>
+      <h2 class="d800 h-sec">Icons became part of the system</h2>
+    </div>
+    <div class="plain-steps three" style="--white:var(--bg)">
+      <div><h3 class="d800">Grid</h3><p>24px grid, 2px stroke, 2px corner radius.</p></div>
+      <div><h3 class="d800">Style</h3><p>Outlined, minimal, geometric.</p></div>
+      <div><h3 class="d800">Usage</h3><p>Chosen by product area, size and context.</p></div>
+    </div>
+    <div class="ba">
+      <div><p class="t">Before</p><h3 class="d800">Mixed sources, no rules</h3><ul><li>Filled and outlined styles mixed</li><li>Different grid sizes</li><li>Nobody owned them</li><li>Hard to find</li></ul></div>
+      <div class="is-after"><p class="t">After</p><h3 class="d800">45+ icons, one style</h3><ul><li>One visual style</li><li>A 24px pixel grid</li><li>Organized by product area</li><li>Searchable and documented</li></ul></div>
+    </div>
+    <figure class="fig"><div class="fr"><img src="Images/iconography/icon-set.png" width="1518" height="1505" alt="The SolarIS icon set" loading="lazy"></div><figcaption class="cap">The icon set</figcaption></figure>
+    <div class="grid2">
+      <figure class="fig"><div class="fr tall"><img src="Images/iconography/icon-comparison.png" width="1115" height="2048" alt="Icons before and after, in context" loading="lazy"></div><figcaption class="cap">Before and after, in the product</figcaption></figure>
+      <figure class="fig"><div class="fr tall"><img src="Images/iconography/checklist.png" width="1350" height="2048" alt="The icon design checklist" loading="lazy"></div><figcaption class="cap">The rules every new icon is checked against</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ═══ 10 ICONOGRAPHY ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">iconography</p>
-    <h2 class="sec-title reveal">Icons became part of the system, not a separate library.</h2>
-
-
-
-    <div class="system-layers reveal" style="margin-top:48px;">
-      <div class="card system-layer">
-        <div class="system-layer-num">01</div>
-        <div class="system-layer-title">GRID</div>
-        <div class="system-layer-desc">24px pixel-perfect grid</div>
-        <div class="system-layer-items">2px stroke · 2px corner radius</div>
-      </div>
-      <div class="card system-layer">
-        <div class="system-layer-num">02</div>
-        <div class="system-layer-title">STYLE</div>
-        <div class="system-layer-desc">Consistent visual language</div>
-        <div class="system-layer-items">Outlined · Minimal · Geometric</div>
-      </div>
-      <div class="card system-layer">
-        <div class="system-layer-num">03</div>
-        <div class="system-layer-title">USAGE</div>
-        <div class="system-layer-desc">Clear when to use what</div>
-        <div class="system-layer-items">Product area · Size · Context</div>
-      </div>
+<!-- ===================== DESIGN TO CODE ===================== -->
+<section class="sec bg-gray" id="code">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Design to code</p>
+      <h2 class="d800 h-sec">A component shouldn’t stop at Figma</h2>
+      <p class="lede">Every Figma name maps to one line of code.</p>
     </div>
-
-    <div class="screenshot-box reveal" style="margin-top:32px;">
-      <div class="screenshot-label">Icon Design Rules</div>
-      <img src="Images/iconography/checklist.png" alt="Design checklist and icon anatomy rules" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-    </div>
-
-    <div class="shift-grid reveal" style="margin-top:48px;">
-      <div class="card shift-card">
-        <div class="shift-label before">BEFORE</div>
-        <div class="shift-flow">Inconsistent icons · No rules · Mixed sources</div>
-        <ul class="shift-items">
-          <li><span class="icon">&#10005;</span> Mixed styles (filled, outlined)</li>
-          <li><span class="icon">&#10005;</span> Different grid sizes</li>
-          <li><span class="icon">&#10005;</span> No clear ownership</li>
-          <li><span class="icon">&#10005;</span> Hard to find icons</li>
-        </ul>
-      </div>
-      <div class="card shift-card">
-        <div class="shift-label after">AFTER · SOLARIS</div>
-        <div class="shift-flow">Systemized icons · Clear rules · 45+ contextual + Material Design</div>
-        <ul class="shift-items">
-          <li><span class="icon">&#10003;</span> Single visual style</li>
-          <li><span class="icon">&#10003;</span> 24px pixel grid</li>
-          <li><span class="icon">&#10003;</span> Organized by product area</li>
-          <li><span class="icon">&#10003;</span> Searchable and documented</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="playbook-sub reveal" style="margin-top:48px;">
-      <h3>The Icon Set</h3>
-      <div class="screenshot-box reveal" style="margin-top:24px;">
-        <div class="screenshot-label">Icon Set Overview</div>
-        <img src="Images/iconography/icon-set.png" alt="The redesigned icon set organized by product area" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-      </div>
-    </div>
-
-    <div class="playbook-sub reveal" style="margin-top:48px;">
-      <h3>Icon Comparison</h3>
-      <div class="screenshot-box reveal" style="margin-top:24px;">
-        <div class="screenshot-label">Before/After Comparison</div>
-        <img src="Images/iconography/icon-comparison.png" alt="Before and after icon comparison" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-      </div>
-    </div>
-
-
-
-
-
-
-
-
-  </div>
-</section>
-
-<!-- ═══ 12 DESIGN → CODE ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">design &rarr; code</p>
-    <h2 class="sec-title reveal">A component shouldn't stop at Figma.</h2>
-    <div class="system-layers reveal" style="margin-top:48px;">
-      <div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px;">
-        <div style="font-size:20px; font-weight:700; color:var(--text);">Button</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">FIGMA</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2);">Button / Primary / Medium</div>
-        <div style="text-align:center; color:var(--text2);">⋮</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">CODE</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2); font-family:'Ubuntu Mono',monospace;">&lt;Button variant="primary" size="medium" /&gt;</div>
-      </div>
-      <div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px;">
-        <div style="font-size:20px; font-weight:700; color:var(--text);">Input</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">FIGMA</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2);">Input / Text / Default</div>
-        <div style="text-align:center; color:var(--text2);">⋮</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">CODE</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2); font-family:'Ubuntu Mono',monospace;">&lt;Input type="text" state="default" /&gt;</div>
-      </div>
-      <div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px;">
-        <div style="font-size:20px; font-weight:700; color:var(--text);">Table</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">FIGMA</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2);">Table / Bordered / Compact</div>
-        <div style="text-align:center; color:var(--text2);">⋮</div>
-        <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:var(--accent);">CODE</div>
-        <div style="background:var(--bg); border-radius:8px; padding:12px 16px; font-size:15px; color:var(--text2); font-family:'Ubuntu Mono',monospace;">&lt;Table variant="bordered" density="compact" /&gt;</div>
-      </div>
+    <div class="code-pairs">
+      <div class="code-pair"><div class="f"><p class="k">Figma</p><p class="v">Button / Primary / Medium</p></div><span class="to">→</span><div class="c"><p class="k">Code</p><p class="v">&lt;Button variant="primary" size="medium" /&gt;</p></div></div>
+      <div class="code-pair"><div class="f"><p class="k">Figma</p><p class="v">Input / Text / Default</p></div><span class="to">→</span><div class="c"><p class="k">Code</p><p class="v">&lt;Input type="text" state="default" /&gt;</p></div></div>
+      <div class="code-pair"><div class="f"><p class="k">Figma</p><p class="v">Table / Bordered / Compact</p></div><span class="to">→</span><div class="c"><p class="k">Code</p><p class="v">&lt;Table variant="bordered" density="compact" /&gt;</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 13 MAKING SOLARIS AI-READY ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the ai question</p>
-    <h2 class="sec-title reveal">What happens when the builder is AI?</h2>
-
-    <div class="ai-compare reveal">
-      <div class="card ai-card without-card">
-        <div class="ai-card-label without">WITHOUT CONTEXT</div>
-        <div class="ai-card-flow">Prompt &rarr; AI &rarr; Generic UI</div>
-        <ul class="ai-card-items">
-          <li>&#10005; New colors</li>
-          <li>&#10005; New spacing</li>
-          <li>&#10005; New components</li>
-          <li>&#10005; New interaction patterns</li>
-        </ul>
-      </div>
-      <div class="card ai-card with-card">
-        <div class="ai-card-label with">WITH SOLARIS</div>
-        <div class="ai-card-flow">Prompt &rarr; Solaris context &rarr; Solargraf UI</div>
-        <ul class="ai-card-items">
-          <li>&#10003; Existing components reused</li>
-          <li>&#10003; Semantic tokens applied</li>
-          <li>&#10003; Established patterns followed</li>
-          <li>&#10003; Accessibility preserved</li>
-        </ul>
-      </div>
+<!-- ===================== AI ===================== -->
+<section class="sec bg-dark" id="ai">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The AI question</p>
+      <h2 class="d800 h-sec" style="color:#fff">What happens when the builder is AI?</h2>
     </div>
-
-    <div class="playbook-sub reveal">
-      <h3>The Solaris Playbook</h3>
-      <div class="playbook-flow">
-        <div class="playbook-flow-box">Figma Components</div>
-        <span class="playbook-flow-arrow">&rarr;</span>
-        <div class="playbook-flow-box active">React Playbook</div>
-        <span class="playbook-flow-arrow">&rarr;</span>
-        <div class="playbook-flow-box">Engineers + AI</div>
-      </div>
-      <div class="playbook-bottom">
-        <div class="card playbook-bottom-card">
-          <code>Brand tokens<br>&darr;<br>Semantic tokens<br>&darr;<br>Component tokens<br>&darr;<br>React components</code>
-        </div>
-        <div class="playbook-connector">&middot;&middot;&middot;&rarr;</div>
-        <div class="card playbook-bottom-card">
-          <code>brand.blue.500<br>&darr;<br>semantic.action.primary<br>&darr;<br>button.primary.background</code>
-        </div>
-        <div class="playbook-connector">&middot;&middot;&middot;&rarr;</div>
-        <div class="card playbook-bottom-card">
-          <span class="code-block">&lt;Button variant="primary"&gt;<br>&nbsp;&nbsp;Save<br>&lt;/Button&gt;</span>
-        </div>
-      </div>
+    <div class="ba">
+      <div style="background:rgba(255,255,255,0.06)"><p class="t">Without context</p><h3 class="d800" style="color:#fff">Prompt → AI → generic UI</h3><ul><li style="color:#c9c4bf">New colors</li><li style="color:#c9c4bf">New spacing</li><li style="color:#c9c4bf">New components</li><li style="color:#c9c4bf">New interaction patterns</li></ul></div>
+      <div class="is-after" style="background:var(--orange)"><p class="t" style="color:#fff">With SolarIS</p><h3 class="d800">Prompt → SolarIS → Solargraf UI</h3><ul><li style="color:#fff">Existing components reused</li><li style="color:#fff">Semantic tokens applied</li><li style="color:#fff">Known patterns followed</li><li style="color:#fff">Accessibility kept</li></ul></div>
+    </div>
+    <div class="grid2" style="align-items:center">
+      <div class="flowline" style="justify-content:flex-start"><span>Figma components</span><b>→</b><span>React playbook</span><b>→</b><span class="on">Engineers and AI</span></div>
+      <div class="chain"><span>brand.blue.500</span><b>↓</b><span>semantic.action.primary</span><b>↓</b><span>button.primary.background</span><b>↓</b><span class="end">&lt;Button variant="primary"&gt;Save&lt;/Button&gt;</span></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 14 AI CONTEXT LAYER ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the ai context layer</p>
-    <h2 class="sec-title reveal">How Devs, PMs and Designers would consume it</h2>
-    <div class="context-grid reveal">
-      <div class="file-tree">solaris/
+<section class="sec bg-white">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The AI context layer</p>
+      <h2 class="d800 h-sec">How developers, PMs and designers use it</h2>
+    </div>
+    <div class="grid2" style="align-items:start">
+<div class="tree">solaris/
 ├── tokens/
 │   ├── brand.md
 │   └── semantic.md
-│
 ├── components/
 │   ├── button.md
 │   ├── input.md
 │   └── modal.md
-│
 ├── patterns/
 │   ├── forms.md
 │   └── tables.md
-│
 ├── guidelines/
 │   └── accessibility.md
-│
 └── AI_PLAYBOOK.md</div>
-      <div>
-        <div class="doc-props-label">Each component document describes:</div>
-        <div class="doc-props">
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Purpose</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Variants</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>States</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Usage</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Don't use when</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Accessibility</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Code API</span></div>
-          <div class="doc-prop"><span class="diamond">&#10022;</span><span>Figma reference</span></div>
-        </div>
+      <div class="stack-48" style="display:flex;flex-direction:column;gap:16px">
+        <h3 class="d800 subhead">Every component file covers</h3>
+        <div class="chips-wrap"><span class="chip plain">Purpose</span><span class="chip plain">Variants</span><span class="chip plain">States</span><span class="chip plain">Usage</span><span class="chip plain">When not to use it</span><span class="chip plain">Accessibility</span><span class="chip plain">Code API</span><span class="chip plain">Figma reference</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 15 TWO INTERFACES ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">the system architecture</p>
-    <h2 class="sec-title reveal">Two interfaces. One system.</h2>
-
-
-    <div class="arch-tree reveal">
-      <div class="arch-source">SOLARIS SOURCE</div>
-      <div class="arch-trunk"></div>
-
-      <!-- React Playbook branch -->
-      <div class="arch-section">
-        <div class="arch-line-col">
-          <div class="arch-vline"></div>
-          <div class="arch-dot"></div>
-          <div class="arch-hline"></div>
-        </div>
-        <div class="arch-content-col">
-          <div class="card arch-branch-card playbook">
-            <div class="arch-branch-label">REACT PLAYBOOK</div>
-            <div class="arch-branch-title">The human-facing interface</div>
-          </div>
-          <div class="arch-audience">Designers · PMs</div>
-          <div class="arch-screenshots">
-            <div class="screenshot-box">
-              <img src="Images/solaris/playbook-full.png" alt="React Playbook showing Input component with variants, states, interactive controls, and live code">
-            </div>
-            <div class="screenshot-box">
-              <img src="Images/solaris/playbook-scroll.png" alt="React Playbook showing Button component variants with code snippets">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Markdown Files branch -->
-      <div class="arch-section" style="margin-bottom:0;">
-        <div class="arch-line-col">
-          <div class="arch-dot"></div>
-          <div class="arch-hline"></div>
-        </div>
-        <div class="arch-content-col">
-          <div class="card arch-branch-card">
-            <div class="arch-branch-label md">MARKDOWN FILES</div>
-            <div class="arch-branch-title">The machine-readable layer</div>
-          </div>
-          <div class="arch-audience">Developers · AI Agents</div>
-          <div class="arch-screenshots">
-            <div class="screenshot-box">
-              <img src="Images/solaris/md-button.png" alt="Content guidance Markdown file with direct, task-oriented label rules">
-            </div>
-            <div class="screenshot-box">
-              <img src="Images/solaris/md-input.png" alt="Typography guidelines Markdown file with font family and weight rules">
-            </div>
-            <div class="screenshot-box">
-              <img src="Images/solaris/md-forms.png" alt="Forms pattern Markdown file with purpose, composition, do/don't rules, accessibility, tokens, and React example">
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="sec bg-gray">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The architecture</p>
+      <h2 class="d800 h-sec">Two interfaces, one system</h2>
+      <p class="lede">The playbook makes things easy to find. The Markdown files make them precise.</p>
     </div>
-
-    <p class="arch-insight reveal">The Playbook makes things discoverable. The Markdown files make things precise. Together, they let every builder, human or AI, speak the same product language.</p>
-  </div>
-</section>
-
-<!-- ═══ 16 WHAT I LEARNED ═══ -->
-<section class="sec">
-  <div class="sec-inner">
-    <p class="sec-label reveal">what I learned</p>
-    <h2 class="sec-title reveal">A design system isn't just a library of UI components.</h2>
-    <div class="learned-cards reveal">
-      <div class="card learned-card">
-        <span class="label">Tokens</span>
-        <span class="value">reduce visual decisions.</span>
-      </div>
-      <div class="card learned-card">
-        <span class="label">Components</span>
-        <span class="value">reduce interaction decisions.</span>
-      </div>
-      <div class="card learned-card">
-        <span class="label">Documentation</span>
-        <span class="value">reduces interpretation.</span>
-      </div>
-      <div class="card learned-card">
-        <span class="label">AI context</span>
-        <span class="value">reduces generation ambiguity.</span>
+    <div class="media-row">
+      <div class="txt"><p class="mono-eyebrow">For designers and PMs</p><h3 class="d800">The React playbook</h3><p>A browsable site of every component, its states and how to use it.</p></div>
+      <figure class="fig"><div class="fr tall"><img src="Images/solaris/playbook-full.png" width="1262" height="1603" alt="The SolarIS React playbook" loading="lazy"></div></figure>
+    </div>
+    <div class="media-row">
+      <div class="txt"><p class="mono-eyebrow">For developers and AI agents</p><h3 class="d800">The Markdown files</h3><p>The same rules, written for machines to read exactly.</p></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <figure class="fig"><div class="fr"><img src="Images/solaris/md-button.png" width="1193" height="235" alt="Button rules in Markdown" loading="lazy"></div></figure>
+        <figure class="fig"><div class="fr"><img src="Images/solaris/md-input.png" width="1193" height="230" alt="Input rules in Markdown" loading="lazy"></div></figure>
+        <figure class="fig"><div class="fr"><img src="Images/solaris/md-forms.png" width="1193" height="669" alt="Form pattern rules in Markdown" loading="lazy"></div></figure>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="case-footer">
-  <p>Designed by <a href="index.html">Somya</a> · Solaris 2.0 Design System · Solargraf · Enphase Energy · 2026</p>
-</footer>
+<!-- ===================== LEARNINGS ===================== -->
+<section class="sec bg-dark closing" id="learned">
+  <div class="in">
+    <h2 class="d800 h-sec">A design system is more than a component library</h2>
+    <div class="takeaways">
+      <p class="eyebrow">What I’m taking with me</p>
+      <p class="d600">Tokens reduce visual decisions.</p>
+      <p class="d600">Components reduce interaction decisions.</p>
+      <p class="d600">Documentation reduces guesswork.</p>
+      <p class="d600">AI context keeps generated UI on brand.</p>
+    </div>
+    <p class="thanks">Thanks for reading</p>
+  </div>
+</section>
 
+</div><!-- /fullView -->
+
+<script src="case-assets/gate.js?v=4"></script>
 <script>
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-const bar = document.getElementById('scrollProgress');
-window.addEventListener('scroll', () => {
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.width = (window.scrollY / h * 100) + '%';
-});
+  (function () {
+    var bar = document.getElementById('scrollProgress');
+    function progress() { var h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%'; }
+    addEventListener('scroll', progress, { passive: true }); progress();
+    var tags = document.getElementById('sectionTags'), links = {};
+    tags.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      tags.querySelectorAll('a.on').forEach(function (a) { a.classList.remove('on'); });
+      var a = links[id]; if (!a) return; a.classList.add('on');
+      tags.scrollTo({ left: a.offsetLeft - tags.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    }
+    function spy() {
+      var cur = null;
+      Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 120) cur = id; });
+      if (cur !== spy.last) { spy.last = cur; setActive(cur); }
+    }
+    addEventListener('scroll', spy, { passive: true }); spy();
+    var quickV = document.getElementById('quickView'), fullV = document.getElementById('fullView');
+    function setView(v, keepScroll) {
+      var q = v === 'quick'; quickV.hidden = !q; fullV.hidden = q;
+      document.body.classList.toggle('is-quick', q);
+      document.querySelectorAll('.view-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+      history.replaceState(null, '', q ? location.pathname + location.search : '#full');
+      if (!keepScroll) scrollTo({ top: 0, behavior: 'auto' });
+      progress(); spy();
+    }
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { var v = b.dataset.view; if (v === 'full') csGate(function () { setView('full'); }); else setView('quick'); }); });
+    if (location.hash === '#full' && csUnlocked()) setView('full', true);
+  })();
 </script>
 </body>
 </html>
