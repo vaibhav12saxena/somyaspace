@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Somya · UX Designer</title>
+<title>Somya · Senior UX Designer</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; overflow-x:hidden; }
-:root { --paper:#ffffff; --ink:#000000; --ink2:#373737; --grey:#9d9d9d; --grey2:#696969; }
+:root { --paper:#ffffff; --ink:#000000; --ink2:#373737; --grey:#9d9d9d; --grey2:#696969; --orange:#f37220; --pastel:#fff0a3; }
 body { font-family:'Bricolage Grotesque',sans-serif; background:var(--paper); color:var(--ink); overflow-x:hidden; cursor:url('Images/cursor-pencil.svg') 2 30, auto; }
 body::after { content:''; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:0.06; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E"); }
-a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char-click { cursor:url('Images/cursor-pencil-stars.svg') 2 38, pointer; }
+a, button, [role="button"], .work-card, .sketch-leaf, .pill-link, .pill-avatar { cursor:url('Images/cursor-pencil-stars.svg') 2 38, pointer; }
 
 .page-section { position:relative; z-index:1; }
 .page-section:nth-of-type(1) { z-index:1; }
@@ -22,11 +22,28 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .page-section:first-of-type .page-card { border-radius:0; }
 .page-inner { max-width:1200px; margin:0 auto; padding:96px 32px; }
 
-/* HERO */
-.hero-content { padding:80px 32px 96px; max-width:1200px; margin:0 auto; }
-.hero-intro { display:flex; flex-direction:column; gap:32px; max-width:960px; }
+/* HERO: roomy intro that leaves the top of the work cards peeking above the fold */
+#page-hero .page-card { min-height:calc(100vh - 300px); min-height:calc(100svh - 300px); display:flex; align-items:center; }
+.hero-content { padding:96px 32px 64px; max-width:1200px; margin:0 auto; width:100%; }
+.hero-intro { display:flex; flex-direction:column; gap:32px; max-width:760px; }
 .hero-name-block { display:flex; flex-direction:column; gap:16px; }
-.hero-name { font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.5px; }
+.hero-name { font-size:56px; font-weight:700; line-height:1.1; letter-spacing:-0.5px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.hero-btn { display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 16px; border-radius:12px; font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:600; color:var(--ink); background:#fff; border:1.5px solid rgba(0,0,0,0.12); text-decoration:none; transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s cubic-bezier(.34,1.56,.64,1), background .2s ease, border-color .2s ease; }
+.hero-btn img { width:20px; height:20px; display:block; object-fit:contain; }
+.hero-btn:hover, .hero-btn:focus-visible { transform:translate(-3px,-3px); box-shadow:4px 4px 0 var(--ink); border-color:var(--ink); outline:none; }
+.hero-btn.primary:hover, .hero-btn.primary:focus-visible { background:var(--pastel); color:var(--ink); border-color:var(--ink); }
+.hero-btn.primary { background:var(--ink); color:#fff; border-color:var(--ink); padding:0 24px; }
+.hero-btn.primary span { transition:transform .2s ease; }
+.hero-btn.primary:hover span { transform:translateY(3px); }
+.hero-kit { display:flex; flex-direction:column; gap:12px; padding-top:24px; border-top:1px solid rgba(0,0,0,0.08); }
+.kit-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.kit-label { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:600; color:var(--ink); width:64px; }
+#page-work .page-inner { padding-top:64px; }
+#page-work .work-heading { margin-bottom:32px; max-width:none; }
+
+/* LIFE: personal story and mood board moved here from the hero */
+.life-intro { max-width:760px; margin-bottom:48px; }
 .hero-role { font-family:'Ubuntu',sans-serif; font-size:20px; font-weight:500; font-style:italic; color:var(--ink); margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-height:32px; }
 .hero-role span { color:var(--ink); }
 .hero-role .cursor { display:inline-block; width:2px; height:1.2em; background:var(--grey2); margin-left:2px; animation:blink 0.8s infinite; vertical-align:text-bottom; }
@@ -58,7 +75,7 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .work-card.featured .work-card-text { flex:1; display:flex; flex-direction:column; gap:16px; min-width:0; }
 .work-card.featured .work-card-preview { width:45%; max-width:420px; flex-shrink:0; margin-top:0; }
 .work-card { position:relative; border-radius:16px; padding:36px 36px 36px 40px; display:flex; flex-direction:column; gap:16px; text-decoration:none; color:inherit; transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease; overflow:hidden; border:none; outline:1.5px solid transparent; outline-offset:-1.5px; }
-.work-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.04); outline-color:var(--ink); }
+.work-card:hover { transform:translate(-4px,-4px); box-shadow:6px 6px 0 var(--ink); outline:2px solid var(--ink); outline-offset:-2px; }
 
 /* Deck spread animation */
 .work-grid.deck .work-card { opacity:0; transform:translate(var(--stack-x),var(--stack-y)) rotate(var(--stack-r)) scale(0.92); transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s ease; }
@@ -114,50 +131,126 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 
 /* JOURNEY */
 .journey-heading { font-size:36px; font-weight:700; margin-bottom:48px; }
-.journey-road { width:100%; max-width:1200px; margin:0 auto; -webkit-mask-image:linear-gradient(to right, transparent 0%, white 10%, white 90%, transparent 100%); mask-image:linear-gradient(to right, transparent 0%, white 10%, white 90%, transparent 100%); }
-.journey-road img { width:100%; height:auto; display:block; }
+.journey-board { max-width:1100px; margin:0 auto 64px; }
+.journey-board img { width:100%; height:auto; display:block; border-radius:16px; }
 
-/* NAV */
-.site-nav { position:fixed; bottom:0; right:0; z-index:1000; pointer-events:none; }
-.nav-frame { position:relative; width:301px; height:644px; pointer-events:auto; overflow:hidden; }
+/* PILL NAV: small floating bar, bottom centre */
+.pill-nav { position:fixed; left:50%; bottom:24px; z-index:1000; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:6px 12px 6px 12px; background:rgba(255,255,255,0.97); border:2px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.pill-avatar { position:relative; width:48px; height:48px; flex-shrink:0; margin:0 12px 0 16px; background:none; border:0; padding:0; clip-path:inset(-80px -48px 0 -48px); }
+.pill-avatar::before { content:''; position:absolute; inset:0; border-radius:50%; background:#fbe7a1; }
+.pill-avatar img { position:absolute; width:104px; left:-28px; bottom:-52px; height:auto; opacity:0; transform:translateY(8px) scale(0.96); transition:opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1); }
+.pill-avatar img.on { opacity:1; transform:none; }
+.pill-avatar.hop { animation:pill-hop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pill-hop { 0%,100% { transform:translateY(0); } 40% { transform:translateY(-6px); } }
+.pill-links { position:relative; display:flex; align-items:center; gap:4px; }
+.pill-indicator { position:absolute; top:0; bottom:0; left:0; width:0; border-radius:999px; background:rgba(255,226,120,0.55); transition:transform .45s cubic-bezier(.16,1,.3,1), width .45s cubic-bezier(.16,1,.3,1); pointer-events:none; }
+.pill-link { position:relative; z-index:1; display:grid; place-items:center; height:40px; padding:0 12px; border-radius:999px; background:none; border:0; transition:transform .2s ease; }
+.pill-link:hover { transform:translateY(-2px); }
+.pill-link img { grid-area:1 / 1; height:18px; width:auto; display:block; transition:opacity .3s ease; }
+.pill-link .lbl-on { opacity:0; }
+.pill-link.active .lbl-on { opacity:1; }
+.pill-link.active .lbl-off { opacity:0; }
+.pill-link:focus-visible, .pill-avatar:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+@media(max-width:480px){
+  .pill-nav { bottom:16px; gap:4px; padding:4px 8px 4px 8px; }
+  .pill-avatar { width:40px; height:40px; margin:0 4px 0 12px; }
+  .pill-avatar img { width:86px; left:-23px; bottom:-43px; }
+  .pill-link { height:36px; padding:0 8px; }
+  .pill-link img { height:14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .pill-avatar img, .pill-indicator, .pill-link { transition:none; }
+  .pill-avatar.hop { animation:none; }
+}
 
-/* Character layer */
-.nav-chars { position:absolute; left:3px; top:255px; width:295px; height:389px; }
-.nav-char-img { position:absolute; inset:0; transition:opacity .45s ease; }
-.nav-char-img img { width:100%; height:100%; display:block; object-fit:contain; object-position:bottom center; }
-.nav-char-img.active { opacity:1; }
-.nav-char-img.inactive { opacity:0; }
+/* bento layout: no full-width strips */
+.bento { grid-template-areas: "ai ai est" "ai ai est" "sol ar chai" "tools tools chai"; }
+.bento .b-hero { grid-area:ai; }
+.bento .b-tall { grid-area:est; }
+.bento .a-sol { grid-area:sol; }
+.bento .a-ar { grid-area:ar; }
+.bento .a-chai { grid-area:chai; }
+.bento .a-tools { grid-area:tools; }
+.bento .a-chai .sp-media { aspect-ratio:auto; flex:1 1 0; min-height:240px; }
+.bento .a-chai .sp-media img { height:100%; object-position:center top; }
+@media(max-width:960px){
+  .bento { grid-template-areas:none; }
+  .bento .b-hero, .bento .b-tall, .bento .a-sol, .bento .a-ar, .bento .a-chai, .bento .a-tools { grid-area:auto; }
+  .bento .a-chai .sp-media { aspect-ratio:16 / 10; flex:none; min-height:0; }
+}
 
-/* Label slots */
-.nav-labels { position:absolute; right:32px; top:0; width:185px; height:274px; }
-.nav-label-slot { position:absolute; right:0; cursor:pointer; }
-.nav-label-slot img { display:block; height:auto; }
-.nav-label-slot .label-neutral,
-.nav-label-slot .label-active { transition:opacity .35s ease; }
-.nav-label-slot .label-neutral { opacity:1; }
-.nav-label-slot .label-active { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); opacity:0; }
-.nav-label-slot img { filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff); }
-.nav-label-slot.active .label-neutral { opacity:0; }
-.nav-label-slot.active .label-active { opacity:1; }
 
-/* Label positions from Figma: right-aligned within 301px frame */
-.nav-slot-home { top:0; right:0; width:75px; height:40px; display:flex; align-items:center; justify-content:flex-end; }
-.nav-slot-work { top:76px; right:0; width:90px; height:46px; display:flex; align-items:center; justify-content:flex-end; }
-.nav-slot-life { top:152px; right:0; width:66px; height:46px; display:flex; align-items:center; justify-content:flex-end; }
-.nav-slot-journey { top:228px; right:0; width:129px; height:46px; display:flex; align-items:center; justify-content:flex-end; }
 
-/* Label image sizing */
-.nav-slot-home .label-neutral img { width:75px; }
-.nav-slot-home .label-active img { width:75px; }
-.nav-slot-work .label-neutral img { width:72px; }
-.nav-slot-work .label-active img { width:90px; }
-.nav-slot-life .label-neutral img { width:53px; }
-.nav-slot-life .label-active img { width:66px; }
-.nav-slot-journey .label-neutral img { width:103px; }
-.nav-slot-journey .label-active img { width:129px; }
+/* SolarIS card art: token layers drawn in code */
+.sol-art { background:#fff; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:16px 20px; }
+.sol-layer { display:flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--ink); border-radius:12px; padding:8px 12px; box-shadow:3px 3px 0 var(--ink); transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+.sol-layer b { font-family:'Bricolage Grotesque',sans-serif; font-size:15px; font-weight:700; }
+.sol-layer em { font-family:'Ubuntu',sans-serif; font-style:normal; font-size:13px; color:var(--grey2); margin-left:auto; }
+.sol-layer .sw { width:16px; height:16px; border-radius:50%; background:#2382c4; border:1.5px solid var(--ink); flex-shrink:0; }
+.sol-layer.l2 { margin-left:16px; margin-right:-8px; }
+.sol-layer.l3 { margin-left:32px; margin-right:-16px; }
+.sol-btn { margin-left:auto; background:#2382c4; color:#fff; font-family:'Ubuntu',sans-serif; font-size:13px; font-weight:500; padding:5px 14px; border-radius:999px; }
+.sp-card:hover .sol-layer.l1 { transform:translateX(-4px); }
+.sp-card:hover .sol-layer.l3 { transform:translateX(4px); }
+@media (prefers-reduced-motion: reduce){ .sol-layer { transition:none; } }
 
-/* Character clickzone */
-.nav-char-click { position:absolute; left:3px; top:255px; width:295px; height:389px; cursor:pointer; z-index:5; }
+/* ===== Work bento grid ===== */
+.bento { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.bento .sp-card { padding:28px; gap:20px; justify-content:flex-start; }
+.bento .sp-card .sp-cta { margin-top:auto; }
+.bento .sp-title { font-size:24px; }
+.b-hero { grid-column:span 2; grid-row:span 2; }
+.b-hero .sp-title { font-size:30px; letter-spacing:-0.4px; }
+.b-hero .work-card-desc { font-size:16px; max-width:520px; }
+.b-hero .sp-stats { padding-top:16px; margin-top:0; }
+.b-hero .sp-stats b { font-size:26px; }
+.b-hero .sp-text, .b-tall .sp-text { gap:12px; }
+.b-tall .sp-title { font-size:22px; }
+.b-tall .work-card-desc { font-size:15px; }
+.b-hero .sp-media { aspect-ratio:1260 / 760; width:100%; max-width:520px; overflow:visible; background:transparent; box-shadow:none; border-radius:0; }
+.b-hero:hover .sp-media { box-shadow:none; }
+.b-hero .sp-media::after { display:none; }
+.b-hero:hover .sp-duo .desk { transform:scale(1.02); }
+.b-hero:hover .sp-duo .phone { transform:translateY(-8px) scale(1.03); }
+.b-tall { grid-row:span 2; padding-bottom:0 !important; }
+.b-tall .sp-media.b-phone { aspect-ratio:auto; flex:1 1 0; min-height:220px; display:flex; justify-content:center; align-items:flex-end; background:transparent; box-shadow:none; border-radius:0; overflow:hidden; }
+.b-tall .b-phone img { width:72%; height:auto; object-fit:contain; border-radius:24px 24px 0 0; box-shadow:0 -4px 24px rgba(0,0,0,0.12); transition:transform .9s cubic-bezier(.16,1,.3,1); }
+.b-tall:hover .b-phone img { transform:translateY(-8px); }
+.b-tall:hover .sp-media.b-phone { box-shadow:none; }
+.b-tall .b-phone::after { display:none; }
+.sp-soon { font-family:'Ubuntu',sans-serif; font-size:13px; font-weight:500; color:var(--ink2); background:rgba(255,255,255,0.7); padding:4px 12px; border-radius:24px; align-self:flex-start; }
+.is-soon, .is-soon:hover { cursor:default; outline-color:transparent !important; }
+.b-wide { display:block; padding:24px 28px !important; }
+.b-wide .sp-text { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:32px; row-gap:4px; align-items:center; }
+.b-wide .sp-text > :not(.sp-cta) { grid-column:1; }
+.b-wide .sp-text .sp-cta { grid-column:2; grid-row:1 / span 3; margin:0 !important; }
+.b-wide .sp-title { font-size:20px; }
+.b-wide .work-card-desc { font-size:15px; max-width:620px; }
+.b-wide .sp-cta { margin-top:8px !important; }
+.b-wide .sp-media { aspect-ratio:16 / 9 !important; border-radius:10px; }
+.work-grid.bento.deck .sp-card:nth-child(n) { opacity:0; transform:translateY(48px) scale(0.97); transition:transform .9s cubic-bezier(.16,1,.3,1), opacity .6s ease, box-shadow .3s ease; }
+.work-grid.bento.deck .sp-card:nth-child(2) { transition-delay:.1s; }
+.work-grid.bento.deck .sp-card:nth-child(3) { transition-delay:.2s; }
+.work-grid.bento.deck .sp-card:nth-child(4) { transition-delay:.28s; }
+.work-grid.bento.deck .sp-card:nth-child(5) { transition-delay:.36s; }
+.work-grid.bento.deck .sp-card:nth-child(6) { transition-delay:.44s; }
+.work-grid.bento.deck.spread .sp-card:nth-child(n) { opacity:1; transform:none; }
+.work-grid.bento.deck.spread .sp-card:nth-child(n):hover { transform:translate(-4px,-4px); box-shadow:6px 6px 0 var(--ink); transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s cubic-bezier(.34,1.56,.64,1); transition-delay:0s; }
+.work-grid.bento.deck.spread .is-soon:hover { transform:none; }
+@media(max-width:960px){
+  .bento { grid-template-columns:1fr; }
+  .b-hero, .b-tall { grid-column:auto; grid-row:auto; }
+  .b-hero .sp-title { font-size:28px; }
+  .b-wide { padding:20px !important; }
+  .b-wide .sp-text { display:flex; flex-direction:column; gap:6px; }
+  .b-wide .sp-text .sp-cta { margin-top:8px !important; }
+  .bento .sp-card { padding:24px; }
+  .b-tall .sp-media.b-phone { min-height:0; height:320px; flex:none; align-items:flex-start; }
+  .b-tall .b-phone img { width:56%; }
+}
+@media (prefers-reduced-motion: reduce){
+  .work-grid.bento.deck .sp-card:nth-child(n) { opacity:1; transform:none; transition:none; }
+}
 
 /* ===== Featured work: spotlight layout (first grid only) ===== */
 .work-grid.spotlight { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
@@ -169,7 +262,7 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 .sp-hero { grid-column:1 / -1; flex-direction:row; align-items:center; gap:32px; padding:56px 0 56px 56px; min-height:520px; }
 .sp-text { display:flex; flex-direction:column; gap:16px; position:relative; z-index:2; }
 .sp-hero .sp-text { flex:0 0 40%; justify-content:center; }
-.sp-index { font-family:'Ubuntu',sans-serif; font-size:13px; font-weight:500; letter-spacing:0.6px; text-transform:uppercase; color:rgba(0,0,0,0.45); }
+.sp-index { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:600; color:var(--ink2); }
 .sp-title { font-size:26px; line-height:1.2; letter-spacing:-0.3px; }
 .sp-hero .sp-title { font-size:40px; letter-spacing:-0.6px; }
 .sp-card .work-card-desc { font-size:16px; }
@@ -261,22 +354,6 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   .work-card-desc { font-size:18px; }
   .page-inner { padding:64px 20px; }
   .sketchbook { max-width:480px; }
-  .nav-frame { width:200px; height:428px; }
-  .nav-chars { left:2px; top:170px; width:196px; height:258px; }
-  .nav-labels { width:123px; height:182px; right:20px; background:rgba(255,255,255,0.7); border-radius:12px; padding:8px 4px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-  .nav-slot-home { height:27px; }
-  .nav-slot-work { top:50px; height:31px; }
-  .nav-slot-life { top:101px; height:31px; }
-  .nav-slot-journey { top:151px; height:31px; }
-  .nav-slot-home .label-neutral img { width:50px; }
-  .nav-slot-home .label-active img { width:50px; }
-  .nav-slot-work .label-neutral img { width:48px; }
-  .nav-slot-work .label-active img { width:60px; }
-  .nav-slot-life .label-neutral img { width:35px; }
-  .nav-slot-life .label-active img { width:44px; }
-  .nav-slot-journey .label-neutral img { width:68px; }
-  .nav-slot-journey .label-active img { width:86px; }
-  .nav-char-click { left:2px; top:170px; width:196px; height:258px; }
 }
 @media(max-width:480px){
   .hero-content { padding:48px 20px 48px; }
@@ -287,22 +364,6 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   .hero-animated #animated-text { min-width:180px; height:26px; line-height:26px; overflow:hidden; }
   .hero-icons { gap:20px; }
   .hero-icon-box { width:44px; height:44px; }
-  .nav-frame { width:150px; height:320px; }
-  .nav-chars { left:1px; top:127px; width:147px; height:193px; }
-  .nav-labels { width:92px; height:136px; right:12px; background:rgba(255,255,255,0.7); border-radius:12px; padding:8px 4px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-  .nav-slot-home { height:20px; }
-  .nav-slot-work { top:38px; height:23px; }
-  .nav-slot-life { top:76px; height:23px; }
-  .nav-slot-journey { top:113px; height:23px; }
-  .nav-slot-home .label-neutral img { width:38px; }
-  .nav-slot-home .label-active img { width:38px; }
-  .nav-slot-work .label-neutral img { width:36px; }
-  .nav-slot-work .label-active img { width:45px; }
-  .nav-slot-life .label-neutral img { width:27px; }
-  .nav-slot-life .label-active img { width:33px; }
-  .nav-slot-journey .label-neutral img { width:51px; }
-  .nav-slot-journey .label-active img { width:64px; }
-  .nav-char-click { left:1px; top:127px; width:147px; height:193px; }
 }
 /* ===== Chai moments: splash while loading + closing chai invite ===== */
 .steam path { stroke-dasharray:60; stroke-dashoffset:60; opacity:0; animation:steam 2.4s ease-in-out infinite; }
@@ -336,6 +397,53 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
   .co-line { opacity:1; transform:none; }
   .steam path { opacity:.7; stroke-dashoffset:0; }
 }
+
+.life-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.45fr); gap:64px; align-items:center; }
+.life-layout .life-intro { max-width:none; margin:0; display:flex; flex-direction:column; gap:16px; }
+.life-layout .hero-bio + .hero-bio { margin-top:0; }
+.life-layout .sketchbook-wrap { padding:0; }
+.life-layout .sketchbook { max-width:none; }
+@media(max-width:960px){
+  .life-layout { grid-template-columns:1fr; gap:40px; }
+  .life-layout .sketchbook { max-width:480px; margin:0 auto; }
+}
+/* keep the last line clear of the floating nav */
+#page-life .page-inner { padding-bottom:176px; }
+@media(max-width:760px){ #page-life .page-inner { padding-bottom:128px; } }
+/* ===== Large screens: use more width, step type up ===== */
+@media (min-width:1600px){
+  .page-inner, .hero-content { max-width:1440px; }
+  .hero-intro { max-width:900px; gap:40px; }
+  .hero-name { font-size:72px; }
+  .hero-role { font-size:24px; }
+  .hero-bio { font-size:24px; }
+  .hero-btn { height:56px; font-size:18px; padding:0 20px; }
+  .hero-btn img { width:22px; height:22px; }
+  .hero-btn.primary { padding:0 28px; }
+  .kit-label { font-size:18px; width:72px; }
+  .work-card-tag { font-size:15px; padding:5px 14px; }
+  .work-heading { font-size:44px; }
+  .sp-index { font-size:18px; }
+  .bento .sp-title { font-size:28px; }
+  .b-hero .sp-title { font-size:38px; }
+  .bento .work-card-desc, .b-hero .work-card-desc { font-size:18px; }
+  .b-hero .sp-stats b { font-size:32px; }
+  .sp-stats span { font-size:15px; }
+  .b-hero .sp-media { max-width:620px; }
+  .sp-cta { font-size:17px; }
+  .journey-board { max-width:1300px; }
+  .life-heading, .journey-heading { font-size:44px; }
+  .co-line { font-size:24px; }
+  .pill-link img { height:22px; }
+  .pill-link { height:46px; padding:0 14px; }
+  .pill-avatar { width:56px; height:56px; }
+  .pill-avatar img { width:120px; left:-32px; bottom:-60px; }
+}
+@media (min-width:2200px){
+  .page-inner, .hero-content { max-width:1640px; }
+  .hero-name { font-size:84px; }
+  .hero-bio, .hero-role { font-size:26px; }
+}
 </style>
 </head>
 <body>
@@ -345,19 +453,20 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 <div class="hero-content">
   <div class="hero-intro reveal">
     <div class="hero-name-block">
-      <p class="hero-name">Hi, I'm Somya</p>
-      <p class="hero-role">Sr. UX Designer @Enphase Energy <span>|</span> <span id="animated-text" class="hero-animated"></span><span class="cursor"></span></p>
+      <p class="hero-name">Hi, I’m Somya</p>
+      <p class="hero-role">Senior UX Designer at Enphase Energy <span>|</span> <span id="animated-text" class="hero-animated"></span><span class="cursor"></span></p>
     </div>
-    <p class="hero-bio">Long before I started designing digital experiences, I was the kid with a hundred hobbies. From <span class="hero-highlight">painting on canvas</span> and <span class="hero-highlight">crocheting</span> to <span class="hero-highlight">tending balcony plants</span> and <span class="hero-highlight">making personalized gifts</span>, I've always been obsessed with how <span class="hero-highlight">small, thoughtful details</span> make people feel.</p>
-    <p class="hero-bio">All of this taught me to <span class="hero-highlight">slow down and notice things</span>. I bring that same eye to design. I think about the <span class="hero-highlight">small details that make something feel right</span>. The spacing, the hierarchy, the way information flows. Good design feels like a gift you didn't know you needed.</p>
-    <div class="hero-icons">
-      <div class="hero-icon-box"><a href="https://www.linkedin.com/in/somyaburman/" target="_blank"><img src="Images/hero/icon-linkedin.png" alt="LinkedIn"></a></div>
-      <div class="hero-icon-box"><a href="mailto:somya_b@design.iitr.ac.in"><img src="Images/hero/icon-gmail.png" alt="Email"></a></div>
-      <div class="hero-icon-box"><a href="resume.html" target="_blank"><img src="Images/hero/icon-resume.png" alt="Resume"></a></div>
+    <p class="hero-bio">I’ve spent <span class="hero-highlight">5+ years across UX and engineering</span>, designing <span class="hero-highlight">B2B2C and SaaS</span> products. I started as an engineer, so I can take an idea from UX research all the way to <span class="hero-highlight">coded prototypes</span>. Forever a learner, and still the kid with a hundred hobbies.</p>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="#page-work">See my work <span aria-hidden="true">↓</span></a>
+      <a class="hero-btn" href="https://www.linkedin.com/in/somyaburman/" target="_blank" rel="noopener"><img src="Images/hero/icon-linkedin.png" alt="">LinkedIn</a>
+      <a class="hero-btn" href="mailto:somya_b@design.iitr.ac.in"><img src="Images/hero/icon-gmail.png" alt="">Email</a>
+      <a class="hero-btn" href="resume.html" target="_blank"><img src="Images/hero/icon-resume.png" alt="">Resume</a>
     </div>
-  </div>
-  <div class="hero-bento reveal">
-    <img src="Images/hero/hero-board-composite.png?v=3" alt="A mood board with education cards, photos, art gallery, and personal notes">
+    <div class="hero-kit">
+      <div class="kit-row"><span class="kit-label">Skills</span><span class="work-card-tag">UX research</span><span class="work-card-tag">Design thinking</span><span class="work-card-tag">Design systems</span><span class="work-card-tag">Visual design</span><span class="work-card-tag">Agentic coding</span></div>
+      <div class="kit-row"><span class="kit-label">Tools</span><span class="work-card-tag">Figma</span><span class="work-card-tag">Claude Code</span><span class="work-card-tag">Windsurf</span><span class="work-card-tag">Adobe Illustrator</span><span class="work-card-tag">React</span><span class="work-card-tag">HTML/CSS</span></div>
+    </div>
   </div>
 </div>
 </div>
@@ -367,123 +476,127 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
 <section id="page-work" class="page-section" data-nav="page-work">
 <div class="page-card">
 <div class="page-inner">
-  <h2 class="work-heading reveal">a few favourites from my time at Enphase</h2>
-  <div class="work-grid spotlight reveal">
-    <a href="enphase-ai-assistant.html?v=3" target="_blank" class="work-card sp-card sp-hero card-green" data-tilt>
+  <h2 class="work-heading reveal">selected work</h2>
+  <div class="work-grid bento reveal">
+    <a href="enphase-ai-assistant.html?v=3" target="_blank" class="work-card sp-card b-hero card-green" data-tilt>
       <span class="sp-glow" aria-hidden="true"></span>
       <div class="sp-text">
-        <span class="sp-index">01 · Conversational AI</span>
+        <span class="sp-index">Conversational AI</span>
         <div class="work-card-title sp-title">Enphase AI Assistant</div>
-        <p class="work-card-desc">One assistant, built for three very different people. It knows who it's talking to, and changes its words, depth and reach.</p>
+        <p class="work-card-desc">One assistant that knows who it’s talking to, and answers homeowners, installers and guests differently.</p>
         <div class="work-card-tags">
           <span class="work-card-tag">Homeowners</span>
           <span class="work-card-tag">Installers</span>
           <span class="work-card-tag">Guests</span>
-          <span class="work-card-tag">UXR</span>
-          <span class="work-card-tag">12 months</span>
         </div>
         <div class="sp-stats three">
-          <div><b data-count="50000">50,000</b><span>homeowners in the pilot</span></div>
-          <div><b data-count="16000" data-suffix="+">16,000+</b><span>conversations</span></div>
-          <div><b data-count="8545">8,545</b><span>AI wiring checks</span></div>
+          <div><b data-count="95300" data-suffix="+">95,300+</b><span>conversations</span></div>
+          <div><b data-count="87" data-suffix="%">87%</b><span>satisfaction</span></div>
+          <div><b data-count="103">103</b><span>wiring errors caught</span></div>
         </div>
-        <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
       </div>
       <div class="sp-media sp-duo">
         <img class="desk" src="enphase-assets/img/7e3cf924.png" alt="Enphase AI Assistant inside Enlighten Manager" loading="lazy">
         <img class="phone" src="enphase-assets/img/hero-phone.png" alt="Enphase AI Assistant in the homeowner app" loading="lazy">
       </div>
+      <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
     </a>
 
-    <a href="solaris-design-system-v2.html" target="_blank" class="work-card sp-card sp-full card-blue" data-tilt>
+    <a href="enphase-system-estimator.html" target="_blank" class="work-card sp-card b-tall card-orange" data-tilt>
       <span class="sp-glow" aria-hidden="true"></span>
       <div class="sp-text">
-        <span class="sp-index">02 · Design System</span>
-        <div class="work-card-title sp-title">SolarIS: Design System & Iconography</div>
-        <p class="work-card-desc">Built a token-based design system with structured tokens, component library, and design to code handoff. Designed 10+ components and 45+ contextual icons for Solargraf.</p>
+        <span class="sp-index">Solar estimator</span>
+        <div class="work-card-title sp-title">Enphase System Estimator</div>
+        <p class="work-card-desc">See what solar could do for your home, before anyone asks for your phone number.</p>
         <div class="work-card-tags">
-          <span class="work-card-tag">Design System</span>
-          <span class="work-card-tag">Iconography</span>
-          <span class="work-card-tag">Tokens</span>
-          <span class="work-card-tag">Design to Code</span>
-          <span class="work-card-tag">Enterprise SaaS</span>
-        </div>
-        <div class="sp-stats two">
-          <div><b data-count="10" data-suffix="+">10+</b><span>components built</span></div>
-          <div><b data-count="45" data-suffix="+">45+</b><span>icons illustrated</span></div>
+          <span class="work-card-tag">Built in code</span>
+          <span class="work-card-tag">AI assistant</span>
         </div>
         <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
       </div>
-      <div class="sp-media">
-        <img src="Images/solaris-preview.png?v=2" alt="Solargraf design system preview" loading="lazy">
+      <div class="sp-media b-phone">
+        <img src="Images/estimator-mobile.jpg" alt="Enphase System Estimator welcome screen on a phone" loading="lazy">
       </div>
     </a>
 
-  </div>
-  <h2 class="work-sub-heading reveal">playground</h2>
-  <div class="work-grid spotlight reveal">
-    <a href="ar-troubleshooting-guide.html" target="_blank" class="work-card sp-card sp-full card-pink" data-tilt>
+    <a href="solaris-design-system-v2.html" target="_blank" class="work-card sp-card a-sol card-blue" data-tilt>
       <span class="sp-glow" aria-hidden="true"></span>
       <div class="sp-text">
-        <span class="sp-index">03 · AR/XR</span>
-        <div class="work-card-title sp-title">AR-powered Self Troubleshooting Guide</div>
-        <p class="work-card-desc">Created an augmented reality experience that guided homeowners through troubleshooting, reducing support dependency.</p>
-        <div class="work-card-tags">
-          <span class="work-card-tag">M.Des Thesis Project</span>
-          <span class="work-card-tag">Ennovate'23 Honorary Mention</span>
-        </div>
-        <div class="sp-stats two">
-          <div><b data-count="50.4" data-suffix="k" data-dec="1">50.4k</b><span>reduction in support calls</span></div>
-          <div><b data-count="25.2" data-suffix="k" data-dec="1">25.2k</b><span>support hours saved</span></div>
-        </div>
-        <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
+        <span class="sp-index">Design system</span>
+        <div class="work-card-title sp-title">SolarIS</div>
+        <p class="work-card-desc">Tokens, 10+ components and 45+ icons for Solargraf.</p>
+      </div>
+      <div class="sp-media sol-art" role="img" aria-label="Design tokens stacking from brand colour to semantic role to a finished button">
+        <div class="sol-layer l1"><span class="sw"></span><b>Brand</b><em>Blue 400</em></div>
+        <div class="sol-layer l2"><span class="sw"></span><b>Semantic</b><em>Main action</em></div>
+        <div class="sol-layer l3"><b>Component</b><span class="sol-btn">Button</span></div>
+      </div>
+      <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
+    </a>
+
+    <a href="ar-troubleshooting-guide.html" target="_blank" class="work-card sp-card a-ar card-pink" data-tilt>
+      <span class="sp-glow" aria-hidden="true"></span>
+      <div class="sp-text">
+        <span class="sp-index">AR/XR</span>
+        <div class="work-card-title sp-title">AR Troubleshooting Guide</div>
+        <p class="work-card-desc">AR that walks homeowners through fixes on their own.</p>
       </div>
       <div class="sp-media">
         <img src="Images/ar-preview.png" alt="AR troubleshooting guide preview" loading="lazy">
       </div>
+      <span class="sp-cta">Read case study <i aria-hidden="true">→</i></span>
     </a>
-    <a href="india-runs-on-chai-interactive.html" target="_blank" class="work-card sp-card card-yellow" data-tilt>
+
+    <a href="india-runs-on-chai-interactive.html" target="_blank" class="work-card sp-card a-chai card-yellow" data-tilt>
       <span class="sp-glow" aria-hidden="true"></span>
       <div class="sp-text">
-        <span class="sp-index">04 · Data Visualization</span>
+        <span class="sp-index">Data visualization</span>
         <div class="work-card-title sp-title">India Runs on Chai</div>
-        <p class="work-card-desc">A personal data storytelling project exploring India's relationship with chai through illustration and information design.</p>
-        <div class="work-card-tags">
-          <span class="work-card-tag">Visual Design</span>
-          <span class="work-card-tag">Data as Art</span>
-        </div>
+        <p class="work-card-desc">A data story about India and chai, told through illustration.</p>
       </div>
       <div class="sp-media">
         <img src="Images/chai-preview.png" alt="India Runs on Chai data visualization" loading="lazy">
       </div>
       <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
     </a>
-    <a href="design-tools.html" target="_blank" class="work-card sp-card card-blue" data-tilt>
+
+    <a href="design-tools.html" target="_blank" class="work-card sp-card b-wide a-tools card-purple" data-tilt>
       <span class="sp-glow" aria-hidden="true"></span>
       <div class="sp-text">
-        <span class="sp-index">05 · Figma Plugins</span>
+        <span class="sp-index">Figma plugins</span>
         <div class="work-card-title sp-title">Design Tools for Designers</div>
-        <p class="work-card-desc">Built Figma plugins that automate repetitive design tasks, from theme conversion to specification generation.</p>
-        <div class="work-card-tags">
-          <span class="work-card-tag">Prompt Engineering</span>
-          <span class="work-card-tag">Figma Plugins</span>
-        </div>
+        <p class="work-card-desc">Figma plugins for dark mode and spec redlines.</p>
+        <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
       </div>
-      <div class="sp-media">
-        <img src="Images/design-tools-preview.png" alt="Design tools and Figma plugin screens" loading="lazy">
-      </div>
-      <span class="sp-cta">View project <i aria-hidden="true">→</i></span>
     </a>
   </div>
 </div>
 </div>
 </section>
 
-<!-- PAGE 3: LIFE -->
+<!-- PAGE 3: JOURNEY -->
+<section id="page-journey" class="page-section" data-nav="page-journey">
+<div class="page-card">
+<div class="page-inner">
+  <h2 class="journey-heading reveal">journey</h2>
+  <div class="journey-board reveal">
+    <img src="Images/hero/hero-board-composite.png?v=3" alt="A mood board: Senior UX Designer at Enphase, Masters in Design at IIT Roorkee, M.A. in Human Psychology, the Ennovate'23 mention, GRID Designathon runner up, and a UX workshop for Solargraf" loading="lazy">
+  </div>
+</div>
+</div>
+</section>
+
+<!-- PAGE 4: LIFE -->
 <section id="page-life" class="page-section" data-nav="page-life">
 <div class="page-card">
 <div class="page-inner">
   <h2 class="life-heading reveal">life (beyond 9 to 6)</h2>
+  <div class="life-layout">
+  <div class="life-intro reveal">
+    <p class="hero-bio">I’ve always had a hundred hobbies: <span class="hero-highlight">painting</span>, <span class="hero-highlight">crocheting</span>, <span class="hero-highlight">balcony plants</span> and <span class="hero-highlight">handmade gifts</span>.</p>
+    <p class="hero-bio">They taught me to <span class="hero-highlight">slow down and notice</span> the small details that change how something feels. I bring that same eye to design: the spacing, the hierarchy, the way information flows.</p>
+    <p class="hero-bio">Good design feels like a gift you didn’t know you needed.</p>
+  </div>
   <div class="sketchbook-wrap reveal">
     <div class="sketchbook" id="sketchbook">
       <div class="sketch-left-page"><span class="sketch-left-label">sketchbook</span></div>
@@ -502,123 +615,81 @@ a, button, [role="button"], .work-card, .sketch-leaf, .nav-label-slot, .nav-char
       </div>
     </div>
   </div>
-</div>
-</div>
-</section>
-
-<!-- PAGE 4: JOURNEY -->
-<section id="page-journey" class="page-section" data-nav="page-journey">
-<div class="page-card">
-<div class="page-inner">
-  <h2 class="journey-heading reveal">journey</h2>
-  <div class="journey-road reveal">
-    <img src="Images/journey-road.png?v=2" alt="Journey timeline: B.E. Computer Science at RJIT BSF Academy, Gwalior (2014-2018), Sr Software Engineer at Capgemini (2018-2020), Visual Storyteller at CyberTapri (2020-2021), M.Des Product Design at IIT Roorkee (2021-2023), Sr UX Designer at Enphase (2023-present), M.A. Psychology at IGNOU (2025-ongoing)">
   </div>
   <div class="chai-outro" id="chaiOutro">
     <div class="co-art" aria-hidden="true">
       <img class="co-girl" src="Images/nav/char-neutral.png" alt="">
       <img class="co-cup" src="chai-moments/kulhad.svg" alt="">
     </div>
-    <p class="co-line">let's <a href="https://www.linkedin.com/in/somyaburman/" target="_blank" rel="noopener">talk</a> more over some adrak chai</p>
+    <p class="co-line">let’s <a href="https://www.linkedin.com/in/somyaburman/" target="_blank" rel="noopener">talk</a> more over some adrak chai</p>
   </div>
 </div>
 </div>
 </section>
 
 <!-- PERSISTENT NAV -->
-<div class="site-nav" id="siteNav">
-  <div class="nav-frame">
-    <!-- Characters -->
-    <div class="nav-chars">
-      <div class="nav-char-img active" data-char="page-hero"><img src="Images/nav/char-hero.png" alt="Somya waving"></div>
-      <div class="nav-char-img inactive" data-char="page-work"><img src="Images/nav/char-work.png" alt="Somya working"></div>
-      <div class="nav-char-img inactive" data-char="page-life"><img src="Images/nav/char-life.png" alt="Somya painting"></div>
-      <div class="nav-char-img inactive" data-char="page-journey"><img src="Images/nav/char-journey.png" alt="Somya exploring"></div>
-    </div>
-    <!-- Labels -->
-    <div class="nav-labels">
-      <div class="nav-label-slot nav-slot-home active" data-target="page-hero">
-        <span class="label-neutral"><img src="Images/nav/home-neutral.png" alt="Home"></span>
-        <span class="label-active"><img src="Images/nav/home-active.png" alt="Home"></span>
-      </div>
-      <div class="nav-label-slot nav-slot-work" data-target="page-work">
-        <span class="label-neutral"><img src="Images/nav/work-neutral.png" alt="Work"></span>
-        <span class="label-active"><img src="Images/nav/work-active.png" alt="Work"></span>
-      </div>
-      <div class="nav-label-slot nav-slot-life" data-target="page-life">
-        <span class="label-neutral"><img src="Images/nav/life-neutral.png" alt="Life"></span>
-        <span class="label-active"><img src="Images/nav/life-active.png" alt="Life"></span>
-      </div>
-      <div class="nav-label-slot nav-slot-journey" data-target="page-journey">
-        <span class="label-neutral"><img src="Images/nav/journey-neutral.png" alt="Journey"></span>
-        <span class="label-active"><img src="Images/nav/journey-active.png" alt="Journey"></span>
-      </div>
-    </div>
-    <!-- Character click zone -->
-    <div class="nav-char-click" data-target="page-hero"></div>
+<nav class="pill-nav" id="pillNav" aria-label="Sections">
+  <button class="pill-avatar" type="button" data-target="page-hero" aria-label="Back to top">
+    <img class="on" data-char="page-hero" src="Images/nav/char-hero.png" alt="">
+    <img data-char="page-work" src="Images/nav/char-work.png" alt="">
+    <img data-char="page-life" src="Images/nav/char-life.png" alt="">
+    <img data-char="page-journey" src="Images/nav/char-journey.png" alt="">
+  </button>
+  <div class="pill-links">
+    <span class="pill-indicator" aria-hidden="true"></span>
+    <button class="pill-link active" type="button" data-target="page-hero" aria-label="Home"><img class="lbl-off" src="Images/nav/home-neutral.png" alt=""><img class="lbl-on" src="Images/nav/home-active.png" alt=""></button>
+    <button class="pill-link" type="button" data-target="page-work" aria-label="Work"><img class="lbl-off" src="Images/nav/work-neutral.png" alt=""><img class="lbl-on" src="Images/nav/work-active.png" alt=""></button>
+    <button class="pill-link" type="button" data-target="page-journey" aria-label="Journey"><img class="lbl-off" src="Images/nav/journey-neutral.png" alt=""><img class="lbl-on" src="Images/nav/journey-active.png" alt=""></button>
+    <button class="pill-link" type="button" data-target="page-life" aria-label="Life"><img class="lbl-off" src="Images/nav/life-neutral.png" alt=""><img class="lbl-on" src="Images/nav/life-active.png" alt=""></button>
   </div>
-</div>
+</nav>
 
 <script>
-/* Scroll-based navigation with separate character + label layers */
-let currentPage = 'page-hero';
-const pageToLabel = { 'page-hero':'page-hero', 'page-work':'page-work', 'page-life':'page-life', 'page-journey':'page-journey' };
-const charImgs = document.querySelectorAll('.nav-char-img');
-const labelSlots = document.querySelectorAll('.nav-label-slot');
-const sections = document.querySelectorAll('.page-section');
+/* Pill nav: track the section in view, slide the highlight, swap the avatar pose */
+(function(){
+  const nav = document.getElementById('pillNav');
+  const links = [...nav.querySelectorAll('.pill-link')];
+  const avatar = nav.querySelector('.pill-avatar');
+  const poses = [...avatar.querySelectorAll('img')];
+  const indicator = nav.querySelector('.pill-indicator');
+  const sections = [...document.querySelectorAll('.page-section')];
+  let current = null;
 
-function setNavState(stateId) {
-  charImgs.forEach(c => {
-    const match = c.dataset.char === stateId;
-    c.classList.toggle('active', match);
-    c.classList.toggle('inactive', !match);
-  });
-  labelSlots.forEach(s => {
-    s.classList.toggle('active', s.dataset.target === stateId);
-  });
-}
-
-function updateNavFromScroll() {
-  const scrollY = window.scrollY + window.innerHeight * 0.4;
-  let active = 'page-hero';
-  sections.forEach(sec => {
-    if (scrollY >= sec.offsetTop) active = sec.id;
-  });
-  if (active !== currentPage) {
-    currentPage = active;
-    setNavState(active);
+  function moveIndicator(btn){
+    indicator.style.width = btn.offsetWidth + 'px';
+    indicator.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
   }
-}
-
-window.addEventListener('scroll', updateNavFromScroll, { passive: true });
-
-labelSlots.forEach(slot => {
-  slot.addEventListener('click', () => {
-    const target = document.getElementById(slot.dataset.target);
-    if (target) {
-      if (slot.dataset.target === 'page-hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  });
-  slot.addEventListener('mouseenter', () => {
-    setNavState(slot.dataset.target);
-  });
-  slot.addEventListener('mouseleave', () => {
-    setNavState(currentPage);
-  });
-});
-
-document.querySelector('.nav-char-click').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+  function setActive(id){
+    if (id === current) return;
+    const first = current === null;
+    current = id;
+    links.forEach(l => { const on = l.dataset.target === id; l.classList.toggle('active', on); if (on) { l.setAttribute('aria-current','true'); moveIndicator(l); } else l.removeAttribute('aria-current'); });
+    poses.forEach(p => p.classList.toggle('on', p.dataset.char === id));
+    if (!first) { avatar.classList.remove('hop'); void avatar.offsetWidth; avatar.classList.add('hop'); }
+  }
+  function fromScroll(){
+    const y = window.scrollY + window.innerHeight * 0.4;
+    let id = sections[0].id;
+    sections.forEach(s => { if (y >= s.offsetTop) id = s.id; });
+    setActive(id);
+  }
+  function go(id){
+    if (id === 'page-hero') window.scrollTo({ top:0, behavior:'smooth' });
+    else document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+  }
+  links.forEach(l => l.addEventListener('click', () => go(l.dataset.target)));
+  avatar.addEventListener('click', () => go('page-hero'));
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { fromScroll(); ticking = false; }); } }, { passive:true });
+  window.addEventListener('resize', () => { const a = nav.querySelector('.pill-link.active'); if (a) moveIndicator(a); });
+  window.addEventListener('load', () => { const a = nav.querySelector('.pill-link.active'); if (a) moveIndicator(a); });
+  fromScroll();
+})();
 
 /* Reveal on scroll */
 const revObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
-}, { threshold: 0.08 });
+}, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
 document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
 /* Deck spread animation for work cards */
@@ -631,7 +702,7 @@ document.querySelectorAll('.work-grid').forEach(grid => {
         deckObs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
   deckObs.observe(grid);
 });
 
