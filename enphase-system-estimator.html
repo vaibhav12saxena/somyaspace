@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enphase System Estimator · Case Study</title>
+<meta name="description" content="Turning a curious first visit into a lead an installer can act on. A UX case study of the Enphase System Estimator, researched, designed and built in code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enphase-assets/enphase-ai-assistant.css?v=6">
+<link rel="stylesheet" href="estimator-assets/estimator.css?v=4">
+</head>
+<body class="is-quick">
+
+<nav class="top-bar">
+  <a class="back" href="index.html">&larr; <span>Back to Portfolio</span></a>
+  <div class="view-switch" role="group" aria-label="Choose how much to read">
+    <button type="button" data-view="quick" aria-pressed="true">Quick read</button>
+    <button type="button" data-view="full" aria-pressed="false">Full case study</button>
+  </div>
+  <div class="tags" id="sectionTags">
+    <a href="#problem">Problem</a><a href="#touchpoints">Touchpoints</a><a href="#research">Research</a><a href="#insight">Insight</a><a href="#option-a">Option A</a><a href="#option-b">Option B</a><a href="#evaluation">Evaluation</a><a href="#turn">The turn</a><a href="#final">Final design</a><a href="#iteration">Iteration</a><a href="#craft">Key features</a><a href="#handoff">Hand-off</a><a href="#next">Next</a>
+  </div>
+</nav>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===================== QUICK READ ===================== -->
+<main id="quickView" class="quick">
+  <section class="sec bg-gray q-hero">
+    <div class="in">
+      <p class="mono-eyebrow" style="color:var(--orange)">Quick read · about 2 minutes</p>
+      <h1 class="d800">Enphase System Estimator</h1>
+      <p class="sub">Turning a curious first visit into a lead an installer can act on.</p>
+      <p class="q-meta"><b>My role:</b> Lead UX designer, end to end <span class="dot">·</span> Research, interaction, visual, design system and front-end code <span class="dot">·</span> Homeowners, renters and commercial <span class="dot">·</span> Not in production yet</p>
+
+      <div class="glance q-glance">
+        <div><p class="eyebrow">The problem</p><p>Leads arrive as a name and a phone number. Installers re-ask everything on the first call, and most visitors leave before they ever see a number.</p></div>
+        <div><p class="eyebrow">The key insight</p><p>The installer’s first-call questions are the same inputs a personal estimate needs. Qualifying a lead can be the estimate itself.</p></div>
+        <div><p class="eyebrow">What I built</p><p>Two directions in code on one engine, then a hybrid: guided steps, with an assistant on demand. The hybrid is the final design.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white">
+    <div class="in">
+      <p class="eyebrow">Key decisions</p>
+      <div class="q-decisions">
+        <article class="q-card">
+          <div class="q-img wide"><img src="estimator-assets/img/a-location.jpg" alt="Step one finds the home's roof on satellite and shows what the data already knows" loading="lazy"></div>
+          <p class="mono-eyebrow" style="color:var(--orange)">Value before contact</p>
+          <h3 class="d800">Their roof, their bill</h3>
+          <p>Roof, sun, system and price all come before anyone asks for a phone number.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img wide"><img src="estimator-assets/img/a-sun-winter.jpg" alt="The sun step plays real shade from nearby trees across the roof" loading="lazy"></div>
+          <p class="mono-eyebrow" style="color:var(--orange)">Trust</p>
+          <h3 class="d800">See the shade on your roof</h3>
+          <p>Real tree heights and the sun’s path for any date, so the number feels real.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img wide"><img src="estimator-assets/img/a-cost.jpg" alt="Payment step showing lease, loan or cash beside today's bill" loading="lazy"></div>
+          <p class="mono-eyebrow" style="color:var(--orange)">Qualification</p>
+          <h3 class="d800">The estimate is the qualification</h3>
+          <p>Own or rent, bill, usage, goal and payment are estimate inputs, not a form.</p>
+        </article>
+        <article class="q-card">
+          <div class="q-img wide"><img src="estimator-assets/img/final-test-change.jpg" alt="The assistant panel open beside the system step" loading="lazy"></div>
+          <p class="mono-eyebrow" style="color:var(--orange)">Final design</p>
+          <h3 class="d800">Assistant on demand</h3>
+          <p>Clear steps for everyone. An assistant opens only for those with deeper questions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-gray">
+    <div class="in stack-48">
+      <p class="eyebrow">How I got there</p>
+      <div class="pc">
+        <div style="--c:var(--opt-a)"><p class="t">A · Guided</p><p>Six steps, the map beside every question. Won on clarity, trust, accessibility and risk, and the marketing team liked it.</p></div>
+        <div style="--c:var(--opt-b)"><p class="t">B · Conversational</p><p>An assistant that asks one thing at a time. Won when people weren’t sure, and for harder questions like incentives and loans.</p></div>
+      </div>
+      <div class="verdict">
+        <p class="eyebrow">The turn</p>
+        <p>Picking A or B felt like a false choice. The final design keeps A’s clear path, and opens B’s assistant in a panel only when someone asks. If it can’t help, the estimate still works.</p>
+      </div>
+      <div class="fig q-final"><div class="fr"><img src="estimator-assets/img/final-hero.jpg" width="2000" height="1159" alt="Final design: the system step with the Enphase Assistant panel open beside it" loading="lazy"></div></div>
+      <div class="north"><p class="t">North star, once it’s live</p><p class="v">Qualified leads per 1,000 visitors</p></div>
+      <div class="q-cta">
+        <button type="button" class="btn" data-view="full">Read the full case study →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="fullView" hidden>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero bg-gray est-hero">
+  <p class="eyebrow">Built in code | 2026</p>
+  <h1 class="d800">Enphase System Estimator</h1>
+  <p class="sub">Turning a curious first visit into a lead an installer can act on.</p>
+  <p class="meta">
+    <span>Lead UX designer</span><span class="dot">·</span><span>Research to front-end code</span><span class="dot">·</span><span>Homeowners, renters, commercial</span><span class="dot">·</span><span>Not in production yet</span>
+  </p>
+  <div class="hero-screens">
+    <div class="desk"><img src="estimator-assets/img/cover-sun-path.jpg" width="2000" height="1160" alt="The estimator's sun step: the home's roof in 3D with real tree heights and the sun's path"></div>
+    <img class="phone" src="estimator-assets/img/a-phone-welcome.jpg" width="780" height="1688" alt="The estimator's welcome screen on a phone">
+  </div>
+</header>
+
+<!-- ===================== AT A GLANCE ===================== -->
+<section class="sec bg-white">
+  <div class="in">
+    <div class="glance short">
+      <div><p class="eyebrow">Problem</p><p class="d800">Most visitors leave before they see a number.</p></div>
+      <div><p class="eyebrow">Insight</p><p class="d800">The estimate can qualify the lead.</p></div>
+      <div><p class="eyebrow">Outcome</p><p class="d800">Guided steps, with an assistant on demand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM / CONTEXT ===================== -->
+<section class="sec bg-gray" id="problem">
+  <div class="in stack-48">
+    <div class="context-top">
+      <div class="sec-head">
+        <p class="eyebrow">The problem</p>
+        <h2 class="d800 h-sec">Lots of visitors, very few leads</h2>
+        <p class="lede">Plenty of homeowners visit Enphase’s website curious about solar. Most leave without asking for a quote. The old form asked for a phone number before giving anything back, and the few leads that came in told sales almost nothing.</p>
+      </div>
+      <div class="rev" role="img" aria-label="Enphase quarterly revenue: Q3 2025 $410.4M, Q2 2026 $291.9M, Q3 2026 $293.3M, Q4 2026 guide $225 to 255M">
+        <h3 class="d600">And 2026 made it urgent</h3>
+        <p class="cap">Enphase quarterly revenue ($M)</p>
+        <div class="row"><span>Q3 ’25</span><div class="b"><i style="--v:410.4"></i><b>$410.4</b></div></div>
+        <div class="row"><span>Q2 ’26</span><div class="b"><i style="--v:291.9"></i><b>$291.9</b></div></div>
+        <div class="row"><span>Q3 ’26</span><div class="b"><i style="--v:293.3"></i><b>$293.3</b></div></div>
+        <div class="row guide"><span>Q4 ’26 guide</span><div class="b"><i style="--v:240"></i><b>$225–255</b></div></div>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><h3 class="d800">Business</h3><ul><li>Demand reset after 25D expiry. Every lost visitor now costs more.</li><li>Financing moved to leases; the estimator still showed cash and loan only.</li><li>Battery retrofit (IQ Battery 10C on any solar) is a new audience.</li></ul></div>
+      <div class="pillar"><h3 class="d800">Installers</h3><ul><li>Leads arrive as a name and number, so the first call re-asks everything.</li><li>Small installers can’t build an estimator, so their sites rely on basic contact forms.</li></ul></div>
+      <div class="pillar"><h3 class="d800">People</h3><ul><li>People expect a number before a phone number.</li><li>Spam fear is the top stated barrier.</li><li>Jargon (rate structure, surge power) stops first-timers.</li></ul></div>
+      <div class="pillar"><h3 class="d800">Tech</h3><ul><li>Solargraf already has roof design and validated production.</li><li>Satellite roof preview is now table stakes.</li><li>AI can explain terms in place instead of on a form.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOUCHPOINTS ===================== -->
+<section class="sec bg-white" id="touchpoints">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Touchpoints</p>
+      <h2 class="d800 h-sec">Many ways in, a different experience each time</h2>
+      <p class="lede">Homeowners meet Enphase in four places. Each one asks different questions and hands off to a different system.</p>
+    </div>
+    <div class="touch">
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/touch-leadform.jpg" alt="The Get Enphase lead form" loading="lazy"></div><h3 class="d600">“Get Enphase” lead form</h3><figcaption class="cap">Website and Enphase App · 7 steps</figcaption></figure>
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/touch-estimator.jpg" alt="The old system estimator" loading="lazy"></div><h3 class="d600">System estimator</h3><figcaption class="cap">Sizes solar and battery</figcaption></figure>
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/touch-locator.jpg" alt="Find an installer page" loading="lazy"></div><h3 class="d600">Find an installer</h3><figcaption class="cap">ZIP search or “Talk to an expert”</figcaption></figure>
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/touch-upgrade.jpg" alt="Upgrade page in the Enphase App" loading="lazy"></div><h3 class="d600">Enphase App → Upgrade</h3><figcaption class="cap">Battery, EV, microinverter upgrades</figcaption></figure>
+    </div>
+    <p class="big-line">Four ways in, four sets of questions, three systems behind them. And almost every path still ends in a phone call.</p>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section class="sec bg-gray" id="research">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">What we heard</p>
+      <h2 class="d800 h-sec">Why people don’t finish solar forms</h2>
+      <p class="lede">I wanted to find two things: where trust breaks for homeowners, and what sales really needs to follow up well.</p>
+    </div>
+    <div class="quotes">
+      <blockquote>“I just want a rough estimate before I talk to anyone”</blockquote>
+      <blockquote>“If I give my phone number I’ll get ten calls a day”</blockquote>
+      <blockquote>“Is this number even real for my roof?”</blockquote>
+      <blockquote>“Half these leads are dead on arrival”</blockquote>
+    </div>
+    <div class="insights">
+      <div><p>Most people wanted an estimate before sharing contact details. The old flow asked for them first.</p></div>
+      <div><p>Spam fear was the single biggest stated barrier. Trust copy and consent clarity became design requirements.</p></div>
+      <div><p>Generic estimates read as marketing. Showing their roof on satellite imagery was the credibility unlock.</p></div>
+      <div><p>Sales couldn’t tell good leads from bad ones: every lead looked the same. Lead quality signals became essential.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GOOD LEAD ===================== -->
+<section class="sec bg-white">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">What makes a good lead</p>
+      <h2 class="d800 h-sec">Installers ask these 9 questions on the first call. The estimator asks them first.</h2>
+    </div>
+    <div class="keys dots">
+      <span style="--c:var(--deal)"><i></i>Deal-breaker</span>
+      <span style="--c:var(--signal)"><i></i>Signal</span>
+    </div>
+    <div class="nine">
+      <div class="nine-head"><span>What the installer asks on the call</span><span></span><span>Where the estimator asks it</span></div>
+      <div class="nine-row"><p class="q" style="--c:var(--deal)"><i></i>Where is the home?</p><span class="line"></span><p class="a">Address</p></div>
+      <div class="nine-row"><p class="q" style="--c:var(--deal)"><i></i>Do you own it?</p><span class="line"></span><p class="a">Own or rent</p></div>
+      <div class="nine-row"><p class="q" style="--c:var(--deal)"><i></i>Roof age and shade?</p><span class="line"></span><p class="a">Confirm roof and satellite</p></div>
+      <div class="nine-row"><p class="q" style="--c:var(--signal)"><i></i>What’s your bill?</p><span class="line"></span><p class="a">Electricity bill</p></div>
+      <div class="nine-row"><p class="q" style="--c:var(--signal)"><i></i>What do you want?</p><span class="line"></span><p class="a">EV and battery add-ons</p></div>
+      <div class="nine-row prop"><p class="q" style="--c:var(--signal)"><i></i>Why now?</p><span class="line"></span><p class="a">What’s prompting this?</p></div>
+      <div class="nine-row prop"><p class="q" style="--c:var(--signal)"><i></i>How will you pay?</p><span class="line"></span><p class="a">Payment preference</p></div>
+      <div class="nine-row"><p class="q" style="--c:var(--deal)"><i></i>Can we contact you?</p><span class="line"></span><p class="a">Contact and consent, after the estimate</p></div>
+      <div class="nine-row left"><p class="q" style="--c:var(--signal)"><i></i>Who else decides?</p><span class="line"></span><p class="a">Left for the installer’s call</p></div>
+    </div>
+    <p class="source">Sources: “Solar Lead Generation System Revealed” (Solar Scaling Systems, YouTube) · “How Our Solar Lead Generation Works” (YouTube) · Enphase Energy Training, SLF pre-sale leads webinar (Oct 2026) · SurgePV first-call qualification checklist · Aurora Solar on lead follow-up (Lead Response Management study).</p>
+  </div>
+</section>
+
+<!-- ===================== KEY INSIGHT ===================== -->
+<section class="sec bg-dark" id="insight">
+  <div class="in stack-48">
+    <div class="sec-head adapt">
+      <p class="eyebrow">Key insight</p>
+      <h2 class="d800 h-sec">The estimate is the qualification</h2>
+      <p class="lede" style="color:#b5b0ab">The questions an installer asks on the first call are the same inputs a personal estimate needs. So qualifying a lead doesn’t need a form. It can be the estimate.</p>
+    </div>
+    <div class="flip">
+      <div class="flip-row"><span class="lbl">Today</span><div class="flow-pills"><span>Contact form</span><b>→</b><span>Sales call asks</span><b>→</b><span>Installer asks again</span><b>→</b><span>Design</span></div></div>
+      <div class="flip-row new"><span class="lbl">New</span><div class="flow-pills"><span>Estimate answers the 9 questions</span><b>→</b><span>Contact details</span><b>→</b><span>One call to confirm</span></div></div>
+    </div>
+    <p class="body18" style="color:#c9c4bf;max-width:960px">Today, value comes last: a contact form, then a sales call and an installer call that ask the same questions twice, then a design. Flipping the order turns “tell us about you” into “see your roof, your sun and your savings”, and the answers travel with the lead.</p>
+  </div>
+</section>
+
+<section class="sec bg-white">
+  <div class="in stack-48">
+    <h2 class="d800 h-sec">How the research shaped the design</h2>
+    <div class="shaped">
+      <div class="shaped-row">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/a-cost.jpg" width="2000" height="1174" alt="Cost step with roof, system and price before any contact details" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">Value before contact</h3><p>A free tool first: roof, sun, system and price all come before the contact step.</p><p class="from">“I just want a rough estimate before I talk to anyone”</p></div>
+      </div>
+      <div class="shaped-row">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/a-sun-winter.jpg" width="2000" height="1174" alt="Sun step with tree shade moving across the roof in winter" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">Their roof, their bill</h3><p>The first step finds the roof on satellite. The sun step plays real shade from nearby trees across it.</p><p class="from">“Is this number even real for my roof?”</p></div>
+      </div>
+      <div class="shaped-row">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/a-location.jpg" width="2000" height="1174" alt="Location step with the roof outlined and the property details" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">The estimate is the qualification</h3><p>Own or rent, property type, bill, usage, goal and payment are estimate inputs, not a form.</p><p class="from">“Half these leads are dead on arrival”, plus the installer’s 9 first-call questions</p></div>
+      </div>
+      <div class="shaped-row">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/a-renter.jpg" width="2000" height="1174" alt="Renter result with a page to share with the landlord" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">Ask little, exit kindly</h3><p>Email is enough for the report. Renters see bill savings and end on “Share with your landlord”.</p><p class="from">“If I give my phone number I’ll get ten calls a day”</p></div>
+      </div>
+    </div>
+    <p class="small-note">Quotes are from the research above. This framing is my synthesis of the interviews and the installer questions.</p>
+  </div>
+</section>
+
+<section class="sec bg-gray">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">How each lead gets sorted</p>
+      <h2 class="d800 h-sec">Installers start with the readiest</h2>
+      <p class="lede">The estimate’s answers sort every lead before anyone calls.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier" style="--c:var(--plus)"><p class="t">Ready now</p><p>Owns, in a served area, wants to start within 3 months.</p><p class="go">→ Installer calls within 48 hours, with the design attached.</p></div>
+      <div class="tier" style="--c:var(--orange)"><p class="t">Warm</p><p>A fit, starting in 3 to 12 months.</p><p class="go">→ Installer, plus a follow-up email.</p></div>
+      <div class="tier" style="--c:var(--home)"><p class="t">Nurture</p><p>Just checking savings. Shared an email, no phone.</p><p class="go">→ Email the estimate. No calls.</p></div>
+      <div class="tier" style="--c:var(--gray)"><p class="t">Not a fit</p><p>Renter, or outside a served area.</p><p class="go">→ A kind exit: share the savings with the landlord.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPTION A ===================== -->
+<section class="sec bg-white" id="option-a">
+  <div class="in stack-48" style="--c:var(--opt-a)">
+    <div class="sec-head">
+      <p class="eyebrow">Guided workflow</p>
+      <h2 class="d800 h-sec">Option A: a guided estimator, six steps with the map beside every question</h2>
+    </div>
+    <p class="bet">The bet: a clear, visible path gets people to a number fastest, and seeing their own roof at every step builds trust.</p>
+    <div class="steps">
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-location.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">Where</h3><p>Address in any country, roof outline and pin, then what the data already knows: roof direction, area, utility, rate. Address and pin were two steps; now one.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-power.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">How you use power</h3><p>Home size, busiest time and what runs on electricity, on one shared grid. An earlier version crammed four groups onto three grids.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-bill.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">What you pay</h3><p>One number, already filled in with an estimate, so nobody has to go find a bill. Moving the slider replaces it.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-sun-summer.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">Your roof through the day</h3><p>Real tree heights and moving shade, the same roof in July or December. Modeled on Solargraf’s sun path so homeowner and installer see the same picture.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-outage.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">When the power goes out</h3><p>Pick what stays on and see how long the backup lasts. kWh becomes “how long will my fridge and lights last?”</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-cost-incentives.jpg" width="2000" height="1174" alt="" loading="lazy"></div></figure><h3 class="d800">How to pay</h3><p>Lease, loan or cash beside today’s bill. Here a loan with a battery costs $34 a month more, and it says so plainly. Local incentives sit right below, linked to official pages.</p></div>
+    </div>
+    <div class="mode-head"><h3 class="d800 subhead">On a phone</h3><p class="body18">The heading and buttons stay put while only the content scrolls.</p></div>
+    <div class="phones">
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/a-phone-welcome.jpg" alt="Welcome screen on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/a-phone-power.jpg" alt="Power use step on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/a-phone-sun.jpg" alt="Sun path step on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/a-phone-cost.jpg" alt="Cost and incentives step on a phone" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPTION B ===================== -->
+<section class="sec bg-gray" id="option-b">
+  <div class="in stack-48" style="--c:var(--opt-b)">
+    <div class="sec-head">
+      <p class="eyebrow">Conversational workflow</p>
+      <h2 class="d800 h-sec">Option B: an assistant that asks one thing at a time</h2>
+    </div>
+    <p class="bet">The bet: starting from what the person wants feels like advice, not a form, and handles “I’m not sure”.</p>
+    <figure class="fig"><div class="fr"><img src="estimator-assets/img/b-start.jpg" width="2000" height="1278" alt="Option B landing: one main button, a message box and three starter questions" loading="lazy"></div></figure>
+    <div class="callouts">
+      <div><p>One main button. Everyone here wants a system, so the heading says it and the button starts with the address.</p></div>
+      <div><p>One place to ask, or speak. It’s the only large white field, so it reads as somewhere to type.</p></div>
+      <div><p>Three questions visitors really ask, as small light chips, so they can’t be mistaken for the button.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-location.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Finds your place</h3><p>Finds the roof, its size and the local price, then asks for one confirmation.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-skips.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Skips what it knows</h3><p>Home size is read from the roof outline, so that question never appears.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-typed.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Tap or type</h3><p>“Evenings mostly”, in the person’s own words. Tapping and typing are equals.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-goal.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">The goal comes last</h3><p>Asked once, with its reason: it decides the battery.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-analysis.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Shows the working</h3><p>Each line fills in with this home’s own figure, so the wait builds trust.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-recommendation.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">One recommendation</h3><p>One system, three reasons, alternatives beside it.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-updated.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Change any answer</h3><p>Reopen an answer and see the new result against the old: $126 instead of $105 a month.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/b-cost.jpg" width="2000" height="1278" alt="" loading="lazy"></div></figure><h3 class="d800">Cost, only when asked</h3><p>After the system. It says a lease costs $25 a month more than today’s bill here, and a loan is lower.</p></div>
+    </div>
+    <div class="mode-head"><h3 class="d800 subhead">On a phone</h3><p class="body18">A different goal, power in an outage, so the plan includes a battery. The picture sits inline with the chat.</p></div>
+    <div class="phones">
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/b-phone-start.jpg" alt="Option B start on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/b-phone-location.jpg" alt="Option B location on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/b-phone-recommendation.jpg" alt="Option B recommendation on a phone" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/b-phone-plan.jpg" alt="Option B plan on a phone" loading="lazy"></div></figure>
+    </div>
+    <p class="small-note">The assistant is scripted in this prototype, not a live model. It uses the same calculations as Option A: savings and monthly costs matched for two homes and one commercial building.</p>
+  </div>
+</section>
+
+<!-- ===================== EVALUATION ===================== -->
+<section class="sec bg-white" id="evaluation">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Evaluation</p>
+      <h2 class="d800 h-sec">Where each one wins, and what it costs</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="eval">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead><tr><th>What matters</th><th class="a">A · Guided</th><th class="b">B · Conversational</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Getting to a number</td><td class="a win" style="--c:var(--opt-a)">Predictable six steps, progress always visible.</td><td class="b">Skips what the roof already answers, but length varies with the chat.</td></tr>
+          <tr><td class="k">When people aren’t sure</td><td class="a">Defaults, and an “estimate it” checkbox.</td><td class="b win" style="--c:var(--opt-b)">Built for it: ask anything first; the goal comes later, with its reason.</td></tr>
+          <tr><td class="k">Trust in the number</td><td class="a win" style="--c:var(--opt-a)">Every input on screen. Back edits anything.</td><td class="b">“What I know so far” helps, but an AI answer invites “is this real?”</td></tr>
+          <tr><td class="k">Lead quality</td><td class="a">Captures every estimate field.</td><td class="b win" style="--c:var(--opt-b)">Same fields, plus the goal and “why now” in their own words.</td></tr>
+          <tr><td class="k">Accessibility</td><td class="a win" style="--c:var(--opt-a)">Standard controls, simple focus order.</td><td class="b">Chat needs live regions and careful focus. Voice helps some people.</td></tr>
+          <tr><td class="k">Build and risk</td><td class="a win" style="--c:var(--opt-a)">Deterministic. Ready to harden and ship.</td><td class="b">Scripted today. A real model needs guardrails, legal review and running cost.</td></tr>
+          <tr><td class="k">Fits installer websites</td><td class="a win" style="--c:var(--opt-a)">Light, embeddable widget.</td><td class="b">Heavier. Needs a hosted AI service.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pc">
+      <div style="--c:var(--opt-a)"><p class="t">A · Pros</p><p>Fast, predictable, trustworthy. Easy to embed on installer sites and to make accessible.</p></div>
+      <div style="--c:var(--opt-b)"><p class="t">B · Pros</p><p>Feels like advice. Captures intent in the person’s own words. Handles uncertainty well.</p></div>
+      <div style="--c:var(--opt-a)"><p class="t">A · Cons</p><p>Feels like a form to some people. “I’m not sure” is a checkbox, not a conversation.</p></div>
+      <div style="--c:var(--opt-b)"><p class="t">B · Cons</p><p>Higher build and legal risk, harder to make accessible, and AI can make the number feel less real.</p></div>
+    </div>
+    <div class="verdict">
+      <p class="eyebrow">What the evaluation showed</p>
+      <p>A wins on clarity, trust, accessibility and risk, and the marketing team liked it. B wins when people aren’t sure, and for experienced visitors with harder questions, like incentives and loans. Neither was enough on its own, so the question became: how do we keep A’s clear path and still give depth to the people who want it?</p>
+      <p class="src">From my reviews, the marketing team’s feedback, and testing with internal user groups.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE TURN ===================== -->
+<section class="sec bg-gray" id="turn">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">The turn</p>
+      <h2 class="d800 h-sec">From always on to on demand</h2>
+      <p class="lede">Picking A or B felt like a false choice, so I built a blend of both in code, then took it to the marketing team.</p>
+    </div>
+    <div class="turn-row">
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/blend-always-on.jpg" width="2000" height="1378" alt="Blend 1: Option A's steps with the assistant beside them all the time" loading="lazy"></div></figure>
+      <div class="txt"><p class="mono-eyebrow">First blend · always on</p><h3 class="d800">An assistant on every screen</h3><p>A’s steps, with B’s assistant beside them all the time. Two places asked for the same address, which was confusing, and even after fixing it the blend didn’t feel right.</p></div>
+    </div>
+    <div class="quote-card">
+      <p class="eyebrow">What the marketing team said</p>
+      <p>The marketing team liked Option A. The gap was experienced, deeply interested visitors, who preferred an assistant for harder questions, such as incentives and loans.</p>
+    </div>
+    <div class="quote-card dark">
+      <p class="eyebrow">The reframe</p>
+      <p>The estimator is a free tool that brings people onto the platform, so it should never block anyone. Clear steps for everyone, and an assistant that opens only for those with deeper questions.</p>
+    </div>
+    <div class="turn-row">
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/blend-on-demand.jpg" width="2000" height="1013" alt="Blend 2: an assistant panel attached to the right of the step card" loading="lazy"></div></figure>
+      <div class="txt"><p class="mono-eyebrow">Second blend · on demand</p><h3 class="d800">An attached panel</h3><p>The steps stay linear. A button opens the assistant in a panel attached to the right of the card. First pass: the panel was shorter than the card, and the button sat in a fixed bar at the bottom that looked off.</p></div>
+    </div>
+    <div class="lead-route">
+      <p class="mono-eyebrow">One more round</p>
+      <p>The panel now matches the card’s height. The button moved to the top right of each step, renamed “Ask Enphase Assistant”, in black: easy to find, without competing with the yellow main action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL DESIGN ===================== -->
+<section class="sec bg-dark" id="final">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Final design</p>
+      <h2 class="d800 h-sec" style="color:#fff">Clear steps for everyone, depth for those who ask</h2>
+    </div>
+    <figure class="fig"><div class="fr"><img src="estimator-assets/img/final-hero.jpg" width="2000" height="1159" alt="Final design: the system step with the Enphase Assistant panel open, showing how the savings were worked out" loading="lazy"></div></figure>
+    <div class="callouts four" style="--c:var(--orange)">
+      <div><p>The step stays usable beside the panel. Linear by default; nobody has to type.</p></div>
+      <div><p>The panel opens on request, attached to the card at the same height.</p></div>
+      <div><p>Answers use this home’s own figures and show the working.</p></div>
+      <div><p>“What I know so far”: fix any answer without going back a step.</p></div>
+    </div>
+
+    <h3 class="d800 subhead" style="color:#fff;margin-top:96px">With the assistant closed</h3>
+    <div class="grid3">
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/final-closed-start.jpg" alt="" loading="lazy"></div><figcaption class="body18" style="color:#c9c4bf">“Ask Enphase Assistant” sits above every heading, in black, so it’s noticed while yellow stays for the main action.</figcaption></figure>
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/final-closed-system.jpg" alt="" loading="lazy"></div><figcaption class="body18" style="color:#c9c4bf">One recommendation with three reasons first, the controls second.</figcaption></figure>
+      <figure class="fig"><div class="fr"><img src="estimator-assets/img/final-closed-quote.jpg" alt="" loading="lazy"></div><figcaption class="body18" style="color:#c9c4bf">Contact details last, with a summary the installer can use.</figcaption></figure>
+    </div>
+
+    <h3 class="d800 subhead" style="color:#fff;margin-top:96px">When someone opens it</h3>
+    <div class="grid2">
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/final-test-change.jpg" alt="" loading="lazy"></div></figure><h3 class="d800" style="color:#fff">Test a change</h3><p style="color:#c9c4bf">“What if I remove the battery?” Price and backup shown before and after, with Undo.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/final-admit.jpg" alt="" loading="lazy"></div></figure><h3 class="d800" style="color:#fff">Admit what it doesn’t know</h3><p style="color:#c9c4bf">It has no warranty terms, so the question goes on the quote for the installer.</p></div>
+    </div>
+
+    <h3 class="d800 subhead" style="color:#fff;margin-top:96px">On a phone</h3>
+    <p class="body18" style="color:#c9c4bf">The button stays in the top bar. The assistant opens as a full-height sheet over the step.</p>
+    <div class="final-phones">
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/final-phone-working.jpg" alt="Assistant sheet on a phone explaining how the savings were worked out" loading="lazy"></div></figure>
+      <figure class="fig phone"><div class="fr"><img src="estimator-assets/img/final-phone-undo.jpg" alt="Assistant sheet on a phone after removing the battery, with Undo" loading="lazy"></div></figure>
+      <div class="why-final">
+        <p class="eyebrow">Why this is the final design</p>
+        <p>A free tool, never a gate. It keeps what the marketing team liked about A: one clear task per step, easy to compare, works without typing.</p>
+        <p>It adds depth only for experienced visitors who ask, such as incentive and loan questions.</p>
+        <p>The assistant’s risk is contained. If it can’t help, the estimate still works.</p>
+      </div>
+    </div>
+    <p class="small-note" style="color:#a2a8ae">Built as a coded prototype and tested with internal user groups. The assistant is scripted, not a live AI model, and some figures are samples.</p>
+  </div>
+</section>
+
+<!-- ===================== ITERATION ===================== -->
+<section class="sec bg-white" id="iteration">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Iteration</p>
+      <h2 class="d800 h-sec">Rounds of critique, fixed in the code each time</h2>
+      <p class="lede">Each round was a pass of Figma comments on screenshots of the running build. Fixes went into the code, then got reshot for the next round.</p>
+    </div>
+    <div class="rounds">
+      <div class="round">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/round-0-long-page.jpg" alt="First build: every control on one long page" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">One long page</h3><p>Every control at once: battery, EV, outage and price on a single scroll. It worked, but read like a settings page.</p></div>
+      </div>
+      <div class="round">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/round-1.jpg" alt="Round 1: a compact stepped window with illustrated choices" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">A compact, stepped window</h3><p>Illustrated choices for home or business and own or rent. Live address search and a draggable pin, no slope or shade questions. Usage from home size and habits. System and payment split. Shorter quote form, plus a success screen.</p></div>
+      </div>
+      <div class="round">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/round-2.jpg" alt="Round 2: address and pin merged into one step" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">Fewer steps, clearer choices</h3><p>Address and pin merged, so six steps. New stepper. Labels above cards. Sun controls for date, time, play and lock. A “why a battery” explainer.</p></div>
+      </div>
+      <div class="round">
+        <figure class="fig"><div class="fr"><img src="estimator-assets/img/b-landing-passes.jpg" alt="Option B landing after four passes" loading="lazy"></div></figure>
+        <div class="txt"><h3 class="d800">From goal tiles to one clear start</h3><p>Goal tiles, then “Get a new Enphase system” as one more choice, then round pills. Then the field and buttons looked alike, and the choices didn’t earn their place: visitors here already want a system. Now one button, one field, three real questions, with the goal asked inside the chat.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CRAFT ===================== -->
+<section class="sec bg-gray" id="craft">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Key features</p>
+      <h2 class="d800 h-sec">Small details that make the estimate easy to trust</h2>
+    </div>
+    <div class="craft">
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-sun-winter.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">See the shade on your roof</h3><p>Real tree heights and the sun’s path for any date. Summer and winter show why savings change.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/round-3-anywhere.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">Works in any country</h3><p>Type a postal code anywhere. It finds the local utility and price (sample figures outside the US).</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-cost-incentives.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">Honest about incentives</h3><p>Only confirmed rebates lower the price. Tax credits show as “up to”, because we don’t know anyone’s tax bill.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/a-renter.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">Helpful for renters</h3><p>Renters see their savings, and get a page to share with their landlord.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/commercial.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">Works for businesses too</h3><p>The same steps for a commercial building, with its own costs and lease options.</p></div>
+      <div class="step"><figure class="fig"><div class="fr"><img src="estimator-assets/img/design-system.jpg" alt="" loading="lazy"></div></figure><h3 class="d800">Built on the Enphase design system</h3><p>Colors, type and components from Enphase’s design library, built in code.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HAND-OFF ===================== -->
+<section class="sec bg-white" id="handoff">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Hand-off</p>
+      <h2 class="d800 h-sec">A working front end, not a spec</h2>
+    </div>
+    <div class="handoff">
+      <div>
+        <h3>What engineering gets</h3>
+        <ul class="gets">
+          <li>All three versions in one React app</li>
+          <li>Design tokens and components from the Enphase library</li>
+          <li>Sample data in two marked files, easy to swap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hard">
+      <p class="eyebrow">The hard part</p>
+      <p>The old estimator was US only. In code, every market needs real postal codes, utilities, rates and currencies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEXT ===================== -->
+<section class="sec bg-gray" id="next">
+  <div class="in stack-48">
+    <div class="sec-head">
+      <p class="eyebrow">Next</p>
+      <h2 class="d800 h-sec">Move the final version to production, then measure</h2>
+      <p class="lede">Exact numbers come once it’s live. This is the metric I’d track from day one.</p>
+    </div>
+    <div class="north"><p class="t">North star</p><p class="v">Qualified leads per 1,000 visitors</p></div>
+  </div>
+</section>
+
+<section class="sec bg-dark closing">
+  <div class="in">
+    <div class="takeaways">
+      <p class="eyebrow">What I’m taking with me</p>
+      <p class="d600">The best qualifying form is one that gives something back.</p>
+      <p class="d600">Building straight in code kept every discussion about the real thing, not a picture of it.</p>
+    </div>
+    <p class="thanks">Thanks for reading</p>
+  </div>
+</section>
+
+</div><!-- /fullView -->
+
+<script src="case-assets/gate.js?v=4"></script>
+<script>
+  (function () {
+    var bar = document.getElementById('scrollProgress');
+    function progress() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    }
+    addEventListener('scroll', progress, { passive: true });
+    progress();
+
+    var tags = document.getElementById('sectionTags');
+    var links = {};
+    tags.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      tags.querySelectorAll('a.on').forEach(function (a) { a.classList.remove('on'); });
+      var a = links[id]; if (!a) return;
+      a.classList.add('on');
+      tags.scrollTo({ left: a.offsetLeft - tags.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    }
+    function spy() {
+      var cur = null;
+      Object.keys(links).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) cur = id;
+      });
+      if (cur !== spy.last) { spy.last = cur; setActive(cur); }
+    }
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    var quickV = document.getElementById('quickView'), fullV = document.getElementById('fullView');
+    function setView(v, keepScroll) {
+      var q = v === 'quick';
+      quickV.hidden = !q; fullV.hidden = q;
+      document.body.classList.toggle('is-quick', q);
+      document.querySelectorAll('.view-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.view === v));
+      });
+      history.replaceState(null, '', q ? location.pathname + location.search : '#full');
+      if (!keepScroll) scrollTo({ top: 0, behavior: 'auto' });
+      progress(); spy();
+    }
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.dataset.view; if (v === 'full') csGate(function () { setView('full'); }); else setView('quick'); });
+    });
+    if (location.hash === '#full' && csUnlocked()) setView('full', true);
+  })();
+</script>
+</body>
+</html>
